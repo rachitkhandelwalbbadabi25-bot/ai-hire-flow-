@@ -601,7 +601,7 @@ export default function ResumeEditor() {
       </div>
 
       {/* Floating Status Bar */}
-      <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-40 bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] px-4 sm:px-5 py-2.5 rounded-sm shadow-[3px_3px_0px_var(--hf-shadow-color)] flex items-center gap-4 sm:gap-6 text-xs whitespace-nowrap">
+      <div className="fixed bottom-[76px] md:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-1.5rem)] bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] px-3 sm:px-5 py-2 sm:py-2.5 rounded-sm shadow-[3px_3px_0px_var(--hf-shadow-color)] flex items-center gap-3 sm:gap-6 text-xs whitespace-nowrap">
         <div className="flex items-center gap-2 border-r border-[var(--hf-border)] pr-3 sm:pr-4">
           <div className="w-2 h-2 rounded-full bg-[var(--hf-success)]" />
           <span className="font-semibold text-[var(--hf-text)]">Master resume</span>

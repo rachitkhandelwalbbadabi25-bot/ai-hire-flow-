@@ -146,6 +146,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply font-sans antialiased min-h-screen;
     background-color: var(--hf-bg);
@@ -446,5 +451,52 @@
   .animate-marquee,
   .hf-ambient-orb {
     animation: none;
+  }
+}
+
+/* Mobile-only safe-area, scrollbar, touch ergonomics & iOS zoom prevention (desktop unaffected) */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.scrollbar-none,
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* Prevent iOS Safari forced viewport zoom on input focus */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  /* Constrain ambient blur orb so narrow phones never trigger horizontal scroll */
+  .hf-ambient-orb {
+    width: 100vw;
+    max-width: 100vw;
+    height: 280px;
+  }
+
+  /* Snappier mobile tap response without 300ms delay or grey flash */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (hover: none) {
+  .hf-card-interactive:hover,
+  .hf-btn-primary:hover,
+  .hf-btn-secondary:hover {
+    transform: none;
   }
 }

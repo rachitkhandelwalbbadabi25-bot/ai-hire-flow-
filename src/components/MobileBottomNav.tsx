@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
@@ -9,11 +9,14 @@ import {
   Mic, 
   GraduationCap, 
   FileEdit,
+  Award,
+  Search,
   X,
   ChevronRight
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../lib/utils';
+import { prefetchRoute } from '../lib/routePrefetch';
 
 interface MobileBottomNavProps {
   onOpenOverflowDrawer: () => void;
@@ -31,38 +34,52 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
   const prepItems = [
     { 
       name: 'Resume Analyzer', 
-      desc: 'ATS compatibility & keyword gap diagnostic',
+      desc: 'ATS score & keyword gap audit',
       path: '/analyzer', 
       icon: BarChart3,
       badge: 'Audit'
     },
     { 
+      name: 'Resume Editor', 
+      desc: 'Single-column builder & AI rewrites',
+      path: '/editor', 
+      icon: FileEdit,
+      badge: 'Builder'
+    },
+    { 
       name: 'Interview Lab', 
-      desc: 'Technical & behavioral mock drills',
+      desc: 'Technical & STAR mock practice',
       path: '/interview', 
       icon: Mic,
       badge: 'Practice'
     },
     { 
+      name: 'Job Tracker', 
+      desc: 'Kanban pipeline & stage notes',
+      path: '/jobs', 
+      icon: Briefcase,
+      badge: 'Pipeline'
+    },
+    { 
       name: 'Learning Path', 
-      desc: 'Role curriculum & skill gap milestones',
+      desc: 'Skill gap roadmap & projects',
       path: '/learning', 
       icon: GraduationCap,
       badge: 'Roadmap'
     },
     { 
-      name: 'Resume Editor', 
-      desc: 'Single-column builder & bullet rewrites',
-      path: '/editor', 
-      icon: FileEdit,
-      badge: 'Builder'
+      name: 'Campus Prep', 
+      desc: 'Company drives & aptitude drills',
+      path: '/campus', 
+      icon: Award,
+      badge: 'Campus'
     }
   ];
 
-  const isPrepActive = prepItems.some(item => location.pathname === item.path);
-  const isJobsActive = location.pathname === '/finder' || location.pathname === '/jobs' || location.pathname === '/campus';
+  const isPrepActive = ['/analyzer', '/editor', '/interview', '/learning', '/roadmap', '/campus'].includes(location.pathname);
+  const isJobsActive = location.pathname === '/finder' || location.pathname === '/jobs' || location.pathname === '/tracker';
   const isDashboardActive = location.pathname === '/dashboard' || location.pathname === '/';
-  const isProfileActive = location.pathname === '/profile';
+  const isProfileActive = location.pathname === '/profile' || location.pathname === '/credits';
 
   return (
     <>
@@ -74,7 +91,7 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsPrepSheetOpen(false)}
-              className="fixed inset-0 bg-black/50 z-[140] md:hidden"
+              className="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[140] md:hidden"
             />
 
             <motion.div
@@ -84,79 +101,80 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
               transition={{ type: 'spring', damping: 28, stiffness: 280 }}
               role="dialog"
               aria-modal="true"
-              aria-label="Preparation Tools"
-              className="fixed bottom-0 inset-x-0 bg-[var(--hf-surface)] border-t border-[var(--hf-border)] rounded-t-2xl p-5 z-[150] md:hidden shadow-xl safe-area-pb"
+              aria-label="Workspace Tools"
+              className="fixed bottom-0 inset-x-0 max-h-[82dvh] overflow-y-auto bg-[var(--hf-surface)] border-t-[1.5px] border-[var(--hf-ink-border)] rounded-t-xl p-4 sm:p-5 z-[150] md:hidden shadow-2xl safe-area-pb"
             >
-              <div className="w-10 h-1 bg-[var(--hf-border)] rounded-full mx-auto mb-4" />
+              <div className="w-10 h-1 bg-[var(--hf-border)] rounded-full mx-auto mb-3.5" />
 
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-between mb-3.5 pb-3 border-b border-[var(--hf-border)]">
                 <div>
-                  <h3 className="font-semibold text-sm text-[var(--hf-text)] font-sans">Preparation Suite</h3>
-                  <p className="text-xs text-[var(--hf-text-secondary)]">Select a tool to continue</p>
+                  <h3 className="font-semibold text-sm text-[var(--hf-text)] font-sans">Workspace Tools</h3>
+                  <p className="text-xs text-[var(--hf-text-secondary)]">Jump straight into any AI HireFlow module</p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setIsPrepSheetOpen(false)}
-                  className="min-h-[40px] min-w-[40px] flex items-center justify-center text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] rounded-lg active:bg-[var(--hf-surface-secondary)] cursor-pointer"
-                  aria-label="Close Prep Menu"
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm active:scale-95 transition-transform cursor-pointer"
+                  aria-label="Close tools menu"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-2.5 mb-3">
+              <div className="grid grid-cols-1 gap-2 mb-3">
                 {prepItems.map((item) => {
                   const isActive = location.pathname === item.path;
                   return (
                     <button
                       key={item.path}
                       type="button"
+                      onTouchStart={() => prefetchRoute(item.path)}
                       onClick={() => {
                         setIsPrepSheetOpen(false);
                         navigate(item.path);
                       }}
                       className={cn(
-                        "w-full min-h-[52px] flex items-center justify-between p-3.5 rounded-xl border transition-colors text-left cursor-pointer",
+                        "w-full min-h-[54px] flex items-center justify-between p-3 rounded-sm border-[1.5px] transition-colors text-left cursor-pointer active:scale-[0.99]",
                         isActive
-                          ? "bg-[var(--hf-surface-secondary)] border-[var(--hf-cta)]/40 text-[var(--hf-cta)] font-medium"
+                          ? "bg-[var(--hf-surface-secondary)] border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-cta)]"
                           : "bg-[var(--hf-surface)] hover:bg-[var(--hf-surface-secondary)] border-[var(--hf-border)] text-[var(--hf-text)]"
                       )}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
                         <div className={cn(
-                          "p-2 rounded-lg flex items-center justify-center shrink-0 border border-[var(--hf-border)]",
-                          isActive ? "bg-[var(--hf-cta)] text-white" : "bg-[var(--hf-surface-secondary)] text-[var(--hf-text-secondary)]"
+                          "p-2 rounded-sm flex items-center justify-center shrink-0 border border-[var(--hf-ink-border)]",
+                          isActive ? "bg-[var(--hf-btn-primary-bg)] text-[var(--hf-btn-primary-text)]" : "bg-[var(--hf-surface-secondary)] text-[var(--hf-cta)]"
                         )}>
                           <item.icon className="w-4 h-4" />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-semibold font-sans text-[var(--hf-text)]">{item.name}</span>
-                            <span className="text-[10px] font-medium px-1.5 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] rounded text-[var(--hf-text-secondary)]">
+                            <span className="text-xs font-bold font-sans text-[var(--hf-text)] truncate">{item.name}</span>
+                            <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] rounded-sm text-[var(--hf-text-secondary)] shrink-0">
                               {item.badge}
                             </span>
                           </div>
-                          <p className="text-[11px] text-[var(--hf-text-secondary)] mt-0.5">{item.desc}</p>
+                          <p className="text-[11px] text-[var(--hf-text-secondary)] mt-0.5 truncate">{item.desc}</p>
                         </div>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-[var(--hf-text-secondary)] shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-[var(--hf-text-muted)] shrink-0 ml-2" />
                     </button>
                   );
                 })}
               </div>
 
               <div className="pt-2.5 border-t border-[var(--hf-border)] flex items-center justify-between">
-                <span className="text-xs text-[var(--hf-text-secondary)]">Need outreach or campus tools?</span>
+                <span className="text-xs text-[var(--hf-text-secondary)]">Outreach, Credits &amp; Settings</span>
                 <button
                   type="button"
                   onClick={() => {
                     setIsPrepSheetOpen(false);
                     onOpenOverflowDrawer();
                   }}
-                  className="min-h-[40px] px-3 text-xs font-medium text-[var(--hf-cta)] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="min-h-[40px] px-3 text-xs font-semibold text-[var(--hf-cta)] hover:underline flex items-center gap-1 cursor-pointer"
                 >
-                  <span>All tools</span>
+                  <span>Full menu</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -167,60 +185,67 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
 
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="fixed bottom-0 inset-x-0 z-[100] md:hidden bg-[var(--hf-surface)] border-t border-[var(--hf-border)] safe-area-pb transition-colors"
+        className="fixed bottom-0 inset-x-0 z-[100] md:hidden bg-[var(--hf-bg)]/95 backdrop-blur-md border-t-[1.5px] border-[var(--hf-ink-border)] safe-area-pb transition-colors"
       >
         <div className="grid grid-cols-4 items-center h-16 max-w-md mx-auto px-2">
           <Link
             to="/dashboard"
+            onTouchStart={() => prefetchRoute('/dashboard')}
             className={cn(
-              "min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-1 rounded-lg transition-colors cursor-pointer select-none",
-              isDashboardActive ? "text-[var(--hf-cta)] font-semibold" : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]"
+              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-sm transition-colors cursor-pointer select-none",
+              isDashboardActive ? "text-[var(--hf-cta)] font-bold" : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
             )}
             aria-label="Navigate to Dashboard"
             aria-current={isDashboardActive ? 'page' : undefined}
           >
-            <LayoutDashboard className="w-4 h-4" />
-            <span className="text-[11px] font-sans">Home</span>
+            {isDashboardActive && <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full" />}
+            <LayoutDashboard className="w-[18px] h-[18px]" />
+            <span className="text-[11px] font-sans leading-none">Home</span>
           </Link>
 
           <Link
             to="/finder"
+            onTouchStart={() => prefetchRoute('/finder')}
             className={cn(
-              "min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-1 rounded-lg transition-colors cursor-pointer select-none",
-              isJobsActive ? "text-[var(--hf-cta)] font-semibold" : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]"
+              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-sm transition-colors cursor-pointer select-none",
+              isJobsActive ? "text-[var(--hf-cta)] font-bold" : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
             )}
-            aria-label="Navigate to Jobs"
+            aria-label="Navigate to Job Finder"
             aria-current={isJobsActive ? 'page' : undefined}
           >
-            <Briefcase className="w-4 h-4" />
-            <span className="text-[11px] font-sans">Jobs</span>
+            {isJobsActive && <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full" />}
+            <Search className="w-[18px] h-[18px]" />
+            <span className="text-[11px] font-sans leading-none">Jobs</span>
           </Link>
 
           <button
             type="button"
             onClick={() => setIsPrepSheetOpen(true)}
             className={cn(
-              "min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-1 rounded-lg transition-colors cursor-pointer select-none",
-              isPrepActive ? "text-[var(--hf-cta)] font-semibold" : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]"
+              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-sm transition-colors cursor-pointer select-none",
+              isPrepActive || isPrepSheetOpen ? "text-[var(--hf-cta)] font-bold" : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
             )}
-            aria-label="Open Preparation Suite"
+            aria-label="Open Workspace Tools"
             aria-expanded={isPrepSheetOpen}
           >
-            <Layers className="w-4 h-4" />
-            <span className="text-[11px] font-sans">Tools</span>
+            {(isPrepActive || isPrepSheetOpen) && <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full" />}
+            <Layers className="w-[18px] h-[18px]" />
+            <span className="text-[11px] font-sans leading-none">Tools</span>
           </button>
 
           <Link
             to="/profile"
+            onTouchStart={() => prefetchRoute('/profile')}
             className={cn(
-              "min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-1 rounded-lg transition-colors cursor-pointer select-none",
-              isProfileActive ? "text-[var(--hf-cta)] font-semibold" : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]"
+              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-sm transition-colors cursor-pointer select-none",
+              isProfileActive ? "text-[var(--hf-cta)] font-bold" : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
             )}
-            aria-label="Navigate to Profile"
+            aria-label="Navigate to Account"
             aria-current={isProfileActive ? 'page' : undefined}
           >
-            <UserIcon className="w-4 h-4" />
-            <span className="text-[11px] font-sans">Account</span>
+            {isProfileActive && <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full" />}
+            <UserIcon className="w-[18px] h-[18px]" />
+            <span className="text-[11px] font-sans leading-none">Account</span>
           </Link>
         </div>
       </nav>

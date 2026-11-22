@@ -169,7 +169,7 @@ export default function UpgradeModal() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="upgrade-modal-title"
-              className="relative bg-[var(--hf-surface)] border border-[var(--hf-border)] rounded-2xl shadow-2xl w-full max-w-5xl overflow-hidden max-h-[90vh] flex flex-col text-[var(--hf-text)]"
+              className="relative bg-[var(--hf-surface)] border border-[var(--hf-border)] rounded-2xl shadow-2xl w-full max-w-5xl overflow-hidden max-h-[90dvh] flex flex-col text-[var(--hf-text)]"
             >
               {/* Modal Header */}
               <div className="p-5 sm:p-6 border-b border-[var(--hf-border)] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shrink-0 bg-[var(--hf-surface)]">

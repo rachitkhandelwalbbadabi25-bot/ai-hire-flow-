@@ -339,28 +339,28 @@ export default function Landing() {
                 See a clear 4-part breakdown of how recruiters and ATS filters read your resume, strengthen vague bullet points from your real work, find matching roles, and rehearse interviews in one place.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pt-1">
                 <button
                   type="button"
                   onClick={handleLaunch}
                   disabled={isLaunching}
-                  className="hf-btn-primary min-h-[46px] px-6 gap-2 disabled:opacity-60"
+                  className="hf-btn-primary min-h-[46px] px-6 w-full sm:w-auto gap-2 disabled:opacity-60"
                 >
-                  <span>{isLaunching ? 'Signing in...' : 'Analyze my resume free'}</span>
+                  <span>{isLaunching ? 'Opening...' : 'Analyze my resume free'}</span>
                   {!isLaunching && <ArrowRight className="w-4 h-4" />}
                 </button>
 
                 <a
                   href="#interactive-rubric"
-                  className="hf-btn-secondary min-h-[46px] px-5"
+                  className="hf-btn-secondary min-h-[46px] px-5 w-full sm:w-auto"
                 >
                   See how scoring works
                 </a>
               </div>
 
-              {/* Clean 3-Column Summary Strip */}
+              {/* Clean 3-Column Summary Strip (stacks cleanly on mobile, 3-col on sm+ desktop) */}
               <div className="pt-4">
-                <div className="grid grid-cols-3 border-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface)] shadow-[3px_3px_0px_var(--hf-shadow-color)] divide-x-[1.5px] divide-[var(--hf-ink-border)] rounded-sm overflow-hidden">
+                <div className="grid grid-cols-1 sm:grid-cols-3 border-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface)] shadow-[3px_3px_0px_var(--hf-shadow-color)] divide-y-[1.5px] sm:divide-y-0 sm:divide-x-[1.5px] divide-[var(--hf-ink-border)] rounded-sm overflow-hidden">
                   <div className="p-3 sm:p-4">
                     <span className="font-sans text-[11px] font-medium text-[var(--hf-text-muted)] block">Scoring rubric</span>
                     <span className="font-serif-display text-lg sm:text-xl font-semibold text-[var(--hf-text)] mt-0.5 block">4 Clear Pillars</span>
@@ -399,8 +399,8 @@ export default function Landing() {
                       type="button"
                       onClick={() => setActiveHeroTab(tab.id)}
                       className={`relative px-2.5 py-2 rounded-sm font-sans text-xs font-semibold border-[1.5px] border-[var(--hf-ink-border)] transition-colors cursor-pointer flex items-center justify-center overflow-hidden ${isActive
-                          ? 'text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
-                          : 'bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:bg-[var(--hf-surface-secondary)] hover:text-[var(--hf-text)]'
+                        ? 'text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
+                        : 'bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:bg-[var(--hf-surface-secondary)] hover:text-[var(--hf-text)]'
                         }`}
                     >
                       {isActive && (
@@ -437,8 +437,8 @@ export default function Landing() {
                   </span>
                   <span
                     className={`font-mono text-xs font-bold px-2.5 py-0.5 rounded-sm border tabular-nums transition-colors ${heroXyzApplied
-                        ? 'bg-[var(--hf-mint)] text-[var(--hf-success)] border-[var(--hf-success)]'
-                        : 'bg-[var(--hf-surface-secondary)] text-[var(--hf-cta)] border-[var(--hf-ink-border)]'
+                      ? 'bg-[var(--hf-mint)] text-[var(--hf-success)] border-[var(--hf-success)]'
+                      : 'bg-[var(--hf-surface-secondary)] text-[var(--hf-cta)] border-[var(--hf-ink-border)]'
                       }`}
                   >
                     Score: {heroScore} / 100
@@ -446,7 +446,7 @@ export default function Landing() {
                 </div>
 
                 {/* Locked-Height Transition Stage (Prevents Vertical Page Jump on Auto-Switch) */}
-                <div className="relative h-[385px] sm:h-[335px] overflow-hidden">
+                <div className="relative h-[430px] sm:h-[335px] overflow-hidden">
                   <AnimatePresence initial={false}>
                     {activeHeroTab === 'audit' && (
                       <motion.div
@@ -485,8 +485,8 @@ export default function Landing() {
                             type="button"
                             onClick={() => setHeroXyzApplied((v) => !v)}
                             className={`px-3 py-1.5 rounded-sm font-sans text-xs font-semibold border-[1.5px] border-[var(--hf-ink-border)] shrink-0 cursor-pointer transition-all flex items-center gap-1.5 ${heroXyzApplied
-                                ? 'bg-[var(--hf-surface)] text-[var(--hf-text)] shadow-[2px_2px_0px_var(--hf-shadow-color)]'
-                                : 'bg-[var(--hf-btn-primary-bg)] text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
+                              ? 'bg-[var(--hf-surface)] text-[var(--hf-text)] shadow-[2px_2px_0px_var(--hf-shadow-color)]'
+                              : 'bg-[var(--hf-btn-primary-bg)] text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
                               }`}
                           >
                             {heroXyzApplied ? (
@@ -610,7 +610,7 @@ export default function Landing() {
                           <span className="font-semibold text-[var(--hf-text)]">Your Application Board</span>
                           <span className="text-[var(--hf-text-muted)]">8 active roles</span>
                         </div>
-                        <div className="grid grid-cols-3 gap-2.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5 overflow-y-auto sm:overflow-visible pr-0.5 sm:pr-0">
                           {[
                             { stage: 'Applied (5)', company: 'CloudScale', note: '94% Match', second: 'MetricFlow', secondNote: 'Reviewed' },
                             { stage: 'Interview (2)', company: 'Velocity', note: 'Round Tomorrow', second: 'StackGrid', secondNote: 'Tech Screen' },
@@ -882,7 +882,7 @@ export default function Landing() {
                     Practice technical and behavioral interviews tailored to your target role, with structured STAR scoring and example answers.
                   </p>
                   {/* Mini STAR Score Grid */}
-                  <div className="grid grid-cols-4 gap-1.5 text-[11px] text-center">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px] text-center">
                     {[
                       { k: 'Situation', v: '22' },
                       { k: 'Task', v: '21' },
@@ -936,8 +936,8 @@ export default function Landing() {
                     type="button"
                     onClick={() => setSelectedRole(roleKey)}
                     className={`relative px-3.5 py-2 rounded-sm font-sans text-xs font-semibold border-[1.5px] border-[var(--hf-ink-border)] transition-colors cursor-pointer overflow-hidden ${isSelected
-                        ? 'text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
-                        : 'bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:bg-[var(--hf-surface-secondary)] hover:text-[var(--hf-text)]'
+                      ? 'text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
+                      : 'bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:bg-[var(--hf-surface-secondary)] hover:text-[var(--hf-text)]'
                       }`}
                   >
                     {isSelected && (
@@ -1089,14 +1089,15 @@ export default function Landing() {
           {/* Practical Comparison Table */}
           <FadeInSection className="pt-4">
             <div className="hf-card overflow-hidden">
-              <div className="px-5 py-3.5 bg-[var(--hf-surface-secondary)] border-b-[1.5px] border-[var(--hf-ink-border)] flex items-center justify-between">
+              <div className="px-4 sm:px-5 py-3.5 bg-[var(--hf-surface-secondary)] border-b-[1.5px] border-[var(--hf-ink-border)] flex items-center justify-between gap-2">
                 <span className="font-sans text-xs font-semibold text-[var(--hf-text)]">
                   Why structured checks beat generic AI chat
                 </span>
+                <span className="text-[11px] text-[var(--hf-cta)] font-mono font-semibold sm:hidden shrink-0">Swipe →</span>
                 <span className="text-xs text-[var(--hf-text-muted)] hidden sm:inline">Side-by-side comparison</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <table className="w-full min-w-[540px] text-left border-collapse text-xs sm:text-sm">
                   <thead>
                     <tr className="border-b-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-bg)]">
                       <th className="p-3.5 font-semibold text-[var(--hf-text)]">Area</th>
@@ -1285,9 +1286,8 @@ export default function Landing() {
                     </button>
 
                     <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
-                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                      }`}
+                      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        }`}
                     >
                       <div className="overflow-hidden">
                         <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0">

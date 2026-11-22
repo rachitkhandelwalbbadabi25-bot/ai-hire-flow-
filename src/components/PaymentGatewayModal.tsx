@@ -593,7 +593,7 @@ export default function PaymentGatewayModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 10 }}
         transition={{ duration: 0.18 }}
-        className="w-full max-w-lg bg-surface border border-teal-500/25 rounded-2xl shadow-2xl overflow-hidden my-auto"
+        className="w-full max-w-lg max-h-[92dvh] overflow-y-auto bg-surface border border-teal-500/25 rounded-2xl shadow-2xl my-auto"
       >
         {/* Clean Header: AI HireFlow + Selected Credit Pack + Amount */}
         <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-teal-950/80 border-b border-teal-500/20 px-5 py-3.5 flex justify-between items-center text-white">

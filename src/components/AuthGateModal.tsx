@@ -70,7 +70,7 @@ export default function AuthGateModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-            className="relative z-10 w-full max-w-md bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[6px_6px_0px_var(--hf-shadow-color)] rounded-sm overflow-hidden"
+            className="relative z-10 w-full max-w-md max-h-[90dvh] overflow-y-auto bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[6px_6px_0px_var(--hf-shadow-color)] rounded-sm"
           >
             {/* Header strip */}
             <div className="px-5 py-3.5 bg-[var(--hf-surface-secondary)] border-b-[1.5px] border-[var(--hf-ink-border)] flex items-center justify-between">

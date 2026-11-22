@@ -142,11 +142,11 @@ export default function HeaderQuickSearch() {
             setIsMobileSearchOpen((prev) => !prev);
             setIsOpen(true);
           }}
-          className="min-h-[44px] min-w-[44px] p-2 text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)] rounded-lg transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--hf-cta)]"
+          className="min-h-[36px] min-w-[36px] p-1.5 bg-[var(--hf-surface)] text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)] rounded-sm border border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)] transition-colors flex items-center justify-center cursor-pointer"
           aria-label="Open Quick Job Search"
           title="Quick Search"
         >
-          <Search className="w-5 h-5" />
+          <Search className="w-4 h-4" />
         </button>
       </div>
 
@@ -194,13 +194,21 @@ export default function HeaderQuickSearch() {
       {/* Mobile Search Overlay / Modal Expansion */}
       <AnimatePresence>
         {isMobileSearchOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.15 }}
-            className="fixed inset-x-0 top-16 bg-[var(--hf-surface)] border-b border-[var(--hf-border)] p-3 z-50 md:hidden shadow-lg"
-          >
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMobileSearchOpen(false)}
+              className="fixed inset-0 top-16 bg-black/45 z-[110] md:hidden"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.15 }}
+              className="fixed inset-x-0 top-16 bg-[var(--hf-surface)] border-b-[1.5px] border-[var(--hf-ink-border)] p-3 z-[115] md:hidden shadow-xl"
+            >
             <form onSubmit={handleSubmit} className="flex items-center gap-2">
               <div className="flex-1 flex items-center gap-2 bg-[var(--hf-surface-secondary)] border border-[var(--hf-cta)]/40 rounded-lg px-3 py-2">
                 <Search className="w-4 h-4 text-[var(--hf-cta)] shrink-0" />
@@ -301,6 +309,7 @@ export default function HeaderQuickSearch() {
               </div>
             </div>
           </motion.div>
+          </>
         )}
       </AnimatePresence>
 

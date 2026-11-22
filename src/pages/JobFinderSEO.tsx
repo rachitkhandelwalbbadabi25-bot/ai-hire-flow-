@@ -4,13 +4,13 @@ import { signInWithGoogle } from '../lib/firebase';
 import { useAuth } from '../context/AuthContext';
 import SEOFeatureLayout from '../components/SEOFeatureLayout';
 import { SAMPLE_JOB_FINDER } from '../data/sampleData';
-import { 
-  Target, 
-  BarChart3, 
-  Zap, 
-  Search, 
-  Briefcase, 
-  MapPin, 
+import {
+  Target,
+  BarChart3,
+  Zap,
+  Search,
+  Briefcase,
+  MapPin,
   Sparkles,
   CheckCircle2,
   AlertCircle

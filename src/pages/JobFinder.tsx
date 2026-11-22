@@ -56,7 +56,7 @@ export default function JobFinder() {
       if (stored && stored.trim() && !isDemoRole(stored)) {
         return stored.trim();
       }
-    } catch (e) {}
+    } catch (e) { }
     return '';
   });
 
@@ -76,7 +76,7 @@ export default function JobFinder() {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
-    } catch (e) {}
+    } catch (e) { }
     return [];
   });
   const [loading, setLoading] = useState(false);
@@ -119,7 +119,7 @@ export default function JobFinder() {
           setProviderStatus(data);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   // Synchronize query when navigated with explicit route state, ignoring any legacy demo roles
@@ -130,7 +130,7 @@ export default function JobFinder() {
         setQuery(targetQuery);
         try {
           sessionStorage.setItem('job_finder_user_query', targetQuery);
-        } catch (e) {}
+        } catch (e) { }
         if (locationState.state?.autoSearch && !hasAutoSearchedRef.current) {
           hasAutoSearchedRef.current = true;
           handleSearchWithQuery(targetQuery, location);
@@ -147,7 +147,7 @@ export default function JobFinder() {
       } else {
         sessionStorage.setItem('job_finder_user_query', val);
       }
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const handleLocationChange = (val: string) => {
@@ -158,7 +158,7 @@ export default function JobFinder() {
       } else {
         sessionStorage.setItem('job_finder_user_location', val);
       }
-    } catch (e) {}
+    } catch (e) { }
   };
 
   useEffect(() => {
@@ -197,7 +197,7 @@ export default function JobFinder() {
   const handlePopularSearch = (searchQuery: string) => {
     handleQueryChange(searchQuery);
     setTimeout(() => {
-      const formEvent = { preventDefault: () => {} } as FormEvent;
+      const formEvent = { preventDefault: () => { } } as FormEvent;
       handleSearchWithQuery(searchQuery, location, formEvent);
     }, 0);
   };
@@ -213,8 +213,8 @@ export default function JobFinder() {
       return;
     }
 
-    const skills = targetJob.skills && targetJob.skills.length > 0 
-      ? targetJob.skills 
+    const skills = targetJob.skills && targetJob.skills.length > 0
+      ? targetJob.skills
       : extractJobSkills(targetJob);
     const stableId = targetJob.id || `${targetJob.title}-${targetJob.company}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const activeJob: ActiveJobContext = {
@@ -316,7 +316,7 @@ export default function JobFinder() {
 
     try {
       const cacheKey = cacheManager.generateJobKey(trimmedQuery, trimmedLoc + (allowFallback ? '_fb' : ''));
-      
+
       let cached: any = null;
       try {
         cached = cacheManager.get<any>(cacheKey);
@@ -336,7 +336,7 @@ export default function JobFinder() {
             if (cachedNotice) sessionStorage.setItem('job_finder_search_notice', cachedNotice);
             else sessionStorage.removeItem('job_finder_search_notice');
             sessionStorage.setItem('job_finder_has_searched', 'true');
-          } catch (e) {}
+          } catch (e) { }
           setIsFromCache(true);
           setLoading(false);
           return;
@@ -393,8 +393,8 @@ export default function JobFinder() {
         if (searchResult.message) sessionStorage.setItem('job_finder_search_notice', searchResult.message);
         else sessionStorage.removeItem('job_finder_search_notice');
         sessionStorage.setItem('job_finder_has_searched', 'true');
-      } catch (e) {}
-      
+      } catch (e) { }
+
       cacheManager.set(cacheKey, { jobs: searchResult.jobs, notice: searchResult.message }, 30 * 60 * 1000);
     } catch (err: any) {
       if (err.name === 'AbortError' || currentSeq !== searchSequenceRef.current) {
@@ -480,7 +480,7 @@ export default function JobFinder() {
               )}
             </div>
             <div className="relative group">
-              <input 
+              <input
                 id="job-role-input"
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
@@ -501,7 +501,7 @@ export default function JobFinder() {
               )}
             </div>
           </div>
-          
+
           <div className="md:col-span-3">
             <div className="flex items-center justify-between mb-1.5 px-0.5">
               <label htmlFor="job-location-input" className="text-xs font-semibold text-[var(--hf-text)] block">
@@ -518,7 +518,7 @@ export default function JobFinder() {
               )}
             </div>
             <div className="relative group">
-              <input 
+              <input
                 id="job-location-input"
                 value={location}
                 onChange={(e) => handleLocationChange(e.target.value)}
@@ -541,8 +541,8 @@ export default function JobFinder() {
           </div>
 
           <div className="md:col-span-4 flex items-center gap-2">
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={loading}
               className="hf-btn-primary flex-1 min-h-[44px] py-2.5 px-4 flex items-center justify-center gap-2 disabled:opacity-50"
             >
@@ -614,14 +614,14 @@ export default function JobFinder() {
               {error}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <button 
+              <button
                 id="retry-search-button"
                 onClick={() => handleSearchWithQuery(query.trim() || activeTargetRole || "Full Stack Developer", location)}
                 className="min-h-[44px] px-5 py-2.5 bg-[var(--hf-cta)] hover:opacity-90 text-white rounded-lg text-xs font-semibold tracking-wide shadow-xs transition-all cursor-pointer"
               >
                 Retry search
               </button>
-              <button 
+              <button
                 id="fallback-search-button"
                 onClick={() => handleSearchWithQuery(query.trim() || activeTargetRole || "Full Stack Developer", location, undefined, true)}
                 className="min-h-[44px] px-4 py-2.5 bg-[var(--hf-surface-secondary)] hover:bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] border border-[var(--hf-border)] rounded-lg text-xs font-semibold tracking-wide transition-all cursor-pointer flex items-center gap-1.5"
@@ -629,7 +629,7 @@ export default function JobFinder() {
                 <Sparkles className="w-3.5 h-3.5 text-[var(--hf-teal)]" />
                 <span>Search public feeds</span>
               </button>
-              <button 
+              <button
                 onClick={handleResetSearch}
                 className="min-h-[44px] px-4 py-2.5 bg-[var(--hf-surface-secondary)] hover:bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] border border-[var(--hf-border)] rounded-lg text-xs font-semibold tracking-wide transition-all cursor-pointer flex items-center gap-1.5"
               >
@@ -647,7 +647,7 @@ export default function JobFinder() {
                 title={isIndiaSearch ? "No sufficiently relevant live job listings found in India" : "No matching live job listings were found"}
                 targetRole={query || activeTargetRole || "Current search"}
                 description={
-                  isIndiaSearch 
+                  isIndiaSearch
                     ? `No live postings from verified external feeds currently match "${query}" with strict India eligibility. Worldwide or incompatible location roles were filtered out to protect relevance.`
                     : "No matching live job listings were found for this search from verified external sources. Try another role title, broader location, or alternative keywords."
                 }
@@ -715,11 +715,10 @@ export default function JobFinder() {
                         Selected for analysis and application actions
                       </span>
                       {currentActiveJob.relevanceLabel && (
-                        <span className={`px-2 py-0.5 rounded-sm text-[11px] font-semibold border ${
-                          currentActiveJob.relevanceLabel.toLowerCase().includes('exact')
+                        <span className={`px-2 py-0.5 rounded-sm text-[11px] font-semibold border ${currentActiveJob.relevanceLabel.toLowerCase().includes('exact')
                             ? 'bg-[var(--hf-mint)]/30 text-[var(--hf-success)] border-[var(--hf-success)]'
                             : 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/40'
-                        }`}>
+                          }`}>
                           {currentActiveJob.relevanceLabel}
                         </span>
                       )}
@@ -936,7 +935,7 @@ export default function JobFinder() {
           </>
         )}
       </div>
-      
+
       {!hasSearched && (
         <div className="py-16 text-center">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
@@ -976,16 +975,16 @@ export default function JobFinder() {
 
 function TargetIcon(props: any) {
   return (
-    <svg 
+    <svg
       {...props}
-      xmlns="http://www.w3.org/2000/svg" 
-      width="24" 
-      height="24" 
-      viewBox="0 0 24 24" 
-      fill="none" 
-      stroke="currentColor" 
-      strokeWidth="2" 
-      strokeLinecap="round" 
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
       strokeLinejoin="round"
     >
       <circle cx="12" cy="12" r="10" />
@@ -1033,9 +1032,8 @@ function JobListingCard({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index * 0.04, 0.3) }}
-      className={`hf-card hf-card-interactive p-5 sm:p-6 flex flex-col relative group font-sans ${
-        isSelected ? 'ring-2 ring-[var(--hf-cta)]' : ''
-      }`}
+      className={`hf-card hf-card-interactive p-5 sm:p-6 flex flex-col relative group font-sans ${isSelected ? 'ring-2 ring-[var(--hf-cta)]' : ''
+        }`}
     >
       {/* 1. Opportunity Header (Company & Top-Level Match Signals) */}
       <div className="flex items-start justify-between gap-3 mb-2">
@@ -1052,11 +1050,10 @@ function JobListingCard({
         <div className="flex items-center gap-2 shrink-0">
           {/* SECONDARY: Relevance Label */}
           <span
-            className={`text-xs font-medium font-sans px-2 py-0.5 rounded-md border ${
-              isExact
+            className={`text-xs font-medium font-sans px-2 py-0.5 rounded-md border ${isExact
                 ? 'bg-[var(--hf-mint)]/20 text-[var(--hf-success)] border-[var(--hf-success)]/30'
                 : 'bg-[var(--hf-surface-secondary)] text-[var(--hf-text-secondary)] border-[var(--hf-border)]'
-            }`}
+              }`}
           >
             {job.relevanceLabel || (isExact ? 'Exact match' : 'Related match')}
           </span>
@@ -1064,13 +1061,12 @@ function JobListingCard({
           {/* PRIMARY: Fit Score (Strongest visual emphasis) */}
           {job.matchScore !== undefined && (
             <span
-              className={`text-xs font-bold font-sans tabular-nums px-2.5 py-0.5 rounded-md border ${
-                job.matchScore >= 80
+              className={`text-xs font-bold font-sans tabular-nums px-2.5 py-0.5 rounded-md border ${job.matchScore >= 80
                   ? 'bg-[var(--hf-mint)]/40 text-[var(--hf-success)] border-[var(--hf-success)]/40'
                   : job.matchScore >= 60
-                  ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30'
-                  : 'bg-rose-500/15 text-[var(--hf-error)] border-rose-500/30'
-              }`}
+                    ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30'
+                    : 'bg-rose-500/15 text-[var(--hf-error)] border-rose-500/30'
+                }`}
             >
               {job.matchScore}% fit
             </span>
@@ -1175,7 +1171,7 @@ function JobListingCard({
         <span>
           {job.source ? `Source: ${job.source}` : 'External listing'}
         </span>
-        <a 
+        <a
           href={job.link}
           target="_blank"
           rel="noopener noreferrer"
@@ -1187,13 +1183,12 @@ function JobListingCard({
       </div>
 
       <div className="flex gap-2">
-        <button 
+        <button
           onClick={() => onSelect(job)}
-          className={`w-full min-h-[44px] py-2 px-3 rounded-lg text-xs font-semibold font-sans transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-            isSelected 
-              ? 'bg-[var(--hf-mint)]/30 text-[var(--hf-success)] border border-[var(--hf-success)]/40' 
+          className={`w-full min-h-[44px] py-2 px-3 rounded-lg text-xs font-semibold font-sans transition-all flex items-center justify-center gap-1.5 cursor-pointer ${isSelected
+              ? 'bg-[var(--hf-mint)]/30 text-[var(--hf-success)] border border-[var(--hf-success)]/40'
               : 'bg-[var(--hf-surface-secondary)] hover:bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] border border-[var(--hf-border)]'
-          }`}
+            }`}
         >
           {isSelected ? (
             <>
@@ -1211,14 +1206,14 @@ function JobListingCard({
 
       {isSelected && (
         <div className="flex gap-2 mt-2">
-          <button 
+          <button
             onClick={() => onAlignResume(job)}
             className="flex-1 min-h-[44px] bg-[var(--hf-cta)] hover:opacity-90 text-white font-medium font-sans text-xs py-2 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
           >
             <span>Analyze compatibility</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
-          <button 
+          <button
             onClick={() => onTrackJob(job)}
             className="min-h-[44px] min-w-[44px] px-3.5 bg-[var(--hf-surface-secondary)] hover:bg-[var(--hf-surface)] border border-[var(--hf-border)] text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] rounded-lg transition-all flex items-center justify-center cursor-pointer"
             title="Add to pipeline"

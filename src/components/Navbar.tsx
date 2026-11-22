@@ -126,14 +126,14 @@ export default function Navbar({ user }: NavbarProps) {
         aria-label="Main Navigation"
         className="fixed top-0 left-0 right-0 z-[100] bg-[var(--hf-bg)] border-b-[1.5px] border-[var(--hf-ink-border)] transition-colors"
       >
-        <div className={cn("mx-auto px-4 sm:px-6 lg:px-8", isPublicRoute ? "max-w-7xl" : "max-w-full")}>
-          <div className="flex justify-between h-16 items-center gap-4">
+        <div className={cn("mx-auto px-3 sm:px-6 lg:px-8", isPublicRoute ? "max-w-7xl" : "max-w-full")}>
+          <div className="flex justify-between h-16 items-center gap-2 sm:gap-4">
             {/* Left: Menu Trigger + Editorial Masthead Brand */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               {!isPublicRoute && (
                 <button 
                   onClick={() => setIsDrawerOpen(true)}
-                  className="min-h-[38px] min-w-[38px] flex items-center justify-center -ml-1.5 text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)] rounded border border-[var(--hf-ink-border)] transition-colors lg:hidden cursor-pointer"
+                  className="min-h-[38px] min-w-[38px] flex items-center justify-center -ml-0.5 sm:-ml-1.5 text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)] rounded border border-[var(--hf-ink-border)] transition-colors lg:hidden cursor-pointer shrink-0"
                   aria-label="Open navigation menu"
                   aria-expanded={isDrawerOpen}
                   aria-controls="mobile-navigation-drawer"
@@ -144,16 +144,16 @@ export default function Navbar({ user }: NavbarProps) {
               {isPublicRoute && (
                 <button
                   onClick={() => setIsPublicMenuOpen((prev) => !prev)}
-                  className="min-h-[38px] min-w-[38px] flex items-center justify-center -ml-1.5 text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)] rounded border border-[var(--hf-ink-border)] transition-colors lg:hidden cursor-pointer"
+                  className="min-h-[38px] min-w-[38px] flex items-center justify-center -ml-0.5 sm:-ml-1.5 text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)] rounded border border-[var(--hf-ink-border)] transition-colors lg:hidden cursor-pointer shrink-0"
                   aria-label="Toggle menu"
                   aria-expanded={isPublicMenuOpen}
                 >
                   {isPublicMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
                 </button>
               )}
-              <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2.5 group py-1" aria-label="AI HireFlow Home">
+              <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2 sm:gap-2.5 group py-1 min-w-0" aria-label="AI HireFlow Home">
                 <HireFlowLogo className="w-7 h-7 shrink-0" />
-                <span className="font-serif-display font-semibold text-lg tracking-tight text-[var(--hf-text)]">
+                <span className="font-serif-display font-semibold text-base sm:text-lg tracking-tight text-[var(--hf-text)] truncate">
                   AI HireFlow
                 </span>
               </Link>
@@ -199,7 +199,7 @@ export default function Navbar({ user }: NavbarProps) {
             )}
 
             {/* Right: Search, Theme, Account / Enter CTA */}
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               {!isPublicRoute && (
                 <Suspense fallback={null}>
                   <HeaderQuickSearch />
@@ -324,7 +324,7 @@ export default function Navbar({ user }: NavbarProps) {
                   key={item.path}
                   to={item.path}
                   className={cn(
-                    "block px-3 py-2 rounded-sm font-sans text-sm font-medium transition-colors",
+                    "block min-h-[42px] px-3 py-2.5 rounded-sm font-sans text-sm font-medium transition-colors",
                     location.pathname === item.path
                       ? "bg-[var(--hf-surface)] text-[var(--hf-text)] border border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)]"
                       : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)]"
@@ -333,6 +333,28 @@ export default function Navbar({ user }: NavbarProps) {
                   {item.name}
                 </Link>
               ))}
+              {!user && (
+                <div className="pt-3 mt-2 border-t border-[var(--hf-border)] grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsPublicMenuOpen(false);
+                      handleOpenSignIn();
+                    }}
+                    className="hf-btn-secondary min-h-[42px] text-xs cursor-pointer"
+                  >
+                    Sign in
+                  </button>
+                  <Link
+                    to="/dashboard"
+                    onClick={() => setIsPublicMenuOpen(false)}
+                    className="hf-btn-primary min-h-[42px] text-xs gap-1.5"
+                  >
+                    <span>Explore app</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
@@ -467,7 +489,7 @@ export default function Navbar({ user }: NavbarProps) {
               role="dialog"
               aria-modal="true"
               aria-label="Mobile Navigation Menu"
-              className="fixed top-0 left-0 bottom-0 w-72 bg-[var(--hf-bg)] border-r-[1.5px] border-[var(--hf-ink-border)] z-[120] flex flex-col pt-16 shadow-xl"
+              className="fixed top-0 left-0 bottom-0 h-[100dvh] w-72 max-w-[85vw] bg-[var(--hf-bg)] border-r-[1.5px] border-[var(--hf-ink-border)] z-[120] flex flex-col pt-16 safe-area-pb shadow-xl"
             >
               <div className="absolute top-3.5 right-3.5">
                 <button 

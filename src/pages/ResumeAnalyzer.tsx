@@ -13,11 +13,11 @@ import { AnimatedCounter } from '../components/AnimatedPrimitives';
 import { useSystemOS } from '../context/SystemOSContext';
 import { isDemoRole, isDemoSkills } from '../utils/demoDataSanitizer';
 import { ActiveJobContext, extractJobSkills, getActiveJobKey, formatActiveJobDescription, getStoredActiveJob } from '../utils/jobContextManager';
-import { 
-  FileUp, 
-  CheckCircle2, 
-  AlertCircle, 
-  Loader2, 
+import {
+  FileUp,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
   FileText,
   Copy,
   Target,
@@ -27,7 +27,7 @@ import {
   UserCheck,
   Zap,
   ArrowRight,
-  Search, 
+  Search,
   Edit3,
   GraduationCap,
   ShieldCheck,
@@ -320,7 +320,7 @@ export default function ResumeAnalyzer() {
       } else {
         sessionStorage.removeItem('resume_analyzer_result');
       }
-    } catch (e) {}
+    } catch (e) { }
   }, [analysis]);
 
   useEffect(() => {
@@ -333,7 +333,7 @@ export default function ResumeAnalyzer() {
       } else {
         sessionStorage.removeItem('resume_analyzer_cover_letter');
       }
-    } catch (e) {}
+    } catch (e) { }
   }, [coverLetter]);
 
   useEffect(() => {
@@ -346,7 +346,7 @@ export default function ResumeAnalyzer() {
       } else {
         sessionStorage.removeItem('resume_analyzer_cache_source');
       }
-    } catch (e) {}
+    } catch (e) { }
   }, [cacheSource]);
 
   useEffect(() => {
@@ -359,7 +359,7 @@ export default function ResumeAnalyzer() {
       } else {
         sessionStorage.removeItem('resume_analyzer_job_desc');
       }
-    } catch (e) {}
+    } catch (e) { }
   }, [jobDesc]);
 
   // Reconnect to active background job if navigating back or refreshing
@@ -462,7 +462,7 @@ export default function ResumeAnalyzer() {
       sessionStorage.removeItem('resume_analyzer_cover_letter');
       sessionStorage.removeItem('resume_analyzer_cache_source');
       sessionStorage.removeItem('resume_analyzer_job_desc');
-    } catch (e) {}
+    } catch (e) { }
   };
 
   // Detect active job changes and automatically synchronize Analyzer
@@ -474,7 +474,7 @@ export default function ResumeAnalyzer() {
       activeJobKeyRef.current = currentKey;
       try {
         sessionStorage.setItem('resume_analyzer_active_job_key', currentKey);
-      } catch (e) {}
+      } catch (e) { }
       return;
     }
 
@@ -503,7 +503,7 @@ export default function ResumeAnalyzer() {
           if (currentKey) {
             sessionStorage.setItem('resume_analyzer_active_job_key', currentKey);
           }
-        } catch (e) {}
+        } catch (e) { }
         return;
       }
 
@@ -523,7 +523,7 @@ export default function ResumeAnalyzer() {
           sessionStorage.removeItem('resume_analyzer_result');
           sessionStorage.removeItem('resume_analyzer_cover_letter');
           sessionStorage.removeItem('resume_analyzer_cache_source');
-        } catch (e) {}
+        } catch (e) { }
       } else {
         // Active job was unselected / cleared
         // Only reset if there is NO existing completed analysis to prevent normal navigation from wiping results
@@ -541,7 +541,7 @@ export default function ResumeAnalyzer() {
             sessionStorage.removeItem('resume_analyzer_result');
             sessionStorage.removeItem('resume_analyzer_cover_letter');
             sessionStorage.removeItem('resume_analyzer_cache_source');
-          } catch (e) {}
+          } catch (e) { }
         }
       }
     }
@@ -553,7 +553,7 @@ export default function ResumeAnalyzer() {
       setJobDesc(location.state.jobDescription);
       try {
         sessionStorage.setItem('resume_analyzer_job_desc', location.state.jobDescription);
-      } catch (e) {}
+      } catch (e) { }
       if (location.state?.forceResetAnalysis) {
         setAnalysis(null);
         setCoverLetter(null);
@@ -563,7 +563,7 @@ export default function ResumeAnalyzer() {
           sessionStorage.removeItem('resume_analyzer_result');
           sessionStorage.removeItem('resume_analyzer_cover_letter');
           sessionStorage.removeItem('resume_analyzer_cache_source');
-        } catch (e) {}
+        } catch (e) { }
       }
     }
   }, [location.state]);
@@ -603,8 +603,8 @@ export default function ResumeAnalyzer() {
         for (const line of lines.slice(0, 3)) {
           const cleaned = line.replace(/^(role|position|job title|title|target role)\s*[:\-]\s*/i, '').trim();
           if (
-            cleaned.length > 2 && 
-            cleaned.length < 60 && 
+            cleaned.length > 2 &&
+            cleaned.length < 60 &&
             !/^(about|overview|company|responsibilities|qualifications|requirements|we are|who we are|location|salary|benefits)/i.test(cleaned) &&
             !isDemoRole(cleaned)
           ) {
@@ -834,7 +834,7 @@ export default function ResumeAnalyzer() {
 
       const rawCatScore = typeof matched.score === 'number' ? matched.score : Number(matched.score);
       const catScore = !isNaN(rawCatScore) ? Math.min(100, Math.max(0, Math.round(rawCatScore))) : fallbackCategoryScore;
-      
+
       // Full-precision calculation, 1-decimal rounding for display
       const rawEarned = (catScore / 100) * canon.weight;
       totalScore += rawEarned;
@@ -899,14 +899,14 @@ export default function ResumeAnalyzer() {
     // 2. Missing Keywords: strictly mutually exclusive with keywordsFound & resume evidence
     let rawMissingKeywords: string[] = Array.isArray(analysis.missingKeywords)
       ? analysis.missingKeywords
-          .map(String)
-          .filter((k: string) => {
-            const cleanK = k.toLowerCase().trim();
-            if (!cleanK) return false;
-            if (keywordsFoundLower.has(cleanK)) return false;
-            if (activeResumeLower.includes(cleanK) && cleanK.length >= 3) return false;
-            return true;
-          })
+        .map(String)
+        .filter((k: string) => {
+          const cleanK = k.toLowerCase().trim();
+          if (!cleanK) return false;
+          if (keywordsFoundLower.has(cleanK)) return false;
+          if (activeResumeLower.includes(cleanK) && cleanK.length >= 3) return false;
+          return true;
+        })
       : [];
 
     if (!isVueInJD && !isVueInResume) {
@@ -966,13 +966,13 @@ export default function ResumeAnalyzer() {
       Array.isArray(analysis.missingKeywordAnalysis) && analysis.missingKeywordAnalysis.length > 0
         ? analysis.missingKeywordAnalysis
         : rawMissingKeywords.slice(0, 4).map((kw: string) => ({
-            keyword: kw,
-            whyItMatters: '',
-            suggestedRewrite: '',
-            confidence_level: 'high',
-            isInferred: false,
-            inferredNote: ''
-          }))
+          keyword: kw,
+          whyItMatters: '',
+          suggestedRewrite: '',
+          confidence_level: 'high',
+          isInferred: false,
+          inferredNote: ''
+        }))
     )
       .filter((item: any) => {
         const kw = String(item.keyword || '').trim().toLowerCase();
@@ -1027,8 +1027,8 @@ export default function ResumeAnalyzer() {
     const rawStrengths = Array.isArray(analysis.strengths) && analysis.strengths.length > 0
       ? analysis.strengths.map(String).filter(Boolean)
       : normalizedBreakdown
-          .filter((cat: any) => (cat.score ?? 0) >= 70)
-          .map((cat: any) => `${cat.category}: ${cat.explanation || 'Demonstrated foundational technical capabilities.'}`);
+        .filter((cat: any) => (cat.score ?? 0) >= 70)
+        .map((cat: any) => `${cat.category}: ${cat.explanation || 'Demonstrated foundational technical capabilities.'}`);
 
     const unsupportedToolsToCheck = [
       'cursor', 'copilot', 'github copilot', 'docker', 'kubernetes', 'aws', 'gcp', 'azure',
@@ -1087,14 +1087,14 @@ export default function ResumeAnalyzer() {
     const rawWeaknesses = Array.isArray(analysis.weaknesses) && analysis.weaknesses.length > 0
       ? analysis.weaknesses
       : normalizedBreakdown
-          .filter((cat: any) => (cat.score ?? 0) < 75)
-          .map((cat: any) => ({
-            problem: `${cat.category} score is calibrated below top-tier threshold (${cat.score ?? 0}/100).`,
-            whyItMatters: cat.explanation || 'Deficiencies in this category directly reduce recruiter screening pass-rates.',
-            howToFix: Array.isArray(cat.recommendations) && cat.recommendations[0]
-              ? cat.recommendations[0]
-              : 'Add concrete metrics, throughput improvements, and role-specific keywords.'
-          }));
+        .filter((cat: any) => (cat.score ?? 0) < 75)
+        .map((cat: any) => ({
+          problem: `${cat.category} score is calibrated below top-tier threshold (${cat.score ?? 0}/100).`,
+          whyItMatters: cat.explanation || 'Deficiencies in this category directly reduce recruiter screening pass-rates.',
+          howToFix: Array.isArray(cat.recommendations) && cat.recommendations[0]
+            ? cat.recommendations[0]
+            : 'Add concrete metrics, throughput improvements, and role-specific keywords.'
+        }));
 
     const weaknesses = rawWeaknesses.map((w: any) => {
       let problem = '';
@@ -1144,11 +1144,11 @@ export default function ResumeAnalyzer() {
     const rawSkillsAnalysis = Array.isArray(analysis.skillsAnalysis) && analysis.skillsAnalysis.length > 0
       ? analysis.skillsAnalysis
       : keywordsFound.slice(0, 5).map((kw: string) => ({
-          skill: kw,
-          type: 'explicit',
-          confidence_level: 'high',
-          evidence: 'Identified directly in candidate resume'
-        }));
+        skill: kw,
+        type: 'explicit',
+        confidence_level: 'high',
+        evidence: 'Identified directly in candidate resume'
+      }));
 
     const skillsAnalysis = rawSkillsAnalysis
       .filter((s: any) => {
@@ -1185,9 +1185,9 @@ export default function ResumeAnalyzer() {
     const formattingSuggestions: string[] = Array.isArray(analysis.formattingSuggestions) && analysis.formattingSuggestions.length > 0
       ? analysis.formattingSuggestions.map(String).filter(Boolean)
       : normalizedBreakdown.find((b: any) => b.category?.includes('Structure'))?.recommendations || [
-          "Ensure standard section headers (Experience, Technical Skills, Education) for clean ATS column parsing.",
-          "Keep bullet lengths between 1-2 lines for optimal recruiter scanning velocity."
-        ];
+        "Ensure standard section headers (Experience, Technical Skills, Education) for clean ATS column parsing.",
+        "Keep bullet lengths between 1-2 lines for optimal recruiter scanning velocity."
+      ];
 
     // Extract real candidate resume bullets for anchoring
     const realResumeBullets: string[] = [];
@@ -1387,7 +1387,7 @@ export default function ResumeAnalyzer() {
       const isTruncated = e.code === 'OUTPUT_TRUNCATED' || e.code === 'AI_RESPONSE_TRUNCATED' || e.message?.includes('too large');
       const failureCategory = isTimeout ? 'TIMEOUT' : isTruncated ? 'OUTPUT_TRUNCATED' : (e.status === 502 || e.status === 520 ? 'UPSTREAM_ERROR' : 'PROVIDER_ERROR');
       console.warn(`[AI HireFlow][Diagnostics] request_id=${clRequestId}, request_purpose=COVER_LETTER, endpoint=/api/velona/generate, provider_duration_ms=${clDuration}, http_status=${e.status || 500}, finish_reason=${isTruncated ? 'length' : 'error'}, parse_status=FAILED, failure_category=${failureCategory}, request_count=1`);
-      
+
       let friendlyMsg = 'Cover letter generation failed. Please click Retry Cover Letter.';
       if (isTimeout) {
         friendlyMsg = 'Cover letter generation timed out. Please click Retry Cover Letter.';
@@ -1508,7 +1508,7 @@ export default function ResumeAnalyzer() {
 
     // Validation: Require either saved master resume OR successfully extracted resume text
     const isUsingMaster = useSavedResume && !!masterResume && !isUploadMode;
-    
+
     if (isExtracting) {
       setError("Document text extraction is in progress. Please wait a moment.");
       isAnalyzingRef.current = false;
@@ -1557,12 +1557,12 @@ export default function ResumeAnalyzer() {
       } else {
         throw new Error("Resume text could not be extracted yet. Please upload a resume or retry extraction.");
       }
-      
+
       const fileTypeForAnalysis = fileType;
 
       // STEP 1: Check In-Memory (Browser) Cache
       const inMemoryKey = cacheManager.generateResumeKey(text, jobDesc);
-      
+
       let inMemoryCached = null;
       try {
         inMemoryCached = cacheManager.get<{ analysis: any, coverLetter: string | null }>(inMemoryKey);
@@ -1594,17 +1594,17 @@ export default function ResumeAnalyzer() {
         const validCL = persistentCached.coverLetter && persistentCached.coverLetter.trim().length >= 120 ? persistentCached.coverLetter.trim() : null;
         setCoverLetter(validCL);
         setCacheSource('persistent');
-        
+
         // Sync back to in-memory for even faster subsequent access
         try {
-          cacheManager.set(inMemoryKey, { 
-            analysis: persistentCached.analysis, 
-            coverLetter: validCL 
+          cacheManager.set(inMemoryKey, {
+            analysis: persistentCached.analysis,
+            coverLetter: validCL
           }, 24 * 60 * 60 * 1000);
         } catch (e) {
           console.warn('Failed to sync Firestore cache to runtime memory');
         }
-        
+
         isAnalyzingRef.current = false;
         setIsAnalyzing(false);
         return;
@@ -1617,7 +1617,7 @@ export default function ResumeAnalyzer() {
         setIsAnalyzing(false);
         return;
       }
-      
+
       // Execute primary resume audit via Asynchronous Job Architecture
       setAnalysisStatus('Auditing resume against ATS benchmarks...');
       const analysisResult = await analysisJobService.runAsyncAnalysis({
@@ -1642,7 +1642,7 @@ export default function ResumeAnalyzer() {
       setAnalysis(analysisResult);
       try {
         sessionStorage.setItem('resume_analyzer_result', JSON.stringify(analysisResult));
-      } catch (e) {}
+      } catch (e) { }
 
       // Synchronize active job context across system modules
       const derivedCtx = getAnalyzerJobContext(analysisResult);
@@ -1650,19 +1650,19 @@ export default function ResumeAnalyzer() {
       if (targetRole) {
         const syncedJob: ActiveJobContext = currentActiveJob && !isDemoRole(currentActiveJob.title)
           ? {
-              ...currentActiveJob,
-              skills: derivedCtx.skills.length > 0 ? derivedCtx.skills : currentActiveJob.skills,
-              description: jobDesc || currentActiveJob.description,
-              selectedAt: Date.now()
-            }
+            ...currentActiveJob,
+            skills: derivedCtx.skills.length > 0 ? derivedCtx.skills : currentActiveJob.skills,
+            description: jobDesc || currentActiveJob.description,
+            selectedAt: Date.now()
+          }
           : {
-              title: targetRole,
-              company: derivedCtx.company || 'Target Opportunity',
-              skills: derivedCtx.skills,
-              description: jobDesc || derivedCtx.description,
-              source: 'analyzer',
-              selectedAt: Date.now()
-            };
+            title: targetRole,
+            company: derivedCtx.company || 'Target Opportunity',
+            skills: derivedCtx.skills,
+            description: jobDesc || derivedCtx.description,
+            source: 'analyzer',
+            selectedAt: Date.now()
+          };
         const syncedKey = getActiveJobKey(syncedJob);
         analyzerGeneratedJobKeyRef.current = syncedKey;
         activeJobKeyRef.current = syncedKey;
@@ -1670,7 +1670,7 @@ export default function ResumeAnalyzer() {
           if (syncedKey) {
             sessionStorage.setItem('resume_analyzer_active_job_key', syncedKey);
           }
-        } catch (e) {}
+        } catch (e) { }
         setCurrentActiveJob(syncedJob);
       }
 
@@ -1744,7 +1744,7 @@ export default function ResumeAnalyzer() {
 
   const isPrePopulated = !!masterResume && useSavedResume && !isUploadMode;
 
-  const formattedLastUpdated = masterResume?.updatedAt 
+  const formattedLastUpdated = masterResume?.updatedAt
     ? new Date(masterResume.updatedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
     : 'Recently Saved';
 
@@ -1798,14 +1798,14 @@ export default function ResumeAnalyzer() {
                   {error.toLowerCase().includes('gateway') || error.toLowerCase().includes('502') || error.toLowerCase().includes('503') || error.toLowerCase().includes('520') || error.toLowerCase().includes('524') || error.toLowerCase().includes('cloudflare')
                     ? 'Provider gateway error'
                     : error.toLowerCase().includes('time') || error.toLowerCase().includes('504')
-                    ? 'Request timeout'
-                    : error.toLowerCase().includes('auth') || error.toLowerCase().includes('api key')
-                    ? 'Authentication notice'
-                    : error.toLowerCase().includes('balance') || error.toLowerCase().includes('credit') || error.toLowerCase().includes('rate')
-                    ? 'Credit quota notice'
-                    : error.toLowerCase().includes('parse') || error.toLowerCase().includes('schema') || error.toLowerCase().includes('truncated')
-                    ? 'Response parsing error'
-                    : 'Analysis error'}
+                      ? 'Request timeout'
+                      : error.toLowerCase().includes('auth') || error.toLowerCase().includes('api key')
+                        ? 'Authentication notice'
+                        : error.toLowerCase().includes('balance') || error.toLowerCase().includes('credit') || error.toLowerCase().includes('rate')
+                          ? 'Credit quota notice'
+                          : error.toLowerCase().includes('parse') || error.toLowerCase().includes('schema') || error.toLowerCase().includes('truncated')
+                            ? 'Response parsing error'
+                            : 'Analysis error'}
                 </span>
               </div>
               <p className="text-xs text-[var(--hf-text-secondary)] mt-1.5 leading-relaxed">
@@ -1923,7 +1923,7 @@ export default function ResumeAnalyzer() {
 
       {/* Normal Input Setup Section (Hidden during active analysis and when results are shown) */}
       {!analysis && !isAnalyzing ? (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           className="space-y-6"
@@ -2078,7 +2078,7 @@ export default function ResumeAnalyzer() {
                 ) : (
                   /* Standard PDF / Scanned / Image Upload Dropzone */
                   <div>
-                    <label 
+                    <label
                       onDragOver={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -2092,13 +2092,13 @@ export default function ResumeAnalyzer() {
                         (isAnalyzing || isExtracting) && "pointer-events-none opacity-80"
                       )}
                     >
-                      <input 
-                        type="file" 
-                        className="hidden" 
-                        accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp" 
+                      <input
+                        type="file"
+                        className="hidden"
+                        accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp"
                         onChange={handleFileChange}
                         disabled={isAnalyzing || isExtracting}
-                        aria-label="Upload resume file (PDF, DOCX, TXT, or Image)" 
+                        aria-label="Upload resume file (PDF, DOCX, TXT, or Image)"
                       />
                       {isExtracting ? (
                         <div className="text-center px-4" role="status" aria-live="polite">
@@ -2219,8 +2219,8 @@ export default function ResumeAnalyzer() {
             <div className="hf-card p-6 sm:p-7 flex flex-col justify-between space-y-5">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <label 
-                    htmlFor="target-job-description" 
+                  <label
+                    htmlFor="target-job-description"
                     className="block text-sm font-semibold text-[var(--hf-text)] flex items-center gap-1.5"
                   >
                     <Target className="w-4 h-4 text-[var(--hf-cta)]" aria-hidden="true" />
@@ -2278,7 +2278,7 @@ export default function ResumeAnalyzer() {
                             sessionStorage.removeItem('resume_analyzer_cover_letter');
                             sessionStorage.removeItem('resume_analyzer_cache_source');
                             sessionStorage.removeItem('resume_analyzer_job_desc');
-                          } catch (e) {}
+                          } catch (e) { }
                         }}
                         className="text-[11px] text-[var(--hf-text-muted)] hover:text-[var(--hf-error)] underline cursor-pointer"
                       >
@@ -2335,8 +2335,8 @@ export default function ResumeAnalyzer() {
 
                 {(() => {
                   const isUsingMaster = useSavedResume && !!masterResume && !isUploadMode;
-                  const canAnalyze = isUsingMaster 
-                    ? Boolean(masterResume) 
+                  const canAnalyze = isUsingMaster
+                    ? Boolean(masterResume)
                     : Boolean(extractedDoc && extractedDoc.text && extractedDoc.text.trim().length >= 25);
 
                   return (
@@ -2364,7 +2364,7 @@ export default function ResumeAnalyzer() {
                       </button>
                       {!canAnalyze && file && !isExtracting && (
                         <span className="text-[11px] text-[var(--hf-error)] font-medium">
-                          {extractedDoc && extractedDoc.text.trim().length < 25 
+                          {extractedDoc && extractedDoc.text.trim().length < 25
                             ? 'Insufficient text: document contains fewer than 25 characters.'
                             : 'Resume text could not be extracted yet.'}
                         </span>
@@ -2380,7 +2380,7 @@ export default function ResumeAnalyzer() {
 
       {/* Real ATS Analysis Result Area */}
       {normalizedAnalysis && !isAnalyzing ? (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           className="space-y-8"
@@ -2403,10 +2403,10 @@ export default function ResumeAnalyzer() {
               const scoreVal = typeof normalizedAnalysis.score === 'number' ? normalizedAnalysis.score : 0;
               const isHigh = scoreVal >= 80;
               const isMedium = scoreVal >= 65 && scoreVal < 80;
-              const bandLabel = isHigh 
-                ? (normalizedAnalysis.atsCompatibility || 'Strong match') 
-                : isMedium 
-                  ? (normalizedAnalysis.atsCompatibility || 'Competitive alignment') 
+              const bandLabel = isHigh
+                ? (normalizedAnalysis.atsCompatibility || 'Strong match')
+                : isMedium
+                  ? (normalizedAnalysis.atsCompatibility || 'Competitive alignment')
                   : (normalizedAnalysis.atsCompatibility || 'Needs improvement');
               const hasJobDesc = !!(jobDesc && jobDesc.trim());
               const jobContext = getAnalyzerJobContext();
@@ -2420,7 +2420,7 @@ export default function ResumeAnalyzer() {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className={cn(
                           "px-2.5 py-1 text-xs font-medium rounded-full",
-                          isHigh 
+                          isHigh
                             ? "bg-[var(--hf-mint)]/30 text-[var(--hf-success)] border border-[var(--hf-success)]/20"
                             : isMedium
                               ? "bg-[var(--hf-cta)]/10 text-[var(--hf-cta)] border border-[var(--hf-cta)]/20"
@@ -2553,10 +2553,10 @@ export default function ResumeAnalyzer() {
                               transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                               className={cn(
                                 "h-full rounded-full",
-                                isCatHigh 
-                                  ? "bg-[var(--hf-success)]" 
-                                  : isCatMed 
-                                    ? "bg-[var(--hf-cta)]" 
+                                isCatHigh
+                                  ? "bg-[var(--hf-success)]"
+                                  : isCatMed
+                                    ? "bg-[var(--hf-cta)]"
                                     : "bg-[var(--hf-warning)]"
                               )}
                             />
@@ -2585,8 +2585,8 @@ export default function ResumeAnalyzer() {
                     </span>
                     <div className="flex items-center gap-1.5 flex-wrap tabular-nums font-medium text-[var(--hf-text)]">
                       {normalizedAnalysis.scoreBreakdown.map((cat: any, i: number) => {
-                        const pts = typeof cat.earnedPoints === 'number' 
-                          ? cat.earnedPoints.toFixed(1) 
+                        const pts = typeof cat.earnedPoints === 'number'
+                          ? cat.earnedPoints.toFixed(1)
                           : Math.round(((cat.score || 0) * (cat.weight || 0)) / 100);
                         return (
                           <span key={i}>
@@ -2792,8 +2792,8 @@ export default function ResumeAnalyzer() {
                             confLevel === 'high'
                               ? "text-[var(--hf-success)]"
                               : confLevel === 'medium'
-                              ? "text-[var(--hf-warning)]"
-                              : "text-[var(--hf-text-muted)]"
+                                ? "text-[var(--hf-warning)]"
+                                : "text-[var(--hf-text-muted)]"
                           )}>
                             {confText}
                           </span>
@@ -2840,130 +2840,130 @@ export default function ResumeAnalyzer() {
             {/* 8. MISSING KEYWORDS / SKILL GAPS */}
             {((Array.isArray(normalizedAnalysis.missingKeywordAnalysis) && normalizedAnalysis.missingKeywordAnalysis.length > 0) ||
               (Array.isArray(normalizedAnalysis.missingKeywords) && normalizedAnalysis.missingKeywords.length > 0)) && (
-              <div id="section-missing-keywords" className="hf-card p-6 md:p-8 space-y-5">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-[var(--hf-border)]">
-                  <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-lg bg-[var(--hf-warning)]/10 border border-[var(--hf-warning)]/20 text-[var(--hf-warning)]">
-                      <Target className="w-4 h-4" />
+                <div id="section-missing-keywords" className="hf-card p-6 md:p-8 space-y-5">
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-[var(--hf-border)]">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-2 rounded-lg bg-[var(--hf-warning)]/10 border border-[var(--hf-warning)]/20 text-[var(--hf-warning)]">
+                        <Target className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-sm text-[var(--hf-text)]">
+                          Missing keywords and skill gaps
+                        </h3>
+                        <p className="text-xs text-[var(--hf-text-muted)]">
+                          Identified role requirements not clearly evidenced in your current resume
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-semibold text-sm text-[var(--hf-text)]">
-                        Missing keywords and skill gaps
-                      </h3>
-                      <p className="text-xs text-[var(--hf-text-muted)]">
-                        Identified role requirements not clearly evidenced in your current resume
-                      </p>
-                    </div>
+
+                    {Array.isArray(normalizedAnalysis.missingKeywords) && normalizedAnalysis.missingKeywords.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleNavigateToLearningPath}
+                        className="hf-btn-secondary text-xs flex items-center gap-1.5 cursor-pointer min-h-[44px] px-3.5 shrink-0"
+                      >
+                        <GraduationCap className="w-4 h-4 text-[var(--hf-teal)]" />
+                        <span>Build skill roadmap</span>
+                      </button>
+                    )}
                   </div>
 
-                  {Array.isArray(normalizedAnalysis.missingKeywords) && normalizedAnalysis.missingKeywords.length > 0 && (
-                    <button 
-                      type="button"
-                      onClick={handleNavigateToLearningPath}
-                      className="hf-btn-secondary text-xs flex items-center gap-1.5 cursor-pointer min-h-[44px] px-3.5 shrink-0"
-                    >
-                      <GraduationCap className="w-4 h-4 text-[var(--hf-teal)]" />
-                      <span>Build skill roadmap</span>
-                    </button>
+                  {Array.isArray(normalizedAnalysis.missingKeywordAnalysis) && normalizedAnalysis.missingKeywordAnalysis.length > 0 ? (
+                    <div className="space-y-4">
+                      {normalizedAnalysis.missingKeywordAnalysis.map((item: any, idx: number) => {
+                        const confLevel = (item.confidence_level || '').toLowerCase();
+                        const confText = confLevel === 'high' ? 'High confidence' : confLevel === 'medium' ? 'Medium confidence' : confLevel === 'low' ? 'Low confidence' : null;
+                        return (
+                          <div key={idx} className="p-5 sm:p-6 rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface-secondary)] space-y-4">
+                            <div className="flex items-center justify-between flex-wrap gap-2">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="px-3 py-1 bg-[var(--hf-warning)]/10 text-[var(--hf-warning)] font-semibold text-xs rounded-lg border border-[var(--hf-warning)]/20 flex items-center gap-1.5">
+                                  <AlertCircle className="w-3.5 h-3.5" /> Missing skill: {item.keyword}
+                                </span>
+                                <span className="px-2 py-0.5 text-[11px] font-medium rounded-md border border-[var(--hf-border)] bg-[var(--hf-surface)] text-[var(--hf-text-secondary)]">
+                                  {item.isInferred ? 'Inferred from role description' : 'Required in job posting'}
+                                </span>
+                                {confText && (
+                                  <span className="px-2 py-0.5 text-[11px] font-medium rounded-md border border-[var(--hf-border)] bg-[var(--hf-surface)] text-[var(--hf-text-secondary)]">
+                                    {confText}
+                                  </span>
+                                )}
+                                {item.gapType && (
+                                  <span className="px-2 py-0.5 text-[11px] font-medium rounded-md border border-[var(--hf-border)] bg-[var(--hf-surface)] text-[var(--hf-text-secondary)]">
+                                    {item.gapType === 'direct_evidence_unclear' && 'Direct evidence unclear'}
+                                    {item.gapType === 'transferable_evidence' && 'Transferable experience'}
+                                    {item.gapType === 'weak_evidence' && 'Weak implementation evidence'}
+                                    {item.gapType === 'genuine_gap' && 'Skill gap'}
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-xs text-[var(--hf-text-muted)] font-medium">Gap {idx + 1}</span>
+                            </div>
+
+                            {item.inferredNote && (
+                              <p className="text-xs text-[var(--hf-text-muted)] italic bg-[var(--hf-surface)] p-3 rounded-lg border border-[var(--hf-border)]">
+                                <strong className="not-italic text-[var(--hf-text)]">Inference context:</strong> {item.inferredNote}
+                              </p>
+                            )}
+
+                            {item.whyItMatters && (
+                              <div className="space-y-1">
+                                <span className="text-xs font-semibold text-[var(--hf-text)] block">
+                                  Why it matters for this role:
+                                </span>
+                                <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed font-sans">
+                                  {item.whyItMatters}
+                                </p>
+                              </div>
+                            )}
+
+                            {item.suggestedRewrite && (
+                              <div className="p-4 rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface)] space-y-2.5">
+                                <div className="flex justify-between items-center flex-wrap gap-2">
+                                  <span className="text-xs font-semibold text-[var(--hf-teal)]">
+                                    Suggested bullet / draft action:
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => navigator.clipboard.writeText(item.suggestedRewrite)}
+                                    className="hf-btn-ghost text-xs flex items-center gap-1.5 px-3 min-h-[44px] cursor-pointer"
+                                  >
+                                    <Copy className="w-3.5 h-3.5" />
+                                    <span>Copy draft</span>
+                                  </button>
+                                </div>
+                                <p className="text-xs text-[var(--hf-text)] font-sans leading-relaxed">
+                                  {item.suggestedRewrite.startsWith('Add a verified') ||
+                                    item.suggestedRewrite.startsWith('Add a real') ||
+                                    item.suggestedRewrite.startsWith('No direct evidence') ||
+                                    item.suggestedRewrite.startsWith('Move your') ||
+                                    item.suggestedRewrite.startsWith('Your ') ||
+                                    item.suggestedRewrite.startsWith('You mention') ||
+                                    item.suggestedRewrite.startsWith('Do not add') ||
+                                    item.suggestedRewrite.startsWith('Expand ')
+                                    ? item.suggestedRewrite
+                                    : `"${item.suggestedRewrite}"`}
+                                </p>
+                                <p className="text-[11px] text-[var(--hf-text-muted)] italic border-t border-[var(--hf-border)] pt-2">
+                                  Draft suggestion: verify personal experience before adding. Only include skills and projects you have actually executed.
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap gap-2">
+                      {(normalizedAnalysis.missingKeywords || []).map((k: string, i: number) => (
+                        <span key={i} className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--hf-border)] bg-[var(--hf-surface-secondary)] text-[var(--hf-text)]">
+                          {k}
+                        </span>
+                      ))}
+                    </div>
                   )}
                 </div>
-
-                {Array.isArray(normalizedAnalysis.missingKeywordAnalysis) && normalizedAnalysis.missingKeywordAnalysis.length > 0 ? (
-                  <div className="space-y-4">
-                    {normalizedAnalysis.missingKeywordAnalysis.map((item: any, idx: number) => {
-                      const confLevel = (item.confidence_level || '').toLowerCase();
-                      const confText = confLevel === 'high' ? 'High confidence' : confLevel === 'medium' ? 'Medium confidence' : confLevel === 'low' ? 'Low confidence' : null;
-                      return (
-                        <div key={idx} className="p-5 sm:p-6 rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface-secondary)] space-y-4">
-                          <div className="flex items-center justify-between flex-wrap gap-2">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="px-3 py-1 bg-[var(--hf-warning)]/10 text-[var(--hf-warning)] font-semibold text-xs rounded-lg border border-[var(--hf-warning)]/20 flex items-center gap-1.5">
-                                <AlertCircle className="w-3.5 h-3.5" /> Missing skill: {item.keyword}
-                              </span>
-                              <span className="px-2 py-0.5 text-[11px] font-medium rounded-md border border-[var(--hf-border)] bg-[var(--hf-surface)] text-[var(--hf-text-secondary)]">
-                                {item.isInferred ? 'Inferred from role description' : 'Required in job posting'}
-                              </span>
-                              {confText && (
-                                <span className="px-2 py-0.5 text-[11px] font-medium rounded-md border border-[var(--hf-border)] bg-[var(--hf-surface)] text-[var(--hf-text-secondary)]">
-                                  {confText}
-                                </span>
-                              )}
-                              {item.gapType && (
-                                <span className="px-2 py-0.5 text-[11px] font-medium rounded-md border border-[var(--hf-border)] bg-[var(--hf-surface)] text-[var(--hf-text-secondary)]">
-                                  {item.gapType === 'direct_evidence_unclear' && 'Direct evidence unclear'}
-                                  {item.gapType === 'transferable_evidence' && 'Transferable experience'}
-                                  {item.gapType === 'weak_evidence' && 'Weak implementation evidence'}
-                                  {item.gapType === 'genuine_gap' && 'Skill gap'}
-                                </span>
-                              )}
-                            </div>
-                            <span className="text-xs text-[var(--hf-text-muted)] font-medium">Gap {idx + 1}</span>
-                          </div>
-
-                          {item.inferredNote && (
-                            <p className="text-xs text-[var(--hf-text-muted)] italic bg-[var(--hf-surface)] p-3 rounded-lg border border-[var(--hf-border)]">
-                              <strong className="not-italic text-[var(--hf-text)]">Inference context:</strong> {item.inferredNote}
-                            </p>
-                          )}
-
-                          {item.whyItMatters && (
-                            <div className="space-y-1">
-                              <span className="text-xs font-semibold text-[var(--hf-text)] block">
-                                Why it matters for this role:
-                              </span>
-                              <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed font-sans">
-                                {item.whyItMatters}
-                              </p>
-                            </div>
-                          )}
-
-                          {item.suggestedRewrite && (
-                            <div className="p-4 rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface)] space-y-2.5">
-                              <div className="flex justify-between items-center flex-wrap gap-2">
-                                <span className="text-xs font-semibold text-[var(--hf-teal)]">
-                                  Suggested bullet / draft action:
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() => navigator.clipboard.writeText(item.suggestedRewrite)}
-                                  className="hf-btn-ghost text-xs flex items-center gap-1.5 px-3 min-h-[44px] cursor-pointer"
-                                >
-                                  <Copy className="w-3.5 h-3.5" />
-                                  <span>Copy draft</span>
-                                </button>
-                              </div>
-                              <p className="text-xs text-[var(--hf-text)] font-sans leading-relaxed">
-                                {item.suggestedRewrite.startsWith('Add a verified') ||
-                                 item.suggestedRewrite.startsWith('Add a real') ||
-                                 item.suggestedRewrite.startsWith('No direct evidence') ||
-                                 item.suggestedRewrite.startsWith('Move your') ||
-                                 item.suggestedRewrite.startsWith('Your ') ||
-                                 item.suggestedRewrite.startsWith('You mention') ||
-                                 item.suggestedRewrite.startsWith('Do not add') ||
-                                 item.suggestedRewrite.startsWith('Expand ')
-                                  ? item.suggestedRewrite
-                                  : `"${item.suggestedRewrite}"`}
-                              </p>
-                              <p className="text-[11px] text-[var(--hf-text-muted)] italic border-t border-[var(--hf-border)] pt-2">
-                                Draft suggestion: verify personal experience before adding. Only include skills and projects you have actually executed.
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="flex flex-wrap gap-2">
-                    {(normalizedAnalysis.missingKeywords || []).map((k: string, i: number) => (
-                      <span key={i} className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--hf-border)] bg-[var(--hf-surface-secondary)] text-[var(--hf-text)]">
-                        {k}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
+              )}
 
             {/* 9. ATS STRUCTURE & FORMATTING ANALYSIS */}
             {Array.isArray(normalizedAnalysis.formattingSuggestions) && normalizedAnalysis.formattingSuggestions.length > 0 && (
@@ -3122,7 +3122,7 @@ export default function ResumeAnalyzer() {
 
                 <div className="flex items-center gap-2 flex-wrap">
                   {coverLetter && (
-                    <button 
+                    <button
                       type="button"
                       onClick={() => navigator.clipboard.writeText(coverLetter)}
                       className="hf-btn-secondary text-xs flex items-center gap-1.5 px-3 min-h-[44px] cursor-pointer"
@@ -3155,7 +3155,7 @@ export default function ResumeAnalyzer() {
               </div>
 
               {coverLetterError && !isGeneratingCL && (
-                <div 
+                <div
                   role="alert"
                   className="p-4 rounded-xl bg-[var(--hf-surface-secondary)] border border-[var(--hf-warning)]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
                 >
@@ -3190,8 +3190,8 @@ export default function ResumeAnalyzer() {
               ) : (
                 <div className="p-6 rounded-sm border border-[var(--hf-ink-border)] bg-[var(--hf-surface-secondary)] text-center space-y-2">
                   <p className="text-xs text-[var(--hf-text-muted)] font-sans">
-                    {jobDesc.trim() 
-                      ? "A tailored cover letter can be generated directly using this resume and target job." 
+                    {jobDesc.trim()
+                      ? "A tailored cover letter can be generated directly using this resume and target job."
                       : "Paste a job description to generate a tailored, ATS-aligned cover letter."}
                   </p>
                   {jobDesc.trim() && (
@@ -3249,22 +3249,22 @@ export default function ResumeAnalyzer() {
           />
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <button 
-              onClick={() => { 
-                setAnalysis(null); 
-                setCoverLetter(null); 
+            <button
+              onClick={() => {
+                setAnalysis(null);
+                setCoverLetter(null);
                 analyzerGeneratedJobKeyRef.current = null;
                 try {
                   sessionStorage.removeItem('resume_analyzer_result');
                   sessionStorage.removeItem('resume_analyzer_cover_letter');
-                } catch (e) {}
+                } catch (e) { }
               }}
               className="hf-btn-secondary text-xs flex items-center gap-2 cursor-pointer min-h-[44px] px-4"
             >
               <RotateCcw className="w-3.5 h-3.5 text-[var(--hf-teal)]" />
               <span>Modify target job and re-analyze</span>
             </button>
-            <button 
+            <button
               onClick={handleFullReset}
               className="hf-btn-ghost text-xs flex items-center gap-1.5 cursor-pointer min-h-[44px] px-4"
             >

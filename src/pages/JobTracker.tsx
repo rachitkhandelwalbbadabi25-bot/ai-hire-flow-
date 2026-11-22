@@ -182,7 +182,7 @@ export default function JobTracker() {
           </div>
 
           {/* Search box */}
-          <div className="relative flex-1 sm:w-56 min-w-[180px]">
+          <div className="relative w-full sm:w-56 sm:flex-1 min-w-0">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--hf-text-muted)] pointer-events-none" aria-hidden="true" />
             <input 
               type="text" 
@@ -203,7 +203,7 @@ export default function JobTracker() {
               }
               setIsAdding(true);
             }}
-            className="hf-btn-primary min-h-[40px] px-4 text-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="hf-btn-primary min-h-[40px] px-4 w-full sm:w-auto text-xs flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" /> LOG APPLICATION
           </button>

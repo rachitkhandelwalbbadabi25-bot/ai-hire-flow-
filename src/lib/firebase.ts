@@ -1,5 +1,16 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence } from 'firebase/auth';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  sendPasswordResetEmail,
+  sendEmailVerification,
+  setPersistence,
+  browserLocalPersistence
+} from 'firebase/auth';
 import {
   initializeFirestore,
   persistentLocalCache,
@@ -79,3 +90,49 @@ export const signInWithGoogle = async () => {
   return pendingSignIn;
 };
 
+function sanitizeDisplayName(raw: string): string {
+  return (raw || '')
+    .replace(/[<>"'`\x00-\x1F\x7F]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 60);
+}
+
+export const signInWithEmail = async (email: string, password: string) => {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    throw new Error('Please enter a valid email address.');
+  }
+  if (!password || password.length < 6) {
+    throw new Error('Please enter your account password.');
+  }
+  const result = await signInWithEmailAndPassword(auth, cleanEmail, password);
+  return result.user;
+};
+
+export const signUpWithEmail = async (displayName: string, email: string, password: string) => {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const cleanName = sanitizeDisplayName(displayName);
+  if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    throw new Error('Please enter a valid email address.');
+  }
+  if (!password || password.length < 8) {
+    throw new Error('Password must be at least 8 characters long.');
+  }
+
+  const result = await createUserWithEmailAndPassword(auth, cleanEmail, password);
+  if (cleanName) {
+    await updateProfile(result.user, { displayName: cleanName }).catch(() => {});
+  }
+  // Fire non-blocking verification email for account hygiene
+  sendEmailVerification(result.user).catch(() => {});
+  return result.user;
+};
+
+export const resetPasswordWithEmail = async (email: string) => {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    throw new Error('Please enter your account email address first.');
+  }
+  await sendPasswordResetEmail(auth, cleanEmail);
+};

@@ -616,6 +616,7 @@ app.post([
         const enforcement = await enforceSubscriptionAndCredits({
           userId: effectiveUserId,
           userEmail: effectiveUserEmail,
+          emailVerified: verifiedUser.emailVerified,
           operation: typeof operation === 'string' ? operation : 'general'
         });
 
@@ -1742,6 +1743,7 @@ app.post(['/api/resume/analyze-job', '/resume/analyze-job'], aiRateLimiter, asyn
         const enforcement = await enforceSubscriptionAndCredits({
           userId: effectiveUserId,
           userEmail: effectiveUserEmail,
+          emailVerified: verifiedUser.emailVerified,
           operation: 'ats_analysis',
           overrideCost: 20,
           deduct: false // Pre-validation check: do not double-debit before analysis succeeds

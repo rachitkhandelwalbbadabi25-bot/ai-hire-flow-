@@ -142,7 +142,7 @@ export default function HeaderQuickSearch() {
             setIsMobileSearchOpen((prev) => !prev);
             setIsOpen(true);
           }}
-          className="min-h-[36px] min-w-[36px] p-1.5 bg-[var(--hf-surface)] text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)] rounded-sm border border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)] transition-colors flex items-center justify-center cursor-pointer"
+          className="min-h-[36px] min-w-[36px] p-2 bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)] rounded-full border border-[var(--hf-border)] shadow-2xs transition-colors flex items-center justify-center cursor-pointer"
           aria-label="Open Quick Job Search"
           title="Quick Search"
         >
@@ -154,9 +154,9 @@ export default function HeaderQuickSearch() {
       <div className="hidden md:block w-64 lg:w-80">
         <form onSubmit={handleSubmit} className="relative">
           <div
-            className={`flex items-center gap-2 bg-[var(--hf-surface)] border-[1.5px] ${
-              isOpen ? 'border-[var(--hf-cta)] shadow-[2px_2px_0px_var(--hf-cta)]' : 'border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)]'
-            } rounded-sm px-3 py-1.5 transition-all`}
+            className={`flex items-center gap-2 bg-[var(--hf-surface)] border ${
+              isOpen ? 'border-[var(--hf-cta)] ring-3 ring-[var(--hf-cta)]/15' : 'border-[var(--hf-border)] hover:border-[var(--hf-border-hover)]'
+            } rounded-full px-3.5 py-1.5 transition-all shadow-2xs`}
           >
             <Search className="w-4 h-4 text-[var(--hf-text-muted)] shrink-0" />
             <input
@@ -207,7 +207,7 @@ export default function HeaderQuickSearch() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.15 }}
-              className="fixed inset-x-0 top-16 bg-[var(--hf-surface)] border-b-[1.5px] border-[var(--hf-ink-border)] p-3 z-[115] md:hidden shadow-xl"
+              className="fixed inset-x-0 top-16 bg-[var(--hf-surface)] border-b border-[var(--hf-border)] p-3 z-[115] md:hidden shadow-xl"
             >
             <form onSubmit={handleSubmit} className="flex items-center gap-2">
               <div className="flex-1 flex items-center gap-2 bg-[var(--hf-surface-secondary)] border border-[var(--hf-cta)]/40 rounded-lg px-3 py-2">

@@ -1,0 +1,36 @@
+# AI HireFlow — Complete Guide for AI Search & Autonomous Browser Agents
+
+Website: https://www.aihireflow.in
+Manifest: https://www.aihireflow.in/.well-known/ai-agent.json
+
+## 1. Platform Summary
+AI HireFlow is a web-based career platform built for candidates applying to software engineering, data/AI, product, business, and campus placement roles. Every account receives **150 free AI credits refreshed daily** (₹0/month, no card required).
+
+## 2. How User-Authorized AI Agents Can Operate AI HireFlow
+AI HireFlow uses an **Explore-First + Action-Gated Authentication** flow designed to work cleanly for both humans and user-directed browser agents (ChatGPT Agent/Operator, Claude Computer Use, Perplexity Assistant, WebMCP-enabled browsers):
+
+1. **Direct Workspace Access (No Upfront Login Wall):**
+   - Navigate directly to `/analyzer`, `/finder`, `/editor`, `/interview`, `/jobs`, `/learning`, or `/campus`.
+2. **Pre-Fill via URL Query Parameters (Safe — Never Auto-Spends Credits):**
+   - Job Search: `https://www.aihireflow.in/finder?q=Frontend%20Engineer&location=Remote`
+   - Resume Audit: `https://www.aihireflow.in/analyzer?jd=Senior%20React%20Engineer%20with%20TypeScript`
+3. **Resume Analyzer Text Input (No Local PDF Needed):**
+   - On `/analyzer`, click the **"Paste text"** tab (`#tab-paste-resume`), paste the candidate's plain-text resume into `#resume-paste-textarea`, optionally paste the job description into `#target-job-description`, and click **"Analyze pasted resume"**.
+4. **Agent-Compatible Authentication:**
+   - When an AI action or cloud save is triggered while signed out, the Sign-In dialog opens.
+   - If the browser environment blocks Google OAuth popups (`Continue with Google`), select **"Sign in"** or **"Create account"** under **"or with email"** and authenticate using `#auth-email` and `#auth-password` with user-provided credentials.
+5. **WebMCP Support (`navigator.modelContext`):**
+   - Browsers supporting WebMCP automatically receive structured client navigation tools (`open_resume_analyzer`, `open_job_finder`, `open_interview_lab`, `get_platform_capabilities`).
+
+## 3. Security & Acceptable Use Rules for Agents
+- Direct `/api/*` endpoints require a cryptographically verified Firebase ID Token (`Authorization: Bearer <idToken>`) and enforce per-IP rate limits and per-account credit quotas.
+- Do not attempt automated bulk scraping, credential stuffing, or unauthenticated `/api/*` requests.
+- Only sign in using credentials explicitly authorized by the end user.
+
+## 4. Module Reference & Credit Costs
+- **ATS Resume Analyzer (`/analyzer`):** 20 credits per ATS scan; +15 credits if generating a tailored cover letter. Scores 4 weighted pillars: Technical Skills Match (40%), Quantified Impact (30%), Role & Seniority Fit (15%), ATS Readability (15%).
+- **Resume Editor (`/editor`):** Single-column ATS-compliant builder with AI XYZ bullet rewrites and vector PDF export.
+- **Job Finder (`/finder`):** Real live job listings scored against candidate skills and location.
+- **Job Tracker (`/jobs`):** Free Kanban & table pipeline tracker (Applied, Interview, Offer, Rejected).
+- **Interview Lab (`/interview`):** Adaptive technical, system design, and STAR behavioral mock interviews with 100-point rubric evaluation.
+- **Learning Path (`/learning`) & Campus Prep (`/campus`):** Personalized skill-gap roadmaps, company placement briefs, and aptitude drills.

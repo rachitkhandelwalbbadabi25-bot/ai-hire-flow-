@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "name_for_human": "AI HireFlow",
+  "name_for_model": "ai_hireflow",
+  "description_for_human": "Free ATS resume checker, single-column resume builder, live semantic job finder, Kanban tracker, and AI mock interview lab.",
+  "description_for_model": "Career platform allowing users and user-authorized browser agents to audit resumes for ATS compatibility (supports pasting plain resume text at /analyzer), rewrite bullets with XYZ/STAR metrics (/editor), search skill-matched live jobs (/finder?q=<role>&location=<location>), track applications (/jobs), and practice technical/behavioral interviews (/interview). Supports Guest Preview exploration and Email/Password or Google sign-in.",
+  "url": "https://www.aihireflow.in",
+  "documentation_url": "https://www.aihireflow.in/llms-full.txt",
+  "Capabilities": {
+    "guest_preview": true,
+    "email_password_auth": true,
+    "google_oauth": true,
+    "paste_resume_text": true,
+    "webmcp_navigation_tools": true
+  },
+  "entrypoints": {
+    "home": "https://www.aihireflow.in/",
+    "resume_analyzer": "https://www.aihireflow.in/analyzer",
+    "resume_editor": "https://www.aihireflow.in/editor",
+    "job_finder": "https://www.aihireflow.in/finder?q={query}&location={location}",
+    "job_tracker": "https://www.aihireflow.in/jobs",
+    "interview_lab": "https://www.aihireflow.in/interview",
+    "career_roadmap": "https://www.aihireflow.in/learning",
+    "campus_prep": "https://www.aihireflow.in/campus"
+  },
+  "security": {
+    "api_authentication": "firebase_id_token_bearer",
+    "auto_spend_from_url_params": false,
+    "rate_limited": true
+  }
+}

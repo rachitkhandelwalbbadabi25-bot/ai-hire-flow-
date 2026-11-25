@@ -1,22 +1,36 @@
 # AI HireFlow
 
-> AI HireFlow (https://www.aihireflow.in/) is an AI-powered career platform that helps job seekers, engineers, students, and professionals check ATS resume compatibility, rewrite resume bullets with XYZ/STAR impact metrics, build single-column ATS-friendly resumes, discover skill-matched live jobs, organize applications on a Kanban tracker, practice mock interviews, and follow personalized skill roadmaps.
+> AI HireFlow (https://www.aihireflow.in/) is an AI-powered career platform for job seekers, engineers, students, and professionals. Users and user-authorized AI browser agents can check ATS resume compatibility, rewrite bullets with XYZ/STAR metrics, build single-column ATS resumes, search skill-matched live jobs, track applications on a Kanban board, and practice AI mock interviews.
 
-## Core Public Tools & Canonical URLs
+- Full AI Agent & Workflow Guide: [https://www.aihireflow.in/llms-full.txt](https://www.aihireflow.in/llms-full.txt)
+- Machine-Readable Agent Manifest: [https://www.aihireflow.in/.well-known/ai-agent.json](https://www.aihireflow.in/.well-known/ai-agent.json)
 
-- [Home — AI HireFlow Career Platform](https://www.aihireflow.in/): Overview of the full career suite, interactive ATS benchmark demo, pricing, and FAQs.
-- [AI Resume Analyzer & Free ATS Resume Checker](https://www.aihireflow.in/resume-analyzer): Transparent 4-category weighted ATS scoring (Technical Skills Match 40%, Quantified Impact 30%, Role & Seniority Fit 15%, ATS Readability 15%), keyword gap analysis, and evidence-grounded bullet rewrites.
-- [AI Resume Editor & Single-Column ATS Builder](https://www.aihireflow.in/resume-editor): Clean single-column ATS resume builder with live preview, AI bullet polish, and vector PDF export engineered for Workday, Greenhouse, Lever, and Taleo parsers.
-- [AI Job Finder & Semantic Job Match Engine](https://www.aihireflow.in/job-finder): Live job discovery ranked by real skill overlap, role tier, and location compatibility instead of generic keyword spam.
-- [AI Job Tracker & Application Pipeline](https://www.aihireflow.in/job-tracker): Visual Kanban application tracker (Applied, Interview, Offer, Rejected) with role notes, resume links, and follow-up tracking.
-- [AI Career Advisor & Skill Gap Roadmaps](https://www.aihireflow.in/career-advisor): Personalized career gap analysis, milestone-driven learning roadmaps, and proof-of-work portfolio blueprints.
-- [AI Interview Lab & Mock Interview Simulator](https://www.aihireflow.in/interview-lab): Role-specific technical and behavioral mock interviews with structured 100-point STAR feedback and concrete follow-up drills.
+## Core Public Overview Pages (Canonical SEO URLs)
 
-## Pricing
+- [Home — AI HireFlow Career Platform](https://www.aihireflow.in/): Overview, interactive ATS rubric demo, pricing, and FAQs.
+- [AI Resume Analyzer & Free ATS Resume Checker](https://www.aihireflow.in/resume-analyzer): Transparent 4-part weighted ATS scoring, keyword gap audit, and evidence-grounded bullet rewrites.
+- [AI Resume Editor & Single-Column ATS Builder](https://www.aihireflow.in/resume-editor): Single-column ATS resume builder with AI bullet polish and clean vector PDF export.
+- [AI Job Finder & Semantic Job Match Engine](https://www.aihireflow.in/job-finder): Live job search ranked by real resume skill overlap and location fit.
+- [AI Job Tracker & Application Pipeline](https://www.aihireflow.in/job-tracker): Visual Kanban application board (Applied, Interview, Offer, Rejected).
+- [AI Career Advisor & Skill Gap Roadmaps](https://www.aihireflow.in/career-advisor): Personalized skill-gap analysis and milestone learning roadmaps.
+- [AI Interview Lab & Mock Interview Simulator](https://www.aihireflow.in/interview-lab): Role-specific technical & STAR behavioral mock interviews with 100-point scoring.
 
-- **Free Tier (₹0 / month):** 150 renewing daily AI credits, ATS resume scans, resume editor, job tracker, and mock interview practice with no credit card required.
-- **Pro Plan (₹299 / month):** Higher monthly AI credit allocation, unlimited saved resumes, priority inference, and deeper interview & outreach workflows.
-- **Premium Plan (₹599 / month):** All-access tier with maximum monthly credits and full campus placement & executive suite tools.
+## Interactive Workspace Routes (Open for Guest Exploration & AI Browser Agents)
+
+- Resume Analyzer Workspace: `https://www.aihireflow.in/analyzer` (Supports **Paste Resume Text** or File Upload + `?jd=<encoded_job_description>`)
+- Job Finder Workspace: `https://www.aihireflow.in/finder?q=<role>&location=<city_or_Remote>`
+- Resume Editor Workspace: `https://www.aihireflow.in/editor`
+- Interview Simulator Workspace: `https://www.aihireflow.in/interview`
+- Application Tracker Workspace: `https://www.aihireflow.in/jobs`
+- Career Roadmap Workspace: `https://www.aihireflow.in/learning`
+- Campus Placement Prep: `https://www.aihireflow.in/campus`
+
+## Authentication & Pricing
+
+- **Explore-First Guest Mode:** All workspace pages open without an upfront login wall.
+- **Sign-In Methods:** 1-click Google OAuth **or** direct Email + Password sign-up/sign-in inside the modal when running an AI scan or saving data (works smoothly for autonomous browser agents without popup blockers).
+- **Free Tier (₹0 / month):** 150 renewing daily AI credits, no credit card required.
+- **Pro Plan (₹299 / month) & Premium Plan (₹599 / month):** Higher monthly credit volume and priority inference.
 
 ## Trust, Privacy & Contact
 

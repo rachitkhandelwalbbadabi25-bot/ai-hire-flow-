@@ -13,6 +13,7 @@ service cloud.firestore {
       return isSignedIn() && 
              'email' in request.auth.token && 
              request.auth.token.email != null && 
+             request.auth.token.email_verified == true &&
              request.auth.token.email.lower() == "rrachitkhandelwal8@gmail.com"; 
     }
     
@@ -45,11 +46,11 @@ service cloud.firestore {
       allow list: if isAdmin() || (isSignedIn() && request.query.limit != null && request.query.limit <= 20);
       
       allow create: if isOwner(userId) && isValidUser(incoming()) && (
-        ('plan' in incoming() && incoming().plan == 'admin') ? ('email' in request.auth.token && request.auth.token.email != null && request.auth.token.email.lower() == "rrachitkhandelwal8@gmail.com") : true
+        ('plan' in incoming() && incoming().plan == 'admin') ? isAdmin() : true
       );
 
       allow update: if (isOwner(userId) || isAdmin()) && isValidUser(incoming()) && (
-        ('plan' in incoming() && incoming().plan == 'admin') ? ('email' in request.auth.token && request.auth.token.email != null && request.auth.token.email.lower() == "rrachitkhandelwal8@gmail.com") : true
+        ('plan' in incoming() && incoming().plan == 'admin') ? isAdmin() : true
       );
 
       // Support Sub-collections (Resumes, Jobs, Simulations, Transactions, Contacts, Config, Cache, etc.)

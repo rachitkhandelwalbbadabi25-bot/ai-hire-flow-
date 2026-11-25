@@ -205,6 +205,50 @@ export default function ResumeAnalyzer() {
   const [loadingMaster, setLoadingMaster] = useState(true);
   const [useSavedResume, setUseSavedResume] = useState(false);
   const [isUploadMode, setIsUploadMode] = useState(false);
+  const [resumeInputTab, setResumeInputTab] = useState<'upload' | 'paste'>('upload');
+  const [pastedResumeText, setPastedResumeText] = useState<string>('');
+
+  const handlePastedResumeChange = (rawVal: string) => {
+    const cleaned = (rawVal || '')
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+      .slice(0, 30000);
+    setPastedResumeText(cleaned);
+    setFile(null);
+    setError(null);
+    if (cleaned.trim().length >= 25) {
+      setExtractedDoc({
+        text: cleaned.trim(),
+        fileName: 'Pasted Resume Text',
+        fileType: 'txt',
+        charCount: cleaned.trim().length
+      });
+    } else {
+      setExtractedDoc(null);
+    }
+  };
+
+  // Safe URL query & WebMCP pre-fill (?jd=... or sessionStorage prefill_text — NEVER auto-runs paid scan)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(location.search);
+      const urlJd = (params.get('jd') || '')
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+        .trim()
+        .slice(0, 8000);
+      if (urlJd) {
+        setJobDesc(urlJd);
+      }
+
+      const prefillResume = sessionStorage.getItem('resume_analyzer_prefill_text');
+      if (prefillResume && prefillResume.trim().length > 0) {
+        sessionStorage.removeItem('resume_analyzer_prefill_text');
+        setUseSavedResume(false);
+        setIsUploadMode(true);
+        setResumeInputTab('paste');
+        handlePastedResumeChange(prefillResume);
+      }
+    } catch {}
+  }, [location.search]);
 
   const { hasAccess: canScan, remaining: scansLeft, limit: scanLimit } = checkAccess('resumeScans');
   const { hasAccess: canGenCL, remaining: clLeft, limit: clLimit } = checkAccess('coverLetters');
@@ -2076,8 +2120,89 @@ export default function ResumeAnalyzer() {
                     </div>
                   </div>
                 ) : (
-                  /* Standard PDF / Scanned / Image Upload Dropzone */
-                  <div>
+                  /* Upload File OR Paste Resume Text (Agent & Mobile Friendly) */
+                  <div className="space-y-3">
+                    <div
+                      role="tablist"
+                      aria-label="Resume input method"
+                      className="grid grid-cols-2 gap-1.5 p-1 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm"
+                    >
+                      <button
+                        id="tab-upload-resume"
+                        type="button"
+                        role="tab"
+                        aria-selected={resumeInputTab === 'upload'}
+                        onClick={() => {
+                          setResumeInputTab('upload');
+                          if (!file) setExtractedDoc(null);
+                          setError(null);
+                        }}
+                        className={cn(
+                          "py-1.5 px-2.5 text-xs font-semibold rounded-sm transition-colors cursor-pointer",
+                          resumeInputTab === 'upload'
+                            ? "bg-[var(--hf-surface)] text-[var(--hf-text)] border border-[var(--hf-ink-border)] shadow-[1px_1px_0px_var(--hf-shadow-color)]"
+                            : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]"
+                        )}
+                      >
+                        Upload File (PDF / DOCX)
+                      </button>
+                      <button
+                        id="tab-paste-resume"
+                        type="button"
+                        role="tab"
+                        aria-selected={resumeInputTab === 'paste'}
+                        onClick={() => {
+                          setResumeInputTab('paste');
+                          setError(null);
+                          if (pastedResumeText.trim().length >= 25) {
+                            setExtractedDoc({
+                              text: pastedResumeText.trim(),
+                              fileName: 'Pasted Resume Text',
+                              fileType: 'txt',
+                              charCount: pastedResumeText.trim().length
+                            });
+                          } else {
+                            setExtractedDoc(null);
+                          }
+                        }}
+                        className={cn(
+                          "py-1.5 px-2.5 text-xs font-semibold rounded-sm transition-colors cursor-pointer",
+                          resumeInputTab === 'paste'
+                            ? "bg-[var(--hf-surface)] text-[var(--hf-text)] border border-[var(--hf-ink-border)] shadow-[1px_1px_0px_var(--hf-shadow-color)]"
+                            : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]"
+                        )}
+                      >
+                        Paste Resume Text
+                      </button>
+                    </div>
+
+                    {resumeInputTab === 'paste' ? (
+                      <div className="space-y-2">
+                        <textarea
+                          id="resume-paste-textarea"
+                          name="resumeText"
+                          maxLength={30000}
+                          value={pastedResumeText}
+                          onChange={(e) => handlePastedResumeChange(e.target.value)}
+                          disabled={isAnalyzing}
+                          placeholder="Paste your full resume text here (summary, work experience bullets, skills, education)..."
+                          aria-label="Paste full resume text"
+                          className="w-full p-3.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] rounded-lg text-sm text-[var(--hf-text)] placeholder-[var(--hf-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--hf-cta)] focus:border-transparent resize-y font-sans leading-relaxed min-h-[190px]"
+                        />
+                        <div className="flex items-center justify-between text-[11px] text-[var(--hf-text-muted)] px-0.5">
+                          <span>
+                            {pastedResumeText.trim().length >= 25 ? (
+                              <span className="text-[var(--hf-success)] font-medium">Ready to analyze</span>
+                            ) : (
+                              'Minimum 25 characters required'
+                            )}
+                          </span>
+                          <span className="font-mono tabular-nums">
+                            {pastedResumeText.length.toLocaleString()} / 30,000 chars
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
                     <label
                       onDragOver={(e) => {
                         e.preventDefault();
@@ -2173,6 +2298,7 @@ export default function ResumeAnalyzer() {
                         </div>
                       )}
                     </label>
+                    )}
                   </div>
                 )}
 
@@ -2323,9 +2449,9 @@ export default function ResumeAnalyzer() {
                       </span>
                     </div>
                     <p className="text-xs text-[var(--hf-text-muted)] mt-0.5">
-                      {scanCreditCost} credits (ATS scan) {jobDesc.trim() ? `+ ${coverLetterCreditCost} credits (Cover letter)` : ''} · Wallet balance: {creditWallet?.balance ?? 0}
+                      {scanCreditCost} credits (ATS scan) {jobDesc.trim() ? `+ ${coverLetterCreditCost} credits (Cover letter)` : ''} · {user ? `Wallet balance: ${creditWallet?.balance ?? 0}` : '150 free daily credits on sign-in'}
                     </p>
-                    {!canScan && (
+                    {user && !canScan && (
                       <p role="alert" className="text-xs text-[var(--hf-warning)] font-medium mt-1">
                         Low credit balance: you have {creditWallet?.balance ?? 0} credits, but {scanCreditCost} are required. <Link to="/credits" className="underline font-semibold">Add credits</Link>
                       </p>
@@ -2344,7 +2470,7 @@ export default function ResumeAnalyzer() {
                       <button
                         type="button"
                         onClick={handleStartAnalysis}
-                        disabled={isAnalyzing || isExtracting || !canAnalyze || !canScan}
+                        disabled={isAnalyzing || isExtracting || !canAnalyze || (Boolean(user) && !canScan)}
                         className="w-full sm:w-auto hf-btn-primary px-8 py-3 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]"
                       >
                         {isExtracting ? (
@@ -2356,7 +2482,11 @@ export default function ResumeAnalyzer() {
                           <>
                             <Search className="w-4 h-4" aria-hidden="true" />
                             <span>
-                              {isPrePopulated ? 'Analyze saved resume' : 'Analyze uploaded resume'}
+                              {isPrePopulated
+                                ? 'Analyze saved resume'
+                                : resumeInputTab === 'paste'
+                                  ? 'Analyze pasted resume'
+                                  : 'Analyze uploaded resume'}
                             </span>
                             <ArrowRight className="w-4 h-4" aria-hidden="true" />
                           </>

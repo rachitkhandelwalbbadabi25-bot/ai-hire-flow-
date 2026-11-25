@@ -79,12 +79,14 @@ export interface EnforcementResult {
 export async function enforceSubscriptionAndCredits({
   userId,
   userEmail,
+  emailVerified,
   operation,
   overrideCost,
   deduct = true
 }: {
   userId?: string;
   userEmail?: string;
+  emailVerified?: boolean;
   operation: string;
   overrideCost?: number;
   deduct?: boolean;
@@ -94,8 +96,8 @@ export async function enforceSubscriptionAndCredits({
     ? overrideCost 
     : (ACTION_CREDIT_COSTS[normalizedOp] ?? 5);
 
-  // Admin bypass
-  const isAdminEmail = userEmail?.toLowerCase() === 'rrachitkhandelwal8@gmail.com';
+  // Admin bypass (strictly requires verified email)
+  const isAdminEmail = emailVerified === true && userEmail?.toLowerCase() === 'rrachitkhandelwal8@gmail.com';
   if (isAdminEmail) {
     return {
       allowed: true,

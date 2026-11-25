@@ -1878,13 +1878,14 @@ var ACTION_CREDIT_COSTS = {
 async function enforceSubscriptionAndCredits({
   userId,
   userEmail,
+  emailVerified,
   operation,
   overrideCost,
   deduct = true
 }) {
   const normalizedOp = operation ? operation.trim() : "general";
   const requiredCredits = typeof overrideCost === "number" ? overrideCost : ACTION_CREDIT_COSTS[normalizedOp] ?? 5;
-  const isAdminEmail = userEmail?.toLowerCase() === "rrachitkhandelwal8@gmail.com";
+  const isAdminEmail = emailVerified === true && userEmail?.toLowerCase() === "rrachitkhandelwal8@gmail.com";
   if (isAdminEmail) {
     return {
       allowed: true,
@@ -2255,11 +2256,13 @@ async function verifyFirebaseIdToken(req) {
     const valid = verifier.verify(certPem, sigBuf);
     if (!valid) return null;
     const email = typeof payload.email === "string" ? payload.email.trim().toLowerCase() : "";
+    const emailVerified = Boolean(payload.email_verified);
     return {
       uid: payload.sub,
       email,
-      emailVerified: Boolean(payload.email_verified),
-      isAdmin: email.length > 0 && ADMIN_EMAILS.has(email)
+      emailVerified,
+      // Strictly require verified email before granting admin privileges (prevents unverified email/password spoofing)
+      isAdmin: emailVerified && email.length > 0 && ADMIN_EMAILS.has(email)
     };
   } catch (err) {
     console.warn("[Security] Firebase token verification failed:", err?.message || err);
@@ -2793,6 +2796,7 @@ app.post([
         const enforcement = await enforceSubscriptionAndCredits({
           userId: effectiveUserId,
           userEmail: effectiveUserEmail,
+          emailVerified: verifiedUser.emailVerified,
           operation: typeof operation === "string" ? operation : "general"
         });
         if (!enforcement.allowed) {
@@ -3642,6 +3646,7 @@ app.post(["/api/resume/analyze-job", "/resume/analyze-job"], aiRateLimiter, asyn
         const enforcement = await enforceSubscriptionAndCredits({
           userId: effectiveUserId,
           userEmail: effectiveUserEmail,
+          emailVerified: verifiedUser.emailVerified,
           operation: "ats_analysis",
           overrideCost: 20,
           deduct: false

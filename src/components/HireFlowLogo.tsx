@@ -22,14 +22,14 @@ export default function HireFlowLogo({
         viewBox="0 0 512 512"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full shrink-0 rounded-[18%] overflow-hidden border border-[var(--hf-ink-border)]"
+        className="w-full h-full shrink-0 rounded-[22%] overflow-hidden shadow-2xs ring-1 ring-black/10 dark:ring-white/15"
         style={style}
         aria-label="AI HireFlow Logo"
       >
         {/* Solid Charcoal Ink Background */}
-        <rect width="512" height="512" rx="88" ry="88" fill="#141413" />
+        <rect width="512" height="512" rx="112" ry="112" fill="#141413" />
         {/* Corner Editorial Terracotta Accent Tab */}
-        <rect x="376" y="48" width="88" height="28" rx="6" fill="#B45309" />
+        <rect x="368" y="52" width="88" height="28" rx="14" fill="#EA580C" />
 
         {/* Brand Ligature Monogram in Warm Ivory */}
         <path

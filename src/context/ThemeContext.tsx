@@ -15,6 +15,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       try {
         const saved = localStorage.getItem('hf_theme');
         if (saved === 'dark' || saved === 'light') return saved;
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
       } catch {}
     }
     return 'light';

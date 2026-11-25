@@ -48,7 +48,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       cleanup();
 
       if (firebaseUser) {
-        const isEmailAdmin = !!(firebaseUser.email && ADMIN_EMAILS.includes(firebaseUser.email));
+        const isEmailAdmin = !!(
+          firebaseUser.email &&
+          firebaseUser.emailVerified &&
+          ADMIN_EMAILS.includes(firebaseUser.email.toLowerCase())
+        );
         if (isEmailAdmin) {
           setPlan('admin');
         }

@@ -142,11 +142,13 @@ export async function verifyFirebaseIdToken(req: Request): Promise<VerifiedFireb
     if (!valid) return null;
 
     const email = typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
+    const emailVerified = Boolean(payload.email_verified);
     return {
       uid: payload.sub,
       email,
-      emailVerified: Boolean(payload.email_verified),
-      isAdmin: email.length > 0 && ADMIN_EMAILS.has(email),
+      emailVerified,
+      // Strictly require verified email before granting admin privileges (prevents unverified email/password spoofing)
+      isAdmin: emailVerified && email.length > 0 && ADMIN_EMAILS.has(email),
     };
   } catch (err: any) {
     console.warn('[Security] Firebase token verification failed:', err?.message || err);

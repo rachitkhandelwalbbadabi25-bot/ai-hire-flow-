@@ -122,8 +122,32 @@ export default function JobFinder() {
       .catch(() => { });
   }, []);
 
-  // Synchronize query when navigated with explicit route state, ignoring any legacy demo roles
+  // Synchronize query when navigated with explicit route state OR safe URL query params (?q=...&location=...)
+  // Security: External URL query params ONLY pre-fill inputs and NEVER auto-execute paid searches.
   useEffect(() => {
+    const searchParams = new URLSearchParams(locationState.search);
+    const urlQuery = (searchParams.get('q') || '')
+      .replace(/[<>"'`\x00-\x1F\x7F]/g, '')
+      .trim()
+      .slice(0, 100);
+    const urlLoc = (searchParams.get('location') || '')
+      .replace(/[<>"'`\x00-\x1F\x7F]/g, '')
+      .trim()
+      .slice(0, 80);
+
+    if (urlQuery && !isDemoRole(urlQuery)) {
+      setQuery(urlQuery);
+      try {
+        sessionStorage.setItem('job_finder_user_query', urlQuery);
+      } catch {}
+    }
+    if (urlLoc) {
+      setLocation(urlLoc);
+      try {
+        sessionStorage.setItem('job_finder_user_location', urlLoc);
+      } catch {}
+    }
+
     if (locationState.state?.role || locationState.state?.query) {
       const targetQuery = locationState.state.role || locationState.state.query;
       if (targetQuery && !isDemoRole(targetQuery)) {
@@ -133,11 +157,11 @@ export default function JobFinder() {
         } catch (e) { }
         if (locationState.state?.autoSearch && !hasAutoSearchedRef.current) {
           hasAutoSearchedRef.current = true;
-          handleSearchWithQuery(targetQuery, location);
+          handleSearchWithQuery(targetQuery, urlLoc || location);
         }
       }
     }
-  }, [locationState.state]);
+  }, [locationState.state, locationState.search]);
 
   const handleQueryChange = (val: string) => {
     setQuery(val);

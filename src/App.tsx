@@ -1,6 +1,7 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import Layout, { PUBLIC_SEO_ROUTES } from './components/Layout';
+import { registerSafeWebMcpTools } from './lib/webMcp';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { PlanProvider } from './context/PlanContext';
@@ -85,6 +86,14 @@ function PageLoader() {
   );
 }
 
+function WebMcpBridge() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    registerSafeWebMcpTools((targetUrl) => navigate(targetUrl));
+  }, [navigate]);
+  return null;
+}
+
 function AppRoutes() {
   const { user, loading: authLoading } = useAuth();
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
@@ -113,6 +122,7 @@ function AppRoutes() {
 
   return (
     <Router>
+      <WebMcpBridge />
       <Layout user={user}>
         <Suspense fallback={<PageLoader />}>
           <Routes>

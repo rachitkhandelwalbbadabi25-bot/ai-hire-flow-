@@ -102,7 +102,7 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
               role="dialog"
               aria-modal="true"
               aria-label="Workspace Tools"
-              className="fixed bottom-0 inset-x-0 max-h-[82dvh] overflow-y-auto bg-[var(--hf-surface)] border-t-[1.5px] border-[var(--hf-ink-border)] rounded-t-xl p-4 sm:p-5 z-[150] md:hidden shadow-2xl safe-area-pb"
+              className="fixed bottom-0 inset-x-0 max-h-[82dvh] overflow-y-auto bg-[var(--hf-surface)] border-t border-[var(--hf-border)] rounded-t-2xl p-4 sm:p-5 z-[150] md:hidden shadow-2xl safe-area-pb"
             >
               <div className="w-10 h-1 bg-[var(--hf-border)] rounded-full mx-auto mb-3.5" />
 
@@ -115,14 +115,14 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
                 <button
                   type="button"
                   onClick={() => setIsPrepSheetOpen(false)}
-                  className="min-h-[40px] min-w-[40px] flex items-center justify-center text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm active:scale-95 transition-transform cursor-pointer"
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] rounded-full active:scale-95 transition-transform cursor-pointer"
                   aria-label="Close tools menu"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-2 mb-3">
+              <div className="grid grid-cols-1 gap-1.5 mb-3">
                 {prepItems.map((item) => {
                   const isActive = location.pathname === item.path;
                   return (
@@ -135,23 +135,23 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
                         navigate(item.path);
                       }}
                       className={cn(
-                        "w-full min-h-[54px] flex items-center justify-between p-3 rounded-sm border-[1.5px] transition-colors text-left cursor-pointer active:scale-[0.99]",
+                        "w-full min-h-[54px] flex items-center justify-between p-3 rounded-xl border transition-colors text-left cursor-pointer active:scale-[0.99]",
                         isActive
-                          ? "bg-[var(--hf-surface-secondary)] border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-cta)]"
-                          : "bg-[var(--hf-surface)] hover:bg-[var(--hf-surface-secondary)] border-[var(--hf-border)] text-[var(--hf-text)]"
+                          ? "bg-[var(--hf-surface-secondary)] border-[var(--hf-cta)]/35"
+                          : "bg-transparent hover:bg-[var(--hf-surface-secondary)] border-transparent text-[var(--hf-text)]"
                       )}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className={cn(
-                          "p-2 rounded-sm flex items-center justify-center shrink-0 border border-[var(--hf-ink-border)]",
+                          "p-2 rounded-lg flex items-center justify-center shrink-0 border border-[var(--hf-border)]",
                           isActive ? "bg-[var(--hf-btn-primary-bg)] text-[var(--hf-btn-primary-text)]" : "bg-[var(--hf-surface-secondary)] text-[var(--hf-cta)]"
                         )}>
                           <item.icon className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold font-sans text-[var(--hf-text)] truncate">{item.name}</span>
-                            <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] rounded-sm text-[var(--hf-text-secondary)] shrink-0">
+                            <span className="text-xs font-semibold font-sans text-[var(--hf-text)] truncate">{item.name}</span>
+                            <span className="text-[10px] font-medium px-2 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] rounded-full text-[var(--hf-text-secondary)] shrink-0">
                               {item.badge}
                             </span>
                           </div>
@@ -185,7 +185,7 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
 
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="fixed bottom-0 inset-x-0 z-[100] md:hidden bg-[var(--hf-bg)]/95 backdrop-blur-md border-t-[1.5px] border-[var(--hf-ink-border)] safe-area-pb transition-colors"
+        className="fixed bottom-0 inset-x-0 z-[100] md:hidden bg-[var(--hf-surface)]/90 backdrop-blur-xl border-t border-[var(--hf-border)] safe-area-pb transition-colors"
       >
         <div className="grid grid-cols-4 items-center h-16 max-w-md mx-auto px-2">
           <Link

@@ -10,28 +10,28 @@ export default function PlanBadge() {
     switch (plan) {
       case 'admin':
         return {
-          label: 'ADMIN',
+          label: 'Admin',
           icon: <Crown className="w-3.5 h-3.5" />,
-          className: 'bg-[var(--hf-surface)] text-[var(--hf-error)] border-[var(--hf-error)]'
+          className: 'bg-[var(--hf-error)]/10 text-[var(--hf-error)] border-[var(--hf-error)]/30'
         };
       case 'premium':
         return {
-          label: 'PREMIUM',
+          label: 'Premium',
           icon: <Sparkles className="w-3.5 h-3.5" />,
-          className: 'bg-[var(--hf-surface)] text-[var(--hf-cta)] border-[var(--hf-ink-border)]'
+          className: 'bg-[var(--hf-cta)]/10 text-[var(--hf-cta)] border-[var(--hf-cta)]/30'
         };
       case 'pro':
       case 'standard':
         return {
-          label: 'PRO',
+          label: 'Pro',
           icon: <Zap className="w-3.5 h-3.5" />,
-          className: 'bg-[var(--hf-surface)] text-[var(--hf-cta)] border-[var(--hf-ink-border)]'
+          className: 'bg-[var(--hf-cta)]/10 text-[var(--hf-cta)] border-[var(--hf-cta)]/30'
         };
       default:
         return {
-          label: 'FREE',
-          icon: <Shield className="w-3.5 h-3.5" />,
-          className: 'bg-[var(--hf-surface-secondary)] text-[var(--hf-text)] border-[var(--hf-ink-border)]'
+          label: 'Free',
+          icon: <Shield className="w-3.5 h-3.5 text-[var(--hf-text-secondary)]" />,
+          className: 'bg-[var(--hf-surface-secondary)] text-[var(--hf-text)] border-[var(--hf-border)]'
         };
     }
   };
@@ -42,7 +42,7 @@ export default function PlanBadge() {
     <Link
       to="/credits"
       className={cn(
-        "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border-[1.5px] font-mono text-[11px] font-bold uppercase tracking-wider shadow-[2px_2px_0px_var(--hf-shadow-color)] hover:-translate-y-0.5 transition-all cursor-pointer",
+        "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-sans text-xs font-semibold hover:bg-[var(--hf-surface-secondary)] transition-all cursor-pointer",
         config.className
       )}
     >

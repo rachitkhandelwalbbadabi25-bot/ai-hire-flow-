@@ -36,9 +36,9 @@ export function SpotlightCard({
       onMouseEnter={() => setOpacity(1)}
       onMouseLeave={() => setOpacity(0)}
       onClick={onClick}
-      whileHover={hoverLift ? { y: -3, scale: 1.004 } : undefined}
-      whileTap={onClick ? { scale: 0.992 } : undefined}
-      transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+      whileHover={hoverLift ? { y: -2 } : undefined}
+      whileTap={onClick ? { scale: 0.994 } : undefined}
+      transition={{ type: 'spring', stiffness: 380, damping: 28 }}
       className={cn(
         'hf-card hf-card-interactive relative overflow-hidden',
         onClick && 'cursor-pointer',
@@ -49,19 +49,19 @@ export function SpotlightCard({
         className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-0"
         style={{
           opacity,
-          background: `radial-gradient(460px circle at ${position.x}px ${position.y}px, var(--hf-spotlight), transparent 48%)`,
+          background: `radial-gradient(480px circle at ${position.x}px ${position.y}px, var(--hf-spotlight), transparent 52%)`,
         }}
         aria-hidden="true"
       />
       <div
         className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-0"
         style={{
-          opacity: opacity * 0.75,
-          background: `radial-gradient(240px circle at ${position.x}px ${position.y}px, rgba(var(--accent-rgb), 0.14), transparent 60%)`,
+          opacity: opacity * 0.7,
+          background: `radial-gradient(260px circle at ${position.x}px ${position.y}px, rgba(var(--accent-rgb), 0.16), transparent 62%)`,
           maskImage: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           maskComposite: 'exclude',
           WebkitMaskComposite: 'xor',
-          padding: '1.5px',
+          padding: '1px',
         }}
         aria-hidden="true"
       />

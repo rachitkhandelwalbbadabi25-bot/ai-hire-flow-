@@ -92,12 +92,12 @@ export default function AIWritingAssistantModal({
         initial={{ opacity: 0, scale: 0.98, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.98, y: 10 }}
-        className="bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] rounded-sm w-full max-w-3xl shadow-[6px_6px_0px_var(--hf-shadow-color)] overflow-hidden my-auto relative max-h-[90vh] flex flex-col text-[var(--hf-text)]"
+        className="bg-[var(--hf-surface)] border border-[var(--hf-border)] rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden my-auto relative max-h-[90vh] flex flex-col text-[var(--hf-text)]"
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b-[1.5px] border-[var(--hf-ink-border)] flex items-center justify-between bg-[var(--hf-surface-secondary)]/60 shrink-0">
+        <div className="p-4 sm:p-5 border-b border-[var(--hf-border)] flex items-center justify-between bg-[var(--hf-surface)] shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-sm bg-[var(--hf-surface)] border border-[var(--hf-ink-border)] text-[var(--hf-cta)] flex items-center justify-center shrink-0 shadow-[2px_2px_0px_var(--hf-shadow-color)]">
+            <div className="w-9 h-9 rounded-xl bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] text-[var(--hf-cta)] flex items-center justify-center shrink-0">
               <Wand2 className="w-4 h-4" />
             </div>
             <div>
@@ -118,7 +118,7 @@ export default function AIWritingAssistantModal({
           <button
             onClick={onClose}
             aria-label="Close AI writing assistant"
-            className="min-h-[40px] min-w-[40px] flex items-center justify-center text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] rounded-sm border border-transparent hover:border-[var(--hf-ink-border)] hover:bg-[var(--hf-surface)] transition-colors cursor-pointer"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] rounded-full hover:bg-[var(--hf-surface-secondary)] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -127,7 +127,7 @@ export default function AIWritingAssistantModal({
         {/* Scrollable Content */}
         <div className="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
           {/* Original Bullet Point */}
-          <div className="bg-[var(--hf-surface-secondary)]/50 border border-[var(--hf-ink-border)] rounded-sm p-3.5 sm:p-4">
+          <div className="bg-[var(--hf-surface-secondary)]/55 border border-[var(--hf-border)] rounded-xl p-3.5 sm:p-4">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs font-semibold text-[var(--hf-text)] flex items-center gap-1.5">
                 <Edit3 className="w-3.5 h-3.5 text-[var(--hf-cta)]" /> Original bullet point
@@ -136,7 +136,7 @@ export default function AIWritingAssistantModal({
                 {originalText.length} chars
               </span>
             </div>
-            <p className="text-sm text-[var(--hf-text-secondary)] italic bg-[var(--hf-surface)] p-3 rounded-sm border border-[var(--hf-border)] mt-2 leading-relaxed">
+            <p className="text-sm text-[var(--hf-text-secondary)] italic mt-1 leading-relaxed">
               &ldquo;{originalText || 'No bullet text provided'}&rdquo;
             </p>
           </div>
@@ -167,10 +167,10 @@ export default function AIWritingAssistantModal({
                         key={idx}
                         type="button"
                         onClick={() => setSelectedIndex(idx)}
-                        className={`p-3 rounded-sm border-[1.5px] text-left transition-all cursor-pointer min-h-[44px] ${
+                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer min-h-[44px] ${
                           selectedIndex === idx
-                            ? 'bg-[var(--hf-surface-secondary)] border-[var(--hf-ink-border)] text-[var(--hf-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
-                            : 'bg-[var(--hf-surface)] border-[var(--hf-border)] hover:border-[var(--hf-ink-border)] text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]'
+                            ? 'bg-[var(--hf-surface-secondary)] border-[var(--hf-cta)]/50 text-[var(--hf-text)] ring-2 ring-[var(--hf-cta)]/15'
+                            : 'bg-[var(--hf-surface)] border-[var(--hf-border)] hover:border-[var(--hf-border-hover)] text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1">

@@ -69,14 +69,14 @@ export default function Layout({ user, children }: LayoutProps) {
       </main>
 
       {isPublicRoute ? (
-        <footer className="border-t-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface)] transition-colors">
+        <footer className="border-t border-[var(--hf-border)] bg-[var(--hf-surface)] transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b-[1.5px] border-[var(--hf-ink-border)]">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--hf-border)]">
               {/* Brand Column */}
               <div className="md:col-span-4 space-y-3.5">
                 <Link to="/" className="inline-flex items-center gap-2.5">
                   <HireFlowLogo className="w-7 h-7" />
-                  <span className="font-serif-display font-semibold text-xl tracking-tight text-[var(--hf-text)]">
+                  <span className="font-sans font-bold text-xl tracking-tight text-[var(--hf-text)]">
                     AI HireFlow
                   </span>
                 </Link>
@@ -160,7 +160,7 @@ export default function Layout({ user, children }: LayoutProps) {
           </div>
         </footer>
       ) : (
-        <footer className="py-4 border-t-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface)] mb-16 safe-area-pb md:mb-0 lg:ml-60 transition-colors">
+        <footer className="py-4 border-t border-[var(--hf-border)] bg-[var(--hf-bg)] mb-16 safe-area-pb md:mb-0 lg:ml-60 transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--hf-text-muted)]">
             <span>© {new Date().getFullYear()} AI HireFlow</span>
             <div className="flex items-center gap-5">

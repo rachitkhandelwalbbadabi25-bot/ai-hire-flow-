@@ -1,9 +1,9 @@
 import React, { ReactNode, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { LucideIcon, ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
+import { LucideIcon, ArrowRight, ArrowUpRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import SEOHead from './SEOHead';
-import { SpotlightCard, FadeInSection } from './AnimatedPrimitives';
+import { FadeInSection } from './AnimatedPrimitives';
 
 export interface SEOFeatureStep {
   step: string;
@@ -59,7 +59,7 @@ export interface SEOFeatureLayoutProps {
 const ALL_FEATURES = [
   { code: "01", name: "Resume Analyzer", path: "/resume-analyzer", desc: "ATS compatibility & keyword gap diagnostic." },
   { code: "02", name: "Resume Editor", path: "/resume-editor", desc: "Clean single-column ATS builder with bullet refinement." },
-  { code: "03", name: "Live Job Index", path: "/job-finder", desc: "Live job discovery matching your exact skills." },
+  { code: "03", name: "Job Finder", path: "/job-finder", desc: "Live job discovery ranked against your skills." },
   { code: "04", name: "Application Tracker", path: "/job-tracker", desc: "Organize applications across pipeline stages." },
   { code: "05", name: "Career Roadmap", path: "/career-advisor", desc: "Personalized skill roadmaps and milestone learning." },
   { code: "06", name: "Interview Lab", path: "/interview-lab", desc: "Practice mock interview questions with STAR feedback." },
@@ -81,11 +81,11 @@ export default function SEOFeatureLayout({
   howItWorksSubtitle = "A structured workflow to elevate your preparation.",
   howItWorks,
   capabilitiesTitle = "System Capabilities",
-  capabilitiesSubtitle = "Engineered with precision for career growth.",
+  capabilitiesSubtitle = "Built with clarity for every stage of your search.",
   capabilities,
   extraContent,
   faqTitle = "Frequently Asked Questions",
-  faqSubtitle = "Answers to common questions about this module.",
+  faqSubtitle = "Answers to common questions about this tool.",
   faqItems,
   finalCtaTitle,
   finalCtaDesc,
@@ -207,44 +207,46 @@ export default function SEOFeatureLayout({
         jsonLd={enrichedJsonLd}
       />
 
-      {/* 1. Editorial Dossier Hero Section */}
-      <section className="relative pt-24 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)] overflow-hidden">
+      {/* 1. Editorial Hero Section */}
+      <section className="relative pt-26 sm:pt-34 pb-18 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)] overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask"
           aria-hidden="true"
         />
+        <div className="hf-ambient-orb" aria-hidden="true" />
 
         <div className="relative z-10 max-w-6xl mx-auto">
-          {/* Semantic Breadcrumb Navigation (matches BreadcrumbList JSON-LD 1:1) */}
+          {/* Semantic Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="mb-6 flex justify-center">
-            <ol className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--hf-text-muted)]">
+            <ol className="inline-flex items-center gap-1.5 font-sans text-xs text-[var(--hf-text-muted)]">
               <li>
                 <Link to="/" className="hover:text-[var(--hf-cta)] transition-colors">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="w-3 h-3" />
+                <ChevronRight className="w-3.5 h-3.5" />
               </li>
-              <li aria-current="page" className="text-[var(--hf-text)] font-semibold">
+              <li aria-current="page" className="text-[var(--hf-text)] font-medium">
                 {h1}
               </li>
             </ol>
           </nav>
+
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="text-center max-w-3xl mx-auto mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--hf-surface-secondary)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)] rounded-sm mb-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[var(--hf-surface)]/80 backdrop-blur-md border border-[var(--hf-border)] rounded-full shadow-2xs mb-5">
               <span className="w-2 h-2 rounded-full bg-[var(--hf-cta)] inline-block" />
-              <span className="font-sans text-xs font-semibold text-[var(--hf-text)]">
+              <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
                 {badgeText}
               </span>
             </div>
 
-            <h1 className="font-serif-display font-normal text-4xl sm:text-5xl md:text-6xl tracking-tight text-[var(--hf-text)] leading-[1.08] mb-5">
+            <h1 className="font-serif-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-[var(--hf-text)] leading-[1.08] mb-5">
               {h1}
             </h1>
 
@@ -252,12 +254,12 @@ export default function SEOFeatureLayout({
               {heroDescription}
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md mx-auto">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
               <button
                 type="button"
                 onClick={onCtaClick}
                 disabled={isCtaLoading}
-                className="hf-btn-primary min-h-[46px] px-6 w-full sm:w-auto gap-2 disabled:opacity-60 cursor-pointer"
+                className="hf-btn-primary min-h-[48px] px-7 w-full sm:w-auto gap-2 rounded-full disabled:opacity-60 cursor-pointer"
               >
                 <span>{isCtaLoading ? 'Opening...' : ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -265,61 +267,72 @@ export default function SEOFeatureLayout({
 
               <a
                 href="#how-it-works"
-                className="hf-btn-secondary min-h-[46px] px-5 w-full sm:w-auto"
+                className="hf-btn-secondary min-h-[48px] px-6 w-full sm:w-auto rounded-full"
               >
                 How it works
               </a>
             </div>
           </motion.div>
 
-          {/* Framed Report Preview */}
+          {/* Clean Framed Window Preview */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl mx-auto bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[5px_5px_0px_var(--hf-shadow-color)] rounded-sm overflow-hidden"
+            className="max-w-4xl mx-auto bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-[var(--hf-shadow-ink-lg)] rounded-2xl overflow-hidden"
           >
-            <div className="px-4 py-2.5 bg-[var(--hf-surface-secondary)] border-b-[1.5px] border-[var(--hf-ink-border)] flex items-center justify-between gap-3">
-              <span className="font-sans text-xs font-semibold text-[var(--hf-text)]">
-                Sample Preview · {badgeText}
-              </span>
-              <span className="font-sans text-[11px] font-semibold px-2.5 py-0.5 bg-[var(--hf-surface)] border border-[var(--hf-ink-border)] rounded-sm text-[var(--hf-cta)]">
-                Interactive preview
+            <div className="px-4 sm:px-5 py-3 bg-[var(--hf-surface-secondary)]/55 border-b border-[var(--hf-border)] flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
+                </div>
+                <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
+                  {badgeText}
+                </span>
+              </div>
+              <span className="hf-badge hf-badge-cta">
+                Live preview
               </span>
             </div>
-            <div className="p-3 sm:p-5 bg-[var(--hf-bg)]/40">
+            <div className="p-3 sm:p-5 bg-[var(--hf-bg)]/35">
               {sampleVisual}
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* 2. How It Works Section */}
+      {/* 2. Open Numbered Editorial Timeline (No Uniform Box Row) */}
       {howItWorks && howItWorks.length > 0 && (
-        <section id="how-it-works" className="py-20 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface)]">
+        <section id="how-it-works" className="py-22 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)]">
           <div className="max-w-6xl mx-auto">
-            <FadeInSection className="max-w-2xl mb-12">
+            <FadeInSection className="max-w-2xl mb-14">
               <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
-                How it works
+                Workflow
               </span>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-normal tracking-tight text-[var(--hf-text)]">
+              <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
                 {howItWorksTitle}
               </h2>
-              <p className="text-sm text-[var(--hf-text-secondary)] mt-2.5 leading-relaxed">
+              <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] mt-2.5 leading-relaxed">
                 {howItWorksSubtitle}
               </p>
             </FadeInSection>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
               {howItWorks.map((item, idx) => (
                 <FadeInSection key={idx} delay={idx * 0.06}>
-                  <SpotlightCard className="p-6 h-full space-y-3">
-                    <span className="font-mono text-xs font-bold text-[var(--hf-text)] px-2 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm inline-block">
-                      Step {item.step}
+                  <div className="pt-5 border-t border-[var(--hf-border)] space-y-3 h-full">
+                    <span className="font-mono text-xs font-semibold text-[var(--hf-cta)] block">
+                      {item.step}
                     </span>
-                    <h3 className="font-serif-display text-xl font-semibold text-[var(--hf-text)]">{item.title}</h3>
-                    <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed">{item.desc}</p>
-                  </SpotlightCard>
+                    <h3 className="font-sans text-lg font-semibold text-[var(--hf-text)] tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
                 </FadeInSection>
               ))}
             </div>
@@ -327,38 +340,42 @@ export default function SEOFeatureLayout({
         </section>
       )}
 
-      {/* 3. Capabilities / Benefits Grid */}
+      {/* 3. Capabilities — Unified Hairline Architectural Ledger */}
       {capabilities && capabilities.length > 0 && (
-        <section className="py-20 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)]">
+        <section className="py-22 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)] bg-[var(--hf-surface)]/45">
           <div className="max-w-6xl mx-auto">
             <FadeInSection className="max-w-2xl mb-12">
               <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
                 Key capabilities
               </span>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-normal tracking-tight text-[var(--hf-text)]">
+              <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
                 {capabilitiesTitle}
               </h2>
-              <p className="text-sm text-[var(--hf-text-secondary)] mt-2.5 leading-relaxed">
+              <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] mt-2.5 leading-relaxed">
                 {capabilitiesSubtitle}
               </p>
             </FadeInSection>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {capabilities.map((cap, idx) => {
-                const IconComponent = cap.icon;
-                return (
-                  <FadeInSection key={idx} delay={idx * 0.08}>
-                    <SpotlightCard className="p-6 h-full space-y-3">
-                      <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm text-[var(--hf-cta)] flex items-center justify-center">
+            <FadeInSection>
+              <div className="rounded-2xl border border-[var(--hf-border)] bg-[var(--hf-surface)] shadow-[var(--hf-shadow-ink)] overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--hf-border)]">
+                {capabilities.map((cap, idx) => {
+                  const IconComponent = cap.icon;
+                  return (
+                    <div key={idx} className="p-6 sm:p-8 space-y-3.5">
+                      <div className="w-10 h-10 bg-[var(--hf-surface-secondary)] rounded-xl text-[var(--hf-cta)] flex items-center justify-center">
                         <IconComponent className="w-4 h-4" />
                       </div>
-                      <h3 className="font-serif-display text-xl font-semibold text-[var(--hf-text)]">{cap.title}</h3>
-                      <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed">{cap.desc}</p>
-                    </SpotlightCard>
-                  </FadeInSection>
-                );
-              })}
-            </div>
+                      <h3 className="font-sans text-lg font-semibold text-[var(--hf-text)] tracking-tight">
+                        {cap.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed">
+                        {cap.desc}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </FadeInSection>
           </div>
         </section>
       )}
@@ -366,54 +383,56 @@ export default function SEOFeatureLayout({
       {/* 4. Extra Page-Specific Content */}
       {extraContent}
 
-      {/* 5. Cross-Feature Exploration Links */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface)]">
+      {/* 5. Connected Tools — Clean Hairline Directory (Zero Robotic MODULE // Boxes) */}
+      <section className="py-18 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)]">
         <div className="max-w-6xl mx-auto">
           <FadeInSection className="mb-8">
             <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-1.5">
-              Connected tools
+              Connected workspace
             </span>
-            <h2 className="font-serif-display text-2xl sm:text-3xl font-normal tracking-tight text-[var(--hf-text)]">
-              Explore other tools in AI HireFlow
+            <h2 className="font-serif-display text-2xl sm:text-3xl tracking-tight text-[var(--hf-text)]">
+              Continue across AI HireFlow
             </h2>
           </FadeInSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {otherFeatures.map((feat, idx) => (
-              <FadeInSection key={idx} delay={idx * 0.05}>
-                <Link to={feat.path} className="block h-full group">
-                  <SpotlightCard className="p-4 h-full flex flex-col justify-between">
-                    <div>
-                      <span className="font-mono text-[10px] font-bold text-[var(--hf-cta)] block mb-1">
-                        MODULE // {feat.code}
+          <FadeInSection>
+            <div className="rounded-2xl border border-[var(--hf-border)] bg-[var(--hf-surface)] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[var(--hf-border)]">
+              {otherFeatures.map((feat) => (
+                <Link
+                  key={feat.path}
+                  to={feat.path}
+                  className="group p-5 flex flex-col justify-between gap-4 hover:bg-[var(--hf-surface-secondary)]/45 transition-colors"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="font-mono text-[11px] text-[var(--hf-text-muted)]">
+                        {feat.code}
                       </span>
-                      <h3 className="font-serif-display text-base font-bold text-[var(--hf-text)] group-hover:text-[var(--hf-cta)] transition-colors mb-1">
-                        {feat.name}
-                      </h3>
-                      <p className="text-[11px] text-[var(--hf-text-secondary)] leading-relaxed">
-                        {feat.desc}
-                      </p>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-cta)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                     </div>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[var(--hf-text)] group-hover:text-[var(--hf-cta)] pt-3">
-                      <span>INSPECT →</span>
-                    </span>
-                  </SpotlightCard>
+                    <h3 className="font-sans text-sm font-semibold text-[var(--hf-text)] group-hover:text-[var(--hf-cta)] transition-colors mb-1">
+                      {feat.name}
+                    </h3>
+                    <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed">
+                      {feat.desc}
+                    </p>
+                  </div>
                 </Link>
-              </FadeInSection>
-            ))}
-          </div>
+              ))}
+            </div>
+          </FadeInSection>
         </div>
       </section>
 
-      {/* 6. FAQ Accordion */}
+      {/* 6. Open Hairline FAQ Accordion */}
       {faqItems && faqItems.length > 0 && (
-        <section className="py-20 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)]">
+        <section className="py-22 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)] bg-[var(--hf-surface)]/40">
           <div className="max-w-3xl mx-auto">
-            <FadeInSection className="mb-12">
+            <FadeInSection className="mb-10">
               <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
                 Common questions
               </span>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-normal tracking-tight text-[var(--hf-text)]">
+              <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
                 {faqTitle}
               </h2>
               <p className="text-sm text-[var(--hf-text-secondary)] mt-2 leading-relaxed">
@@ -421,22 +440,22 @@ export default function SEOFeatureLayout({
               </p>
             </FadeInSection>
 
-            <div className="space-y-3">
-              {faqItems.map((faq, idx) => {
-                const isOpen = openFaqIndex === idx;
-                return (
-                  <FadeInSection key={idx} delay={idx * 0.04}>
-                    <div className="hf-card overflow-hidden">
+            <FadeInSection>
+              <div className="divide-y divide-[var(--hf-border)] border-y border-[var(--hf-border)]">
+                {faqItems.map((faq, idx) => {
+                  const isOpen = openFaqIndex === idx;
+                  return (
+                    <div key={idx} className="py-1">
                       <button
                         type="button"
                         onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                        className="w-full min-h-[52px] p-4 sm:p-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                        className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
                         aria-expanded={isOpen}
                       >
-                        <span className="font-serif-display text-base sm:text-lg font-semibold text-[var(--hf-text)]">
+                        <span className="font-sans text-base sm:text-[17px] font-semibold text-[var(--hf-text)] group-hover:text-[var(--hf-cta)] transition-colors">
                           {faq.q}
                         </span>
-                        <ChevronDown className={`w-4 h-4 text-[var(--hf-text)] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[var(--hf-cta)]' : ''}`} />
+                        <ChevronDown className={`w-4 h-4 text-[var(--hf-text-secondary)] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[var(--hf-cta)]' : ''}`} />
                       </button>
 
                       <div
@@ -445,30 +464,29 @@ export default function SEOFeatureLayout({
                         }`}
                       >
                         <div className="overflow-hidden">
-                          <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0">
-                            <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed border-t border-[var(--hf-border)] pt-3">
-                              {faq.a}
-                            </p>
-                          </div>
+                          <p className="pb-5 text-sm text-[var(--hf-text-secondary)] leading-relaxed max-w-2xl">
+                            {faq.a}
+                          </p>
                         </div>
                       </div>
                     </div>
-                  </FadeInSection>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            </FadeInSection>
           </div>
         </section>
       )}
 
       {/* 7. Final Conversion CTA */}
-      <section className="relative py-20 px-4 sm:px-6 lg:px-8 text-center bg-[var(--hf-surface)] overflow-hidden">
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask"
           aria-hidden="true"
         />
+        <div className="hf-ambient-orb" aria-hidden="true" />
         <FadeInSection className="relative z-10 max-w-2xl mx-auto space-y-5">
-          <h2 className="font-serif-display text-3xl sm:text-4xl font-normal tracking-tight text-[var(--hf-text)]">
+          <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
             {finalCtaTitle}
           </h2>
           <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] leading-relaxed max-w-lg mx-auto">
@@ -479,14 +497,14 @@ export default function SEOFeatureLayout({
               type="button"
               onClick={onCtaClick}
               disabled={isCtaLoading}
-              className="hf-btn-primary min-h-[46px] px-7 w-full sm:w-auto gap-2 cursor-pointer disabled:opacity-60"
+              className="hf-btn-primary min-h-[48px] px-7 w-full sm:w-auto gap-2 rounded-full cursor-pointer disabled:opacity-60"
             >
               <span>{isCtaLoading ? 'Opening...' : finalCtaLabel}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <Link
               to="/"
-              className="hf-btn-secondary min-h-[46px] px-6 w-full sm:w-auto"
+              className="hf-btn-secondary min-h-[48px] px-6 w-full sm:w-auto rounded-full"
             >
               Back to overview
             </Link>

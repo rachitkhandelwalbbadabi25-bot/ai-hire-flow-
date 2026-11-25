@@ -21,8 +21,8 @@ export default function Profile() {
   if (!user) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-12">
-        <div className="bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[5px_5px_0px_var(--hf-shadow-color)] rounded-sm p-8 text-center space-y-5">
-          <div className="w-12 h-12 mx-auto rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] flex items-center justify-center text-[var(--hf-cta)]">
+        <div className="hf-card p-8 text-center space-y-5">
+          <div className="w-12 h-12 mx-auto rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-cta)]">
             <UserIcon className="w-6 h-6" />
           </div>
           <div className="space-y-2">
@@ -129,7 +129,7 @@ export default function Profile() {
     {
       id: 'verified',
       label: 'Verified Candidate',
-      color: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      color: 'border-emerald-500/30 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10',
       req: 'Verify your account email address',
       reward: '100 XP',
       icon: CheckCircle2
@@ -137,7 +137,7 @@ export default function Profile() {
     {
       id: 'resume',
       label: 'Resume Master',
-      color: 'border-blue-500/30 text-blue-400 bg-blue-500/10',
+      color: 'border-blue-500/30 text-blue-700 dark:text-blue-300 bg-blue-500/10',
       req: 'Analyze 3 resumes in AI Resume Analyzer',
       reward: '250 XP',
       icon: FileText
@@ -145,7 +145,7 @@ export default function Profile() {
     {
       id: 'interview',
       label: 'Interview Champion',
-      color: 'border-purple-500/30 text-purple-400 bg-purple-500/10',
+      color: 'border-purple-500/30 text-purple-700 dark:text-purple-300 bg-purple-500/10',
       req: 'Complete 1 mock interview session',
       reward: '300 XP',
       icon: Target
@@ -153,7 +153,7 @@ export default function Profile() {
     {
       id: 'explorer',
       label: 'Career Explorer',
-      color: 'border-cyan-500/30 text-cyan-400 bg-cyan-500/10',
+      color: 'border-cyan-500/30 text-cyan-700 dark:text-cyan-300 bg-cyan-500/10',
       req: 'Generate a customized learning roadmap',
       reward: '200 XP',
       icon: Compass
@@ -161,7 +161,7 @@ export default function Profile() {
     {
       id: 'ats',
       label: 'ATS Expert',
-      color: 'border-rose-500/30 text-rose-400 bg-rose-500/10',
+      color: 'border-rose-500/30 text-rose-700 dark:text-rose-300 bg-rose-500/10',
       req: 'Score 80+ on any resume optimization scan',
       reward: '500 XP',
       icon: Zap
@@ -169,7 +169,7 @@ export default function Profile() {
     {
       id: 'premium',
       label: 'Premium Member',
-      color: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+      color: 'border-amber-500/30 text-amber-700 dark:text-amber-300 bg-amber-500/10',
       req: 'Upgrade to Pro or Elite plan tier',
       reward: '1,000 XP',
       icon: Sparkles
@@ -177,7 +177,7 @@ export default function Profile() {
     {
       id: 'performer',
       label: 'Top Performer',
-      color: 'border-indigo-500/30 text-indigo-400 bg-indigo-500/10',
+      color: 'border-indigo-500/30 text-indigo-700 dark:text-indigo-300 bg-indigo-500/10',
       req: 'Reach Level 3 or higher',
       reward: '500 XP',
       icon: TrendingUp
@@ -185,7 +185,7 @@ export default function Profile() {
     {
       id: 'recruiter',
       label: 'Recruiter Favorite',
-      color: 'border-pink-500/30 text-pink-400 bg-pink-500/10',
+      color: 'border-pink-500/30 text-pink-700 dark:text-pink-300 bg-pink-500/10',
       req: 'Generate 5 referral pitches in Outreach Hub',
       reward: '250 XP',
       icon: Award
@@ -258,11 +258,11 @@ export default function Profile() {
                 <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)]">
                   Candidate Profile
                 </span>
-                <span className={`px-2 py-0.5 rounded-sm font-mono text-[10px] font-bold uppercase tracking-wider border-[1.5px] border-[var(--hf-ink-border)] shadow-[1px_1px_0px_var(--hf-shadow-color)] ${isAdmin
-                    ? 'bg-[var(--hf-error)]/10 text-[var(--hf-error)]'
+                <span className={`px-2.5 py-0.5 rounded-full font-sans text-[11px] font-semibold border ${isAdmin
+                    ? 'bg-[var(--hf-error)]/10 text-[var(--hf-error)] border-[var(--hf-error)]/25'
                     : isPremium
-                      ? 'bg-[var(--hf-cta)]/10 text-[var(--hf-cta)]'
-                      : 'bg-[var(--hf-surface-secondary)] text-[var(--hf-text-secondary)]'
+                      ? 'bg-[var(--hf-cta)]/10 text-[var(--hf-cta)] border-[var(--hf-cta)]/25'
+                      : 'bg-[var(--hf-surface-secondary)] text-[var(--hf-text-secondary)] border-[var(--hf-border)]'
                   }`}>
                   {planDisplay}
                 </span>
@@ -317,90 +317,84 @@ export default function Profile() {
       </div>
 
       {/* ========================================================================= */}
-      {/* 2. STATS STRIP: 4 Metrics                                                */}
+      {/* 2. STATS STRIP: Unified Hairline Ledger                                   */}
       {/* ========================================================================= */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Metric 1: Total XP */}
-        <FadeInSection delay={0.04}>
-          <SpotlightCard className="p-5 h-full">
+      <FadeInSection delay={0.04}>
+        <div className="hf-card overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 sm:divide-x divide-[var(--hf-border)]">
+          {/* Metric 1: Total XP */}
+          <div className="p-5 sm:p-6">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-medium text-[var(--hf-text-secondary)]">Total experience</span>
-              <div className="w-8 h-8 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] flex items-center justify-center text-[var(--hf-warning)]">
+              <div className="w-8 h-8 rounded-xl bg-[var(--hf-surface-secondary)] flex items-center justify-center text-[var(--hf-warning)]">
                 <Award className="w-4 h-4" />
               </div>
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="font-mono text-2xl sm:text-3xl font-bold text-[var(--hf-text)] tracking-tight tabular-nums">
+              <span className="font-sans text-2xl sm:text-3xl font-bold text-[var(--hf-text)] tracking-tight tabular-nums">
                 <AnimatedCounter value={xp} />
               </span>
               <span className="text-xs font-semibold text-[var(--hf-text-secondary)]">XP</span>
             </div>
-            <p className="text-xs text-[var(--hf-text-secondary)] mt-2 truncate">
+            <p className="text-xs text-[var(--hf-text-secondary)] mt-1.5 truncate">
               Rank: <span className="font-semibold text-[var(--hf-text)]">{levelInfo.rank}</span>
             </p>
-          </SpotlightCard>
-        </FadeInSection>
+          </div>
 
-        {/* Metric 2: Current Level */}
-        <FadeInSection delay={0.08}>
-          <SpotlightCard className="p-5 h-full">
+          {/* Metric 2: Current Level */}
+          <div className="p-5 sm:p-6">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-medium text-[var(--hf-text-secondary)]">Current level</span>
-              <div className="w-8 h-8 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] flex items-center justify-center text-[var(--hf-cta)]">
+              <div className="w-8 h-8 rounded-xl bg-[var(--hf-surface-secondary)] flex items-center justify-center text-[var(--hf-cta)]">
                 <Zap className="w-4 h-4" />
               </div>
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="font-serif-display text-2xl sm:text-3xl font-semibold text-[var(--hf-text)] tracking-tight tabular-nums">Level {userLevel}</span>
+              <span className="font-sans text-2xl sm:text-3xl font-bold text-[var(--hf-text)] tracking-tight tabular-nums">Level {userLevel}</span>
             </div>
-            <p className="text-xs text-[var(--hf-cta)] font-medium mt-2 tabular-nums">
+            <p className="text-xs text-[var(--hf-cta)] font-medium mt-1.5 tabular-nums">
               {levelInfo.progress}% to next tier
             </p>
-          </SpotlightCard>
-        </FadeInSection>
+          </div>
 
-        {/* Metric 3: Active Streak */}
-        <FadeInSection delay={0.12}>
-          <SpotlightCard className="p-5 h-full">
+          {/* Metric 3: Active Streak */}
+          <div className="p-5 sm:p-6">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-medium text-[var(--hf-text-secondary)]">Daily streak</span>
-              <div className="w-8 h-8 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] flex items-center justify-center text-[var(--hf-warning)]">
+              <div className="w-8 h-8 rounded-xl bg-[var(--hf-surface-secondary)] flex items-center justify-center text-[var(--hf-warning)]">
                 <Flame className="w-4 h-4" />
               </div>
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="font-mono text-2xl sm:text-3xl font-bold text-[var(--hf-text)] tracking-tight tabular-nums">
+              <span className="font-sans text-2xl sm:text-3xl font-bold text-[var(--hf-text)] tracking-tight tabular-nums">
                 <AnimatedCounter value={currentStreak} />
               </span>
               <span className="text-xs font-semibold text-[var(--hf-text-secondary)]">{currentStreak === 1 ? 'day' : 'days'}</span>
             </div>
-            <p className="text-xs text-[var(--hf-text-secondary)] mt-2">
+            <p className="text-xs text-[var(--hf-text-secondary)] mt-1.5">
               Consecutive login days
             </p>
-          </SpotlightCard>
-        </FadeInSection>
+          </div>
 
-        {/* Metric 4: Badges Unlocked */}
-        <FadeInSection delay={0.16}>
-          <SpotlightCard className="p-5 h-full">
+          {/* Metric 4: Badges Unlocked */}
+          <div className="p-5 sm:p-6">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-medium text-[var(--hf-text-secondary)]">Badges unlocked</span>
-              <div className="w-8 h-8 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] flex items-center justify-center text-[var(--hf-cta)]">
+              <div className="w-8 h-8 rounded-xl bg-[var(--hf-surface-secondary)] flex items-center justify-center text-[var(--hf-cta)]">
                 <Star className="w-4 h-4" />
               </div>
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="font-mono text-2xl sm:text-3xl font-bold text-[var(--hf-text)] tracking-tight tabular-nums">
+              <span className="font-sans text-2xl sm:text-3xl font-bold text-[var(--hf-text)] tracking-tight tabular-nums">
                 <AnimatedCounter value={unlockedBadges.length} />
               </span>
               <span className="font-mono text-xs font-semibold text-[var(--hf-text-secondary)] tabular-nums">/ {premiumBadges.length}</span>
             </div>
-            <p className="text-xs text-[var(--hf-text-secondary)] mt-2 tabular-nums">
+            <p className="text-xs text-[var(--hf-text-secondary)] mt-1.5 tabular-nums">
               {Math.round((unlockedBadges.length / premiumBadges.length) * 100)}% completed
             </p>
-          </SpotlightCard>
-        </FadeInSection>
-      </div>
+          </div>
+        </div>
+      </FadeInSection>
 
       {/* ========================================================================= */}
       {/* 3. MAIN DASHBOARD CONTENT GRID: 8 Cols Left (XP + Badges), 4 Cols Right   */}
@@ -414,7 +408,7 @@ export default function Profile() {
 
           {/* SECTION A: Career Progression & Milestones */}
           <div className="hf-card p-6 sm:p-7">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-[1.5px] border-[var(--hf-ink-border)] pb-5 mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--hf-border)] pb-5 mb-6">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <Award className="w-4 h-4 text-[var(--hf-cta)]" />
@@ -422,7 +416,7 @@ export default function Profile() {
                     Career progression
                   </span>
                 </div>
-                <h2 className="font-serif-display text-xl sm:text-2xl font-normal text-[var(--hf-text)] tracking-tight">
+                <h2 className="font-serif-display text-xl sm:text-2xl text-[var(--hf-text)] tracking-tight">
                   Experience &amp; rank milestones
                 </h2>
               </div>
@@ -447,12 +441,12 @@ export default function Profile() {
                 </span>
               </div>
 
-              <div className="h-2.5 w-full bg-[var(--hf-surface-secondary)] rounded-xs overflow-hidden border border-[var(--hf-ink-border)]">
+              <div className="h-2 w-full bg-[var(--hf-surface-secondary)] rounded-full overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${levelInfo.progress}%` }}
                   transition={{ duration: 0.8, ease: "easeOut" }}
-                  className="h-full bg-[var(--hf-cta)]"
+                  className="h-full rounded-full bg-[var(--hf-cta)]"
                 />
               </div>
             </div>
@@ -465,11 +459,11 @@ export default function Profile() {
                 return (
                   <div
                     key={m.lvl}
-                    className={`p-3 rounded-sm border transition-colors flex flex-col justify-between ${m.lvl === 5 ? 'col-span-2 sm:col-span-1' : ''
+                    className={`p-3.5 rounded-xl border transition-colors flex flex-col justify-between ${m.lvl === 5 ? 'col-span-2 sm:col-span-1' : ''
                       } ${isCurrent
-                        ? 'bg-[var(--hf-cta)]/10 border-[1.5px] border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-cta)] text-[var(--hf-text)]'
+                        ? 'bg-[var(--hf-cta)]/8 border-[var(--hf-cta)]/40 ring-1 ring-[var(--hf-cta)]/20 text-[var(--hf-text)]'
                         : isPassed
-                          ? 'bg-[var(--hf-surface-secondary)] border-[var(--hf-ink-border)] text-[var(--hf-text)]'
+                          ? 'bg-[var(--hf-surface-secondary)] border-[var(--hf-border)] text-[var(--hf-text)]'
                           : 'bg-[var(--hf-surface)]/40 border-[var(--hf-border)] text-[var(--hf-text-muted)] opacity-75'
                       }`}
                   >
@@ -488,7 +482,7 @@ export default function Profile() {
                       </span>
                     </div>
 
-                    <div className="mt-2 pt-2 border-t border-[var(--hf-border)]/40">
+                    <div className="mt-2 pt-2 border-t border-[var(--hf-border)]/50">
                       {isCurrent ? (
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--hf-cta)]">
                           Current rank
@@ -512,7 +506,7 @@ export default function Profile() {
 
           {/* SECTION B: Badges & Rewards Showcase */}
           <div className="hf-card p-6 sm:p-7">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-[1.5px] border-[var(--hf-ink-border)] pb-5 mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--hf-border)] pb-5 mb-6">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <Star className="w-4 h-4 text-[var(--hf-cta)]" />
@@ -520,19 +514,19 @@ export default function Profile() {
                     Achievements
                   </span>
                 </div>
-                <h2 className="font-serif-display text-xl sm:text-2xl font-normal text-[var(--hf-text)] tracking-tight">
+                <h2 className="font-serif-display text-xl sm:text-2xl text-[var(--hf-text)] tracking-tight">
                   Profile badges
                 </h2>
               </div>
 
-              {/* Filter Tabs */}
-              <div className="flex items-center gap-1 bg-[var(--hf-surface-secondary)] border-[1.5px] border-[var(--hf-ink-border)] p-1 rounded-sm flex-wrap">
+              {/* Segmented Pill Filter Tabs */}
+              <div className="inline-flex items-center gap-1 bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] p-1 rounded-full flex-wrap">
                 <button
                   type="button"
                   onClick={() => setBadgeFilter('all')}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-sm text-xs font-semibold transition-colors cursor-pointer ${badgeFilter === 'all'
-                      ? 'bg-[var(--hf-btn-primary-bg)] text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
-                      : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] hover:bg-[var(--hf-surface)]'
+                  className={`min-h-[34px] px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${badgeFilter === 'all'
+                      ? 'bg-[var(--hf-surface)] text-[var(--hf-text)] shadow-2xs border border-[var(--hf-border)]'
+                      : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]'
                     }`}
                 >
                   All ({premiumBadges.length})
@@ -540,9 +534,9 @@ export default function Profile() {
                 <button
                   type="button"
                   onClick={() => setBadgeFilter('unlocked')}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-sm text-xs font-semibold transition-colors cursor-pointer ${badgeFilter === 'unlocked'
-                      ? 'bg-[var(--hf-btn-primary-bg)] text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
-                      : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] hover:bg-[var(--hf-surface)]'
+                  className={`min-h-[34px] px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${badgeFilter === 'unlocked'
+                      ? 'bg-[var(--hf-surface)] text-[var(--hf-text)] shadow-2xs border border-[var(--hf-border)]'
+                      : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]'
                     }`}
                 >
                   Unlocked ({unlockedBadges.length})
@@ -550,9 +544,9 @@ export default function Profile() {
                 <button
                   type="button"
                   onClick={() => setBadgeFilter('locked')}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-sm text-xs font-semibold transition-colors cursor-pointer ${badgeFilter === 'locked'
-                      ? 'bg-[var(--hf-btn-primary-bg)] text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
-                      : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] hover:bg-[var(--hf-surface)]'
+                  className={`min-h-[34px] px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${badgeFilter === 'locked'
+                      ? 'bg-[var(--hf-surface)] text-[var(--hf-text)] shadow-2xs border border-[var(--hf-border)]'
+                      : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]'
                     }`}
                 >
                   Locked ({Math.max(0, premiumBadges.length - unlockedBadges.length)})
@@ -571,18 +565,17 @@ export default function Profile() {
                 return (
                   <div
                     key={badge.id}
-                    className={`p-4 rounded-sm border transition-colors flex flex-col justify-between ${isUnlocked
-                        ? 'bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)]'
-                        : 'bg-[var(--hf-surface-secondary)]/40 border-[var(--hf-border)] opacity-80'
+                    className={`p-4 rounded-xl border transition-colors flex flex-col justify-between ${isUnlocked
+                        ? 'bg-[var(--hf-surface)] border-[var(--hf-border)] shadow-2xs'
+                        : 'bg-[var(--hf-surface-secondary)]/35 border-[var(--hf-border)]/70 opacity-80'
                       }`}
                   >
                     <div>
-                      {/* Badge Card Header */}
                       <div className="flex items-start justify-between gap-3 mb-3">
                         <div className="flex items-center gap-3">
-                          <div className={`w-9 h-9 rounded-sm border flex items-center justify-center shrink-0 ${isUnlocked
-                              ? 'bg-[var(--hf-cta)]/10 border-[var(--hf-ink-border)] text-[var(--hf-cta)]'
-                              : 'bg-[var(--hf-surface-secondary)] border-[var(--hf-border)] text-[var(--hf-text-muted)]'
+                          <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${isUnlocked
+                              ? 'bg-[var(--hf-cta)]/10 text-[var(--hf-cta)]'
+                              : 'bg-[var(--hf-surface-secondary)] text-[var(--hf-text-muted)]'
                             }`}>
                             <BadgeIcon className="w-4 h-4" />
                           </div>
@@ -596,9 +589,8 @@ export default function Profile() {
                           </div>
                         </div>
 
-                        {/* Status Chip */}
-                        <span className={`px-2 py-0.5 rounded text-xs font-medium border shrink-0 ${isUnlocked
-                            ? 'bg-[var(--hf-success)]/10 text-[var(--hf-success)] border-[var(--hf-success)]/20 inline-flex items-center gap-1'
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0 ${isUnlocked
+                            ? 'bg-[var(--hf-mint)] text-[var(--hf-success)] border-[var(--hf-success)]/25 inline-flex items-center gap-1'
                             : 'bg-[var(--hf-surface-secondary)] text-[var(--hf-text-muted)] border-[var(--hf-border)] inline-flex items-center gap-1'
                           }`}>
                           {isUnlocked ? (
@@ -615,14 +607,12 @@ export default function Profile() {
                         </span>
                       </div>
 
-                      {/* Requirement description */}
                       <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed mb-4">
                         {badge.req}
                       </p>
                     </div>
 
-                    {/* Bottom Indicator */}
-                    <div className="pt-2 border-t border-[var(--hf-border)]/50 flex items-center justify-between text-xs font-medium">
+                    <div className="pt-2 border-t border-[var(--hf-border)]/60 flex items-center justify-between text-xs font-medium">
                       {isUnlocked ? (
                         <span className="text-[var(--hf-success)]">Completed</span>
                       ) : (
@@ -645,26 +635,25 @@ export default function Profile() {
           {/* CARD 1: Credit Wallet */}
           <div className="hf-card p-6">
             <div className="flex items-center gap-2.5 mb-5">
-              <div className="w-8 h-8 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] flex items-center justify-center text-[var(--hf-cta)]">
+              <div className="w-9 h-9 rounded-xl bg-[var(--hf-surface-secondary)] flex items-center justify-center text-[var(--hf-cta)]">
                 <Coins className="w-4 h-4" />
               </div>
               <div>
                 <span className="text-xs font-semibold text-[var(--hf-cta)] block">
                   AI usage
                 </span>
-                <h2 className="font-serif-display text-lg font-semibold text-[var(--hf-text)] tracking-tight">
+                <h2 className="font-sans text-base font-semibold text-[var(--hf-text)] tracking-tight">
                   Credit balance
                 </h2>
               </div>
             </div>
 
-            {/* Balance Big Readout */}
-            <div className="bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm p-5 mb-5 text-center">
+            <div className="bg-[var(--hf-surface-secondary)]/65 border border-[var(--hf-border)] rounded-xl p-5 mb-5 text-center">
               <span className="text-xs text-[var(--hf-text-secondary)] block mb-1">
                 Available balance
               </span>
               <div className="flex items-center justify-center gap-2">
-                <span className="font-mono text-3xl sm:text-4xl font-bold text-[var(--hf-text)] tracking-tight tabular-nums">
+                <span className="font-sans text-3xl sm:text-4xl font-bold text-[var(--hf-text)] tracking-tight tabular-nums">
                   {creditWallet?.balance ?? 250}
                 </span>
                 <span className="text-sm font-semibold text-[var(--hf-cta)]">
@@ -683,39 +672,37 @@ export default function Profile() {
               </div>
             </div>
 
-            {/* Manage Wallet CTA */}
             <Link
               to="/credits"
-              className="hf-btn-primary w-full min-h-[44px] py-2.5 px-4 text-sm inline-flex items-center justify-center gap-2 mb-5 focus:outline-none focus:ring-2 focus:ring-[var(--hf-cta)]"
+              className="hf-btn-primary w-full min-h-[44px] py-2.5 px-4 text-sm inline-flex items-center justify-center gap-2 mb-5"
             >
               <Coins className="w-4 h-4" />
-              <span>Manage credits & refill</span>
+              <span>Manage credits &amp; refill</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
 
-            {/* Quick Credit Cost Cheat-Sheet */}
             <div className="border-t border-[var(--hf-border)] pt-4">
               <h3 className="text-xs font-semibold text-[var(--hf-text-secondary)] mb-2.5">
                 Credit cost per action
               </h3>
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between items-center py-1 border-b border-[var(--hf-border)]/40">
+              <div className="divide-y divide-[var(--hf-border)]/60 text-xs">
+                <div className="flex justify-between items-center py-1.5">
                   <span className="text-[var(--hf-text-secondary)]">Resume analysis</span>
                   <span className="font-semibold text-[var(--hf-cta)] tabular-nums">{DEFAULT_CREDIT_COSTS.resumeScan} cr</span>
                 </div>
-                <div className="flex justify-between items-center py-1 border-b border-[var(--hf-border)]/40">
+                <div className="flex justify-between items-center py-1.5">
                   <span className="text-[var(--hf-text-secondary)]">ATS optimization</span>
                   <span className="font-semibold text-[var(--hf-cta)] tabular-nums">{DEFAULT_CREDIT_COSTS.atsOptimization} cr</span>
                 </div>
-                <div className="flex justify-between items-center py-1 border-b border-[var(--hf-border)]/40">
+                <div className="flex justify-between items-center py-1.5">
                   <span className="text-[var(--hf-text-secondary)]">Interactive mock interview</span>
                   <span className="font-semibold text-[var(--hf-cta)] tabular-nums">{DEFAULT_CREDIT_COSTS.interviewSession} cr</span>
                 </div>
-                <div className="flex justify-between items-center py-1 border-b border-[var(--hf-border)]/40">
+                <div className="flex justify-between items-center py-1.5">
                   <span className="text-[var(--hf-text-secondary)]">Campus placement drill</span>
                   <span className="font-semibold text-[var(--hf-cta)] tabular-nums">{DEFAULT_CREDIT_COSTS.jobMatchAnalysis} cr</span>
                 </div>
-                <div className="flex justify-between items-center py-1">
+                <div className="flex justify-between items-center py-1.5">
                   <span className="text-[var(--hf-text-secondary)]">Learning path roadmap</span>
                   <span className="font-semibold text-[var(--hf-cta)] tabular-nums">{DEFAULT_CREDIT_COSTS.careerRoadmap} cr</span>
                 </div>
@@ -733,7 +720,7 @@ export default function Profile() {
             </div>
 
             <div className="space-y-4">
-              <div className="p-3.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm">
+              <div className="p-4 bg-[var(--hf-surface-secondary)]/65 border border-[var(--hf-border)] rounded-xl">
                 <div className="flex justify-between items-center mb-1">
                   <span className="text-xs text-[var(--hf-text-secondary)]">Active plan</span>
                   <span className={`text-xs font-semibold ${isAdmin ? 'text-[var(--hf-error)]' : isPremium ? 'text-[var(--hf-cta)]' : 'text-[var(--hf-text)]'}`}>
@@ -750,7 +737,7 @@ export default function Profile() {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between text-xs p-2.5 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)]">
+              <div className="flex items-center justify-between text-xs py-2 border-t border-[var(--hf-border)]">
                 <span className="text-[var(--hf-text-secondary)]">Email status</span>
                 <span className={`font-semibold inline-flex items-center gap-1 ${user.emailVerified ? 'text-[var(--hf-success)]' : 'text-[var(--hf-warning)]'}`}>
                   {user.emailVerified ? (
@@ -766,7 +753,7 @@ export default function Profile() {
 
               <Link
                 to="/credits"
-                className="hf-btn-secondary w-full min-h-[44px] py-2 px-3 text-xs inline-flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-[var(--hf-cta)]"
+                className="hf-btn-secondary w-full min-h-[44px] py-2 px-3 text-xs inline-flex items-center justify-center gap-1.5"
               >
                 <span>Change plan tier</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -786,14 +773,14 @@ export default function Profile() {
               <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed mb-3">
                 Share your referral code with peers. Earn bonus credits when they join.
               </p>
-              <div className="flex items-center gap-2 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] p-1.5 rounded-sm">
-                <code className="flex-1 text-sm font-semibold text-[var(--hf-cta)] px-2 font-mono tracking-wide">
+              <div className="flex items-center gap-2 bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-border)] p-1.5 rounded-xl">
+                <code className="flex-1 text-sm font-semibold text-[var(--hf-cta)] px-2.5 font-mono tracking-wide">
                   {creditWallet.referralCode}
                 </code>
                 <button
                   type="button"
                   onClick={handleCopyReferral}
-                  className="hf-btn-secondary min-h-[44px] px-3.5 py-2 text-xs inline-flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-[var(--hf-cta)]"
+                  className="hf-btn-secondary min-h-[38px] px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5 rounded-lg"
                 >
                   {copiedReferral ? (
                     <>

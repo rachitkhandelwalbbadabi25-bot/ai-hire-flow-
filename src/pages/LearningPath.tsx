@@ -553,7 +553,7 @@ export default function LearningPath() {
   return (
     <div className="max-w-5xl mx-auto px-4 pb-20">
       {/* 1. Header */}
-      <div className="mb-8 pb-6 border-b-[1.5px] border-[var(--hf-ink-border)] flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="mb-8 pb-6 border-b border-[var(--hf-border)] flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-1">
             Career Roadmap

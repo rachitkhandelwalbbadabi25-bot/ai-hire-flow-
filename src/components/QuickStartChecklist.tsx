@@ -88,13 +88,13 @@ export default function QuickStartChecklist({
     <motion.section
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`hf-card p-6 relative overflow-hidden ${className}`}
+      className={`hf-card overflow-hidden ${className}`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-[var(--hf-border)]">
+      <div className="px-6 py-4 bg-[var(--hf-surface-secondary)]/45 border-b border-[var(--hf-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold text-[var(--hf-text)]">Workspace Setup Checklist</h2>
+          <h2 className="text-sm font-semibold text-[var(--hf-text)]">Workspace setup checklist</h2>
           <p className="text-xs text-[var(--hf-text-secondary)] mt-0.5">
-            Complete these 3 foundational steps to unlock personalized job matching and interview drills.
+            Complete these 3 quick steps to unlock tailored job matching and interview drills.
           </p>
         </div>
 
@@ -102,31 +102,27 @@ export default function QuickStartChecklist({
           <span className="text-xs font-medium text-[var(--hf-text-secondary)] tabular-nums">
             {completedCount} of 3 complete
           </span>
-          <div className="w-24 bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] rounded-full h-2 overflow-hidden">
+          <div className="w-24 bg-[var(--hf-surface-secondary)] rounded-full h-1.5 overflow-hidden">
             <div
-              className="bg-[var(--hf-cta)] h-full transition-all duration-500"
+              className="bg-[var(--hf-cta)] h-full rounded-full transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--hf-border)]">
         {steps.map((step, idx) => (
           <div
             key={step.id}
-            className={`p-4 rounded-xl border transition-all flex flex-col justify-between ${
-              step.is_complete
-                ? 'bg-[var(--hf-surface-secondary)]/50 border-[var(--hf-border)]'
-                : step.is_locked
-                ? 'bg-[var(--hf-surface-secondary)]/30 border-[var(--hf-border)] opacity-65'
-                : 'bg-[var(--hf-surface)] border-[var(--hf-cta)]/40 shadow-2xs'
+            className={`p-5 sm:p-6 transition-colors flex flex-col justify-between ${
+              step.is_locked ? 'opacity-60' : ''
             }`}
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <span className="text-[11px] font-medium text-[var(--hf-text-muted)]">
-                  Step {idx + 1} &bull; {step.module}
+                  0{idx + 1} · {step.module}
                 </span>
 
                 {step.is_complete ? (
@@ -149,8 +145,8 @@ export default function QuickStartChecklist({
                 onClick={() => navigate(step.cta_link)}
                 className={
                   step.is_locked
-                    ? 'w-full py-2 px-3 rounded-lg text-xs font-medium bg-[var(--hf-surface-secondary)] text-[var(--hf-text-muted)] border border-[var(--hf-border)] cursor-not-allowed flex items-center justify-center gap-1.5'
-                    : 'hf-btn-primary w-full py-2 px-3 text-xs gap-1.5'
+                    ? 'w-full py-2 px-3.5 rounded-full text-xs font-medium bg-[var(--hf-surface-secondary)] text-[var(--hf-text-muted)] cursor-not-allowed flex items-center justify-center gap-1.5'
+                    : 'hf-btn-primary w-full py-2 px-3.5 text-xs rounded-full gap-1.5'
                 }
               >
                 <span>{step.cta_label}</span>

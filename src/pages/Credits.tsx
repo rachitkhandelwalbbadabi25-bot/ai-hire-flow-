@@ -1329,10 +1329,10 @@ export default function CreditsPage() {
                     <div 
                       key={a.id} 
                       className={cn(
-                        "p-5 rounded-sm border flex flex-col justify-between transition-all",
+                        "p-5 rounded-xl border flex flex-col justify-between transition-all",
                         a.unlocked 
-                          ? "bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)]" 
-                          : "bg-[var(--hf-surface-secondary)]/50 border-[var(--hf-border)] opacity-90"
+                          ? "bg-[var(--hf-surface)] border-[var(--hf-border)] shadow-2xs" 
+                          : "bg-[var(--hf-surface-secondary)]/45 border-[var(--hf-border)] opacity-90"
                       )}
                     >
                       <div>
@@ -1405,26 +1405,26 @@ export default function CreditsPage() {
                   </div>
 
                   {/* Metrics Summary Row */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="p-4 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)]">
+                  <div className="rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface-secondary)]/45 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--hf-border)] overflow-hidden">
+                    <div className="p-4">
                       <p className="text-xs text-[var(--hf-text-secondary)] font-medium">Total invites</p>
-                      <p className="text-2xl font-bold font-mono tabular-nums text-[var(--hf-text)] mt-1">{referrals.length}</p>
+                      <p className="text-2xl font-bold font-sans tabular-nums text-[var(--hf-text)] mt-1">{referrals.length}</p>
                     </div>
-                    <div className="p-4 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)]">
+                    <div className="p-4">
                       <p className="text-xs text-[var(--hf-text-secondary)] font-medium">Rewarded</p>
-                      <p className="text-2xl font-bold font-mono tabular-nums text-[var(--hf-success)] mt-1">
+                      <p className="text-2xl font-bold font-sans tabular-nums text-[var(--hf-success)] mt-1">
                         {referrals.filter(r => r.status === 'completed').length}
                       </p>
                     </div>
-                    <div className="p-4 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)]">
+                    <div className="p-4">
                       <p className="text-xs text-[var(--hf-text-secondary)] font-medium">Pending scan</p>
-                      <p className="text-2xl font-bold font-mono tabular-nums text-[var(--hf-warning)] mt-1">
+                      <p className="text-2xl font-bold font-sans tabular-nums text-[var(--hf-warning)] mt-1">
                         {referrals.filter(r => r.status === 'pending').length}
                       </p>
                     </div>
-                    <div className="p-4 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)]">
+                    <div className="p-4">
                       <p className="text-xs text-[var(--hf-text-secondary)] font-medium">Credits earned</p>
-                      <p className="text-2xl font-bold font-mono tabular-nums text-[var(--hf-cta)] mt-1">
+                      <p className="text-2xl font-bold font-sans tabular-nums text-[var(--hf-cta)] mt-1">
                         +{referrals.filter(r => r.status === 'completed').reduce((sum, r) => sum + (r.rewardCredits || 100), 0)} CR
                       </p>
                     </div>
@@ -1433,7 +1433,7 @@ export default function CreditsPage() {
                   {/* Share Boxes: Code and Direct Link */}
                   <div className="space-y-4">
                     {/* Invite Code Box */}
-                    <div className="p-5 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div className="p-5 rounded-xl bg-[var(--hf-surface-secondary)]/55 border border-[var(--hf-border)] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                       <div>
                         <p className="text-xs font-medium text-[var(--hf-text-secondary)]">Your personal referral code</p>
                         <span className="text-2xl font-bold font-mono tabular-nums text-[var(--hf-text)] block mt-1 tracking-wider">
@@ -1451,10 +1451,10 @@ export default function CreditsPage() {
                     </div>
 
                     {/* Direct Invite Link Box */}
-                    <div className="p-5 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] space-y-2">
+                    <div className="p-5 rounded-xl bg-[var(--hf-surface-secondary)]/55 border border-[var(--hf-border)] space-y-2">
                       <p className="text-xs font-medium text-[var(--hf-text-secondary)]">Shareable invite link</p>
                       <div className="flex flex-col sm:flex-row gap-2">
-                        <div className="flex-1 flex items-center bg-[var(--hf-surface)] border border-[var(--hf-ink-border)] px-3.5 py-2.5 rounded-sm text-xs font-mono text-[var(--hf-text-secondary)] overflow-hidden">
+                        <div className="flex-1 flex items-center bg-[var(--hf-surface)] border border-[var(--hf-border)] px-3.5 py-2.5 rounded-lg text-xs font-mono text-[var(--hf-text-secondary)] overflow-hidden">
                           <Link2 className="w-4 h-4 mr-2 shrink-0 text-[var(--hf-text-muted)]" />
                           <span className="truncate select-all text-[var(--hf-text)]">
                             {creditWallet?.referralCode ? `${window.location.origin}/?ref=${creditWallet.referralCode}` : 'Generating link...'}

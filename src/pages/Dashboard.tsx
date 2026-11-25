@@ -523,48 +523,44 @@ export default function Dashboard() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center mb-8 gap-6 pt-2 pb-6 border-b-[1.5px] border-[var(--hf-ink-border)]">
+      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end mb-8 gap-5 pt-2 pb-6 border-b border-[var(--hf-border)]">
         <div>
           <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-1">
             Overview
           </span>
-          <h1 className="font-serif-display text-3xl sm:text-4xl font-normal tracking-tight text-[var(--hf-text)]">
+          <h1 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
             {greeting}, {user?.displayName?.split(' ')[0] || "Explorer"}
           </h1>
           <p className="text-xs sm:text-sm mt-1 max-w-xl text-[var(--hf-text-secondary)]">
-            Resume insights, active applications, and interview readiness in one workspace.
+            Resume insights, active applications, and interview readiness in one calm workspace.
           </p>
         </div>
         
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="bg-[var(--hf-surface)] px-3.5 py-2 border-[1.5px] border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)] rounded-sm flex items-center gap-3">
-            <div className="text-left">
-              <p className="font-sans text-[11px] font-medium text-[var(--hf-text-muted)]">Active plan</p>
-              <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="w-2 h-2 rounded-full bg-[var(--hf-cta)]" />
-                <span className="font-sans text-xs font-semibold text-[var(--hf-text)]">{planBadgeLabel}</span>
-              </div>
-            </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="bg-[var(--hf-surface)] px-3.5 py-2 border border-[var(--hf-border)] rounded-full flex items-center gap-2 shadow-2xs">
+            <span className="w-2 h-2 rounded-full bg-[var(--hf-cta)]" />
+            <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">Plan:</span>
+            <span className="font-sans text-xs font-semibold text-[var(--hf-text)]">{planBadgeLabel}</span>
           </div>
 
           {!hasResume ? (
             <button 
               onClick={() => navigate('/analyzer')}
-              className="hf-btn-primary min-h-[42px] px-4 py-2 gap-2"
+              className="hf-btn-primary min-h-[40px] px-4 py-2 gap-2 rounded-full text-xs sm:text-sm"
             >
               <FileText className="w-4 h-4" /> Upload resume
             </button>
           ) : !hasJobs ? (
             <button 
               onClick={() => navigate('/finder')}
-              className="hf-btn-primary min-h-[42px] px-4 py-2 gap-2"
+              className="hf-btn-primary min-h-[40px] px-4 py-2 gap-2 rounded-full text-xs sm:text-sm"
             >
               <Search className="w-4 h-4" /> Find jobs
             </button>
           ) : (
             <button 
               onClick={() => navigate('/jobs')}
-              className="hf-btn-primary min-h-[42px] px-4 py-2 gap-2"
+              className="hf-btn-primary min-h-[40px] px-4 py-2 gap-2 rounded-full text-xs sm:text-sm"
             >
               <Plus className="w-4 h-4" /> Add application
             </button>
@@ -584,43 +580,47 @@ export default function Dashboard() {
       {/* ========================================================================= */}
       <FadeInSection className="mb-8">
         {!hasResume ? (
-          <div className="hf-card p-6 sm:p-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-3 max-w-2xl">
+          <div className="hf-card p-6 sm:p-8 relative overflow-hidden">
+            <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[var(--hf-cta)]/8 blur-3xl" aria-hidden="true" />
+            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-3.5 max-w-2xl">
                 <div className="flex items-center gap-2">
                   <span className="hf-badge hf-badge-cta">
-                    <AlertCircle className="w-3.5 h-3.5" /> Next recommended step
+                    <AlertCircle className="w-3.5 h-3.5" /> Recommended next step
                   </span>
                 </div>
-                <h2 className="font-serif-display text-2xl sm:text-3xl font-normal tracking-tight text-[var(--hf-text)]">
+                <h2 className="font-serif-display text-2xl sm:text-3xl tracking-tight text-[var(--hf-text)]">
                   Upload and analyze your master resume
                 </h2>
                 <p className="text-xs sm:text-sm leading-relaxed text-[var(--hf-text-secondary)]">
                   To calculate ATS match scores, discover tailored roles, and practice focused interview questions, upload your resume or paste its text.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                  <div className="bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] p-3 rounded-sm flex items-center gap-2.5">
-                    <span className="w-5 h-5 rounded-sm bg-[var(--hf-cta)] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
-                    <span className="text-xs font-semibold text-[var(--hf-text)]">Score resume</span>
-                  </div>
-                  <div className="bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] p-3 rounded-sm flex items-center gap-2.5 opacity-70">
-                    <span className="w-5 h-5 rounded-sm bg-[var(--hf-surface)] border border-[var(--hf-border)] text-[var(--hf-text-muted)] text-xs font-bold flex items-center justify-center shrink-0">2</span>
-                    <span className="text-xs text-[var(--hf-text-muted)]">Discover target jobs</span>
-                  </div>
-                  <div className="bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] p-3 rounded-sm flex items-center gap-2.5 opacity-70">
-                    <span className="w-5 h-5 rounded-sm bg-[var(--hf-surface)] border border-[var(--hf-border)] text-[var(--hf-text-muted)] text-xs font-bold flex items-center justify-center shrink-0">3</span>
-                    <span className="text-xs text-[var(--hf-text-muted)]">Practice interview</span>
-                  </div>
+                {/* Connected Inline Step Trail (No Nested Boxes) */}
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1 text-xs">
+                  <span className="inline-flex items-center gap-2 font-semibold text-[var(--hf-text)]">
+                    <span className="w-5 h-5 rounded-full bg-[var(--hf-cta)] text-white text-[11px] font-bold flex items-center justify-center">1</span>
+                    Score resume
+                  </span>
+                  <ChevronRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)]" />
+                  <span className="inline-flex items-center gap-2 text-[var(--hf-text-muted)]">
+                    <span className="w-5 h-5 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] text-[11px] font-semibold flex items-center justify-center">2</span>
+                    Discover target jobs
+                  </span>
+                  <ChevronRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)]" />
+                  <span className="inline-flex items-center gap-2 text-[var(--hf-text-muted)]">
+                    <span className="w-5 h-5 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] text-[11px] font-semibold flex items-center justify-center">3</span>
+                    Practice interview
+                  </span>
                 </div>
               </div>
               <div className="shrink-0 flex flex-col items-stretch md:items-end gap-2">
                 <button 
                   onClick={() => navigate('/analyzer')}
-                  className="hf-btn-primary min-h-[44px] px-6 py-3 gap-2"
+                  className="hf-btn-primary min-h-[46px] px-6 py-3 gap-2 rounded-full"
                 >
                   <FileText className="w-4 h-4" /> Upload resume
                 </button>
-                <span className="text-[11px] text-[var(--hf-text-muted)] text-center md:text-right">Supports PDF and DOCX files</span>
+                <span className="text-[11px] text-[var(--hf-text-muted)] text-center md:text-right">Supports PDF, DOCX &amp; images</span>
               </div>
             </div>
           </div>
@@ -631,7 +631,7 @@ export default function Dashboard() {
                 <span className="hf-badge hf-badge-cta">
                   <Search className="w-3.5 h-3.5" /> Next recommended step
                 </span>
-                <h2 className="font-serif-display text-2xl sm:text-3xl font-normal tracking-tight text-[var(--hf-text)]">
+                <h2 className="font-serif-display text-2xl sm:text-3xl tracking-tight text-[var(--hf-text)]">
                   Discover matching jobs for your profile
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">
@@ -640,7 +640,7 @@ export default function Dashboard() {
               </div>
               <button 
                 onClick={() => navigate('/finder')}
-                className="hf-btn-primary min-h-[44px] px-6 py-3 gap-2 shrink-0"
+                className="hf-btn-primary min-h-[46px] px-6 py-3 gap-2 rounded-full shrink-0"
               >
                 <Search className="w-4 h-4" /> Discover jobs
               </button>
@@ -653,7 +653,7 @@ export default function Dashboard() {
                 <span className="hf-badge hf-badge-cta">
                   <Mic className="w-3.5 h-3.5" /> Active interview preparation
                 </span>
-                <h2 className="font-serif-display text-2xl sm:text-3xl font-normal tracking-tight text-[var(--hf-text)]">
+                <h2 className="font-serif-display text-2xl sm:text-3xl tracking-tight text-[var(--hf-text)]">
                   Prepare for your upcoming interview
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">
@@ -662,7 +662,7 @@ export default function Dashboard() {
               </div>
               <button 
                 onClick={() => navigate('/interview')}
-                className="hf-btn-primary min-h-[44px] px-6 py-3 gap-2 shrink-0"
+                className="hf-btn-primary min-h-[46px] px-6 py-3 gap-2 rounded-full shrink-0"
               >
                 <Mic className="w-4 h-4" /> Practice mock interview
               </button>
@@ -675,7 +675,7 @@ export default function Dashboard() {
                 <span className="hf-badge hf-badge-teal">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Pipeline active
                 </span>
-                <h2 className="font-serif-display text-2xl sm:text-3xl font-normal tracking-tight text-[var(--hf-text)]">
+                <h2 className="font-serif-display text-2xl sm:text-3xl tracking-tight text-[var(--hf-text)]">
                   Continue application momentum
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">
@@ -685,13 +685,13 @@ export default function Dashboard() {
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <button 
                   onClick={() => navigate('/jobs')}
-                  className="hf-btn-primary min-h-[44px] px-5 py-2.5 gap-2"
+                  className="hf-btn-primary min-h-[44px] px-5 py-2.5 gap-2 rounded-full"
                 >
                   <Plus className="w-4 h-4" /> Track job
                 </button>
                 <button 
                   onClick={() => navigate('/interview')}
-                  className="hf-btn-secondary min-h-[44px] px-5 py-2.5 gap-2"
+                  className="hf-btn-secondary min-h-[44px] px-5 py-2.5 gap-2 rounded-full"
                 >
                   <Mic className="w-4 h-4" /> Practice drill
                 </button>
@@ -709,9 +709,9 @@ export default function Dashboard() {
         <FadeInSection delay={0.05}>
           <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between">
             <div>
-              <div className="flex justify-between items-start mb-5">
-                <div className="bg-[var(--hf-surface-secondary)] p-2.5 rounded-sm border border-[var(--hf-ink-border)] text-[var(--hf-cta)]">
-                  <FileText className="w-5 h-5 text-[var(--hf-cta)]" />
+              <div className="flex justify-between items-center mb-5">
+                <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] rounded-xl flex items-center justify-center text-[var(--hf-cta)]">
+                  <FileText className="w-4 h-4 text-[var(--hf-cta)]" />
                 </div>
                 <span className="hf-badge hf-badge-cta">
                   Resume ATS match
@@ -723,7 +723,7 @@ export default function Dashboard() {
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--hf-text-muted)] mb-1">
                     Resume compatibility
                   </h3>
-                  <p className="text-sm font-semibold text-[var(--hf-text)]">
+                  <p className="text-base font-semibold text-[var(--hf-text)]">
                     {stats.latestResumeScore >= 80
                       ? 'Strong ATS alignment'
                       : stats.latestResumeScore >= 60
@@ -746,8 +746,8 @@ export default function Dashboard() {
 
                 <AnimatedCircularGauge
                   score={stats.latestResumeScore}
-                  size={84}
-                  strokeWidth={7}
+                  size={80}
+                  strokeWidth={6}
                 />
               </div>
 
@@ -776,59 +776,63 @@ export default function Dashboard() {
           </SpotlightCard>
         </FadeInSection>
 
-        {/* 3. Upcoming Interviews */}
+        {/* 3. Upcoming Interviews — Clean Hairline Rows */}
         <FadeInSection delay={0.1}>
           <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between">
             <div>
-              <div className="flex justify-between items-center mb-4 pb-3 border-b-[1.5px] border-[var(--hf-ink-border)]">
-                <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-[var(--hf-cta)]" />
+              <div className="flex justify-between items-center mb-4 pb-3.5 border-b border-[var(--hf-border)]">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] rounded-xl flex items-center justify-center text-[var(--hf-cta)]">
+                    <Calendar className="w-4 h-4 text-[var(--hf-cta)]" />
+                  </div>
                   <h3 className="text-sm font-semibold text-[var(--hf-text)]">Upcoming interviews</h3>
                 </div>
-                <span className="text-xs font-medium text-[var(--hf-text-secondary)]">
+                <span className="hf-badge">
                   {stats.upcomingEvents.length} scheduled
                 </span>
               </div>
 
-              <div className="space-y-3">
+              <div>
                 {stats.upcomingEvents.length > 0 ? (
-                  stats.upcomingEvents.map((event, idx) => (
-                    <div 
-                      key={idx} 
-                      className="p-3.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm flex items-center justify-between gap-4"
-                    >
-                      <div className="flex items-center gap-3">
-                        {event.hasRealDate && event.month && event.day ? (
-                          <div className="bg-[var(--hf-surface)] px-2.5 py-1.5 rounded-sm border border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)] text-center shrink-0 min-w-[44px]">
-                            <span className="text-[10px] font-semibold text-[var(--hf-cta)] uppercase block leading-none">{event.month}</span>
-                            <span className="text-sm font-bold text-[var(--hf-text)] tabular-nums leading-none mt-1">{event.day}</span>
-                          </div>
-                        ) : (
-                          <div className="bg-[var(--hf-surface)] p-2 rounded-sm border border-[var(--hf-ink-border)] text-[var(--hf-cta)] shrink-0">
-                            <Briefcase className="w-4 h-4 text-[var(--hf-cta)]" />
-                          </div>
-                        )}
-                        <div>
-                          <h4 className="font-semibold text-[var(--hf-text)] text-xs sm:text-sm">{event.title}</h4>
-                          <p className="text-[11px] text-[var(--hf-text-secondary)] mt-0.5">
-                            {event.hasRealDate && event.formattedDate ? `Scheduled for ${event.formattedDate}` : 'In interview stage (date not specified)'}
-                          </p>
-                        </div>
-                      </div>
-
-                      <button 
-                        onClick={() => navigate('/interview')}
-                        className="hf-btn-primary min-h-[38px] px-3.5 py-1.5 text-xs shrink-0"
+                  <div className="divide-y divide-[var(--hf-border)]">
+                    {stats.upcomingEvents.map((event, idx) => (
+                      <div 
+                        key={idx} 
+                        className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
                       >
-                        Prep round
-                      </button>
-                    </div>
-                  ))
+                        <div className="flex items-center gap-3 min-w-0">
+                          {event.hasRealDate && event.month && event.day ? (
+                            <div className="bg-[var(--hf-surface-secondary)] px-2.5 py-1.5 rounded-lg border border-[var(--hf-border)] text-center shrink-0 min-w-[44px]">
+                              <span className="text-[10px] font-semibold text-[var(--hf-cta)] uppercase block leading-none">{event.month}</span>
+                              <span className="text-sm font-bold text-[var(--hf-text)] tabular-nums leading-none mt-1 block">{event.day}</span>
+                            </div>
+                          ) : (
+                            <div className="bg-[var(--hf-surface-secondary)] p-2.5 rounded-xl text-[var(--hf-cta)] shrink-0">
+                              <Briefcase className="w-4 h-4 text-[var(--hf-cta)]" />
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            <h4 className="font-semibold text-[var(--hf-text)] text-xs sm:text-sm truncate">{event.title}</h4>
+                            <p className="text-[11px] text-[var(--hf-text-secondary)] mt-0.5 truncate">
+                              {event.hasRealDate && event.formattedDate ? `Scheduled for ${event.formattedDate}` : 'In interview stage'}
+                            </p>
+                          </div>
+                        </div>
+
+                        <button 
+                          onClick={() => navigate('/interview')}
+                          className="hf-btn-primary min-h-[36px] px-3.5 py-1.5 text-xs rounded-full shrink-0"
+                        >
+                          Prep round
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 ) : (
-                  <div className="p-6 bg-[var(--hf-surface-secondary)]/60 rounded-sm border border-[var(--hf-ink-border)] text-center space-y-2">
+                  <div className="py-8 text-center space-y-1.5">
                     <p className="text-xs font-semibold text-[var(--hf-text)]">No upcoming interviews scheduled</p>
-                    <p className="text-[11px] text-[var(--hf-text-secondary)] max-w-sm mx-auto">
-                      When you update an application in the Job Tracker to the &ldquo;Interview&rdquo; stage, it will appear here for practice.
+                    <p className="text-xs text-[var(--hf-text-secondary)] max-w-sm mx-auto leading-relaxed">
+                      Move any application in your Job Tracker to the &ldquo;Interview&rdquo; stage to surface prep shortcuts here.
                     </p>
                   </div>
                 )}
@@ -849,58 +853,58 @@ export default function Dashboard() {
       </div>
 
       {/* ========================================================================= */}
-      {/* 4. SAVED JOBS & APPLICATION PROGRESS (PIPELINE SUMMARY)                   */}
+      {/* 4. APPLICATION PROGRESS — OPEN HAIRLINE STAT LEDGER (NO NESTED BOXES)     */}
       {/* ========================================================================= */}
       <FadeInSection delay={0.12} className="mb-8">
         <SpotlightCard hoverLift={false} className="p-6 sm:p-7">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b-[1.5px] border-[var(--hf-ink-border)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[var(--hf-border)]">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <Briefcase className="w-4 h-4 text-[var(--hf-cta)]" />
                 <span className="text-xs font-semibold text-[var(--hf-cta)]">Application progress</span>
               </div>
-              <h2 className="font-serif-display text-2xl font-normal tracking-tight text-[var(--hf-text)]">
+              <h2 className="font-serif-display text-2xl tracking-tight text-[var(--hf-text)]">
                 Job pipeline summary
               </h2>
             </div>
             <button 
               onClick={() => navigate('/jobs')}
-              className="hf-btn-secondary min-h-[40px] px-4 py-2 gap-2 self-start sm:self-center"
+              className="hf-btn-secondary min-h-[40px] px-4 py-2 gap-2 rounded-full text-xs self-start sm:self-center"
             >
               <span>Manage job tracker</span>
               <ArrowRight className="w-3.5 h-3.5 text-[var(--hf-text-secondary)]" />
             </button>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-ink-border)] p-4 rounded-sm">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 divide-x divide-[var(--hf-border)]">
+            <div className="pr-4 sm:pr-6">
               <p className="text-xs font-medium text-[var(--hf-text-muted)]">Total tracked</p>
-              <p className="font-mono text-2xl sm:text-3xl font-bold tabular-nums text-[var(--hf-text)] mt-1">
+              <p className="font-sans text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-[var(--hf-text)] mt-1">
                 <AnimatedCounter value={stats.totalJobs} />
               </p>
-              <p className="text-[11px] text-[var(--hf-text-secondary)] mt-1">Applications in pipeline</p>
+              <p className="text-[11px] text-[var(--hf-text-secondary)] mt-1">Active pipeline</p>
             </div>
-            <div className="bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-ink-border)] p-4 rounded-sm">
+            <div className="pl-4 sm:px-6">
               <p className="text-xs font-medium text-[var(--hf-text-muted)]">Interviews</p>
-              <p className="font-mono text-2xl sm:text-3xl font-bold tabular-nums text-[var(--hf-cta)] mt-1">
+              <p className="font-sans text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-[var(--hf-cta)] mt-1">
                 <AnimatedCounter value={stats.interviews} />
               </p>
               <p className="text-[11px] text-[var(--hf-text-secondary)] mt-1">In interview stage</p>
             </div>
-            <div className="bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-ink-border)] p-4 rounded-sm">
+            <div className="pr-4 sm:px-6 md:border-l border-l-0 border-[var(--hf-border)]">
               <p className="text-xs font-medium text-[var(--hf-text-muted)]">Offers</p>
               <p 
-                className="font-mono text-2xl sm:text-3xl font-bold tabular-nums mt-1"
+                className="font-sans text-2xl sm:text-3xl font-bold tracking-tight tabular-nums mt-1"
                 style={{ color: stats.offers > 0 ? 'var(--hf-success)' : 'var(--hf-text)' }}
               >
                 <AnimatedCounter value={stats.offers} />
               </p>
               <p className="text-[11px] text-[var(--hf-text-secondary)] mt-1">Offers received</p>
             </div>
-            <div className="bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-ink-border)] p-4 rounded-sm">
-              <p className="text-xs font-medium text-[var(--hf-text-muted)]">Average practice score</p>
-              <p className="font-mono text-2xl sm:text-3xl font-bold tabular-nums text-[var(--hf-text)] mt-1">
-                {stats.simulationsRun > 0 ? <AnimatedCounter value={stats.interviewReadiness} suffix="%" /> : 'N/A'}
+            <div className="pl-4 sm:pl-6">
+              <p className="text-xs font-medium text-[var(--hf-text-muted)]">Avg. practice score</p>
+              <p className="font-sans text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-[var(--hf-text)] mt-1">
+                {stats.simulationsRun > 0 ? <AnimatedCounter value={stats.interviewReadiness} suffix="%" /> : '—'}
               </p>
               <p className="text-[11px] text-[var(--hf-text-secondary)] mt-1">
                 {stats.simulationsRun} drill{stats.simulationsRun === 1 ? '' : 's'} completed
@@ -910,19 +914,19 @@ export default function Dashboard() {
 
           {/* Visual Multi-Stage Funnel Progress Bar */}
           {stats.totalJobs > 0 && (
-            <div className="mt-5 pt-4 border-t border-[var(--hf-border)] space-y-2">
+            <div className="mt-6 pt-5 border-t border-[var(--hf-border)] space-y-2">
               <div className="flex items-center justify-between text-xs text-[var(--hf-text-secondary)]">
-                <span className="font-medium">Pipeline Stage Distribution</span>
+                <span className="font-medium">Pipeline stage distribution</span>
                 <span className="font-mono text-[11px]">
                   {Math.round(((stats.interviews + stats.offers) / Math.max(1, stats.totalJobs)) * 100)}% interview conversion
                 </span>
               </div>
-              <div className="w-full h-2 rounded-xs bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] overflow-hidden flex">
+              <div className="w-full h-2 rounded-full bg-[var(--hf-surface-secondary)] overflow-hidden flex gap-0.5">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${Math.max(8, ((stats.totalJobs - stats.interviews - stats.offers) / Math.max(1, stats.totalJobs)) * 100)}%` }}
                   transition={{ duration: 0.7 }}
-                  className="h-full bg-[var(--hf-text)]"
+                  className="h-full rounded-full bg-[var(--hf-text)]"
                   title="Applied"
                 />
                 {stats.interviews > 0 && (
@@ -930,7 +934,7 @@ export default function Dashboard() {
                     initial={{ width: 0 }}
                     animate={{ width: `${(stats.interviews / Math.max(1, stats.totalJobs)) * 100}%` }}
                     transition={{ duration: 0.7, delay: 0.1 }}
-                    className="h-full bg-[var(--hf-cta)]"
+                    className="h-full rounded-full bg-[var(--hf-cta)]"
                     title="Interviewing"
                   />
                 )}
@@ -939,7 +943,7 @@ export default function Dashboard() {
                     initial={{ width: 0 }}
                     animate={{ width: `${(stats.offers / Math.max(1, stats.totalJobs)) * 100}%` }}
                     transition={{ duration: 0.7, delay: 0.2 }}
-                    className="h-full bg-[var(--hf-success)]"
+                    className="h-full rounded-full bg-[var(--hf-success)]"
                     title="Offers"
                   />
                 )}
@@ -957,9 +961,9 @@ export default function Dashboard() {
         <FadeInSection delay={0.14}>
           <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between">
             <div>
-              <div className="flex justify-between items-start mb-4">
-                <div className="bg-[var(--hf-surface-secondary)] p-2.5 rounded-sm border border-[var(--hf-ink-border)] text-[var(--hf-cta)]">
-                  <GraduationCap className="w-5 h-5 text-[var(--hf-cta)]" />
+              <div className="flex justify-between items-center mb-4">
+                <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] rounded-xl flex items-center justify-center text-[var(--hf-cta)]">
+                  <GraduationCap className="w-4 h-4 text-[var(--hf-cta)]" />
                 </div>
                 <span className="hf-badge hf-badge-cta">
                   Learning focus
@@ -981,16 +985,16 @@ export default function Dashboard() {
                       initial={{ opacity: 0, scale: 0.92 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: idx * 0.04 }}
-                      className="px-2.5 py-1 rounded-sm text-xs font-medium bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] text-[var(--hf-text)]"
+                      className="px-3 py-1 rounded-full text-xs font-medium bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] text-[var(--hf-text)]"
                     >
                       {skill}
                     </motion.span>
                   ))}
                 </div>
               ) : (
-                <div className="p-4 bg-[var(--hf-surface-secondary)]/60 border border-[var(--hf-ink-border)] rounded-sm text-xs text-[var(--hf-text-secondary)]">
+                <p className="py-4 text-xs text-[var(--hf-text-secondary)] leading-relaxed border-t border-[var(--hf-border)]">
                   No skill gaps identified yet. Run a resume analysis against a target job to generate focused learning recommendations.
-                </div>
+                </p>
               )}
             </div>
 
@@ -1006,41 +1010,38 @@ export default function Dashboard() {
           </SpotlightCard>
         </FadeInSection>
 
-        {/* 6. Last 7 Days (Recent Activity) */}
+        {/* 6. Last 7 Days — Clean Hairline Rows */}
         <FadeInSection delay={0.18}>
           <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between">
             <div>
-              <div className="flex justify-between items-start mb-4">
-                <div className="bg-[var(--hf-surface-secondary)] p-2.5 rounded-sm border border-[var(--hf-ink-border)] text-[var(--hf-cta)]">
-                  <Activity className="w-5 h-5 text-[var(--hf-cta)]" />
+              <div className="flex justify-between items-center mb-4">
+                <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] rounded-xl flex items-center justify-center text-[var(--hf-cta)]">
+                  <Activity className="w-4 h-4 text-[var(--hf-cta)]" />
                 </div>
-                <span className="hf-badge hf-badge-cta">
-                  Activity summary
+                <span className="hf-badge">
+                  7-day activity
                 </span>
               </div>
 
-              <h3 className="text-sm font-semibold text-[var(--hf-text)] mb-1">
-                Last 7 days
-              </h3>
-              <div className="flex items-baseline gap-2 mb-4">
-                <span className="font-mono text-3xl font-extrabold tabular-nums text-[var(--hf-text)]">
+              <div className="flex items-baseline gap-2 mb-4 pb-3 border-b border-[var(--hf-border)]">
+                <span className="font-sans text-3xl font-bold tracking-tight tabular-nums text-[var(--hf-text)]">
                   <AnimatedCounter value={stats.weeklyMilestoneCount} />
                 </span>
                 <span className="text-xs font-medium text-[var(--hf-text-secondary)]">
-                  actions completed
+                  actions completed this week
                 </span>
               </div>
 
-              <div className="space-y-2.5">
-                <div className="p-2.5 bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-ink-border)] rounded-sm flex items-center justify-between text-xs">
+              <div className="divide-y divide-[var(--hf-border)] text-xs">
+                <div className="py-2.5 flex items-center justify-between">
                   <span className="text-[var(--hf-text-secondary)]">Applications tracked</span>
                   <span className="font-mono font-semibold tabular-nums text-[var(--hf-text)]">{stats.weeklyJobsCount}</span>
                 </div>
-                <div className="p-2.5 bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-ink-border)] rounded-sm flex items-center justify-between text-xs">
+                <div className="py-2.5 flex items-center justify-between">
                   <span className="text-[var(--hf-text-secondary)]">Resumes evaluated</span>
                   <span className="font-mono font-semibold tabular-nums text-[var(--hf-text)]">{stats.weeklyResumesCount}</span>
                 </div>
-                <div className="p-2.5 bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-ink-border)] rounded-sm flex items-center justify-between text-xs">
+                <div className="py-2.5 flex items-center justify-between">
                   <span className="text-[var(--hf-text-secondary)]">Mock interview drills</span>
                   <span className="font-mono font-semibold tabular-nums text-[var(--hf-text)]">{stats.weeklySimulationsCount}</span>
                 </div>
@@ -1061,29 +1062,29 @@ export default function Dashboard() {
       </div>
 
       {/* ========================================================================= */}
-      {/* 7. AI CAREER ADVISOR                                                      */}
+      {/* 7. AI CAREER ADVISOR — SEAMLESS SPLIT SURFACE                             */}
       {/* ========================================================================= */}
-      <FadeInSection delay={0.1} className="hf-card p-6 sm:p-8">
-        <div className="flex flex-col lg:flex-row gap-8 items-stretch">
+      <FadeInSection delay={0.1} className="hf-card overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--hf-border)]">
           {/* Left info column */}
-          <div className="lg:w-1/3 flex flex-col justify-between">
+          <div className="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-6">
             <div>
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center justify-between mb-2.5">
                 <span className="text-xs font-semibold text-[var(--hf-cta)]">Career advisory</span>
                 <span className="hf-badge">
                   {typeof advisorAccess.limit === 'number' && advisorAccess.limit < 9999 ? `${advisorAccess.remaining} left today` : 'Daily allowance'}
                 </span>
               </div>
-              <h2 className="font-serif-display text-2xl sm:text-3xl font-normal tracking-tight text-[var(--hf-text)] mb-2">
+              <h2 className="font-serif-display text-2xl sm:text-3xl tracking-tight text-[var(--hf-text)] mb-2">
                 Career Strategy Advisor
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed mb-4">
+              <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed">
                 Ask questions about offer negotiations, addressing employment gaps, or positioning your technical background using your live profile context.
               </p>
             </div>
 
-            <div className="bg-[var(--hf-surface-secondary)] p-4 rounded-sm border border-[var(--hf-ink-border)] space-y-2 mt-auto">
-              <p className="text-xs font-semibold text-[var(--hf-text-muted)]">Suggested questions</p>
+            <div className="pt-4 border-t border-[var(--hf-border)] space-y-2.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--hf-text-muted)]">Suggested prompts</p>
               <ul className="space-y-2 text-xs text-[var(--hf-text-secondary)]">
                 <li 
                   className="cursor-pointer hover:text-[var(--hf-cta)] transition-colors flex items-center gap-1.5 group/q" 
@@ -1110,8 +1111,7 @@ export default function Dashboard() {
           </div>
 
           {/* Right chat & answer column */}
-          <div className="lg:w-2/3 w-full flex flex-col justify-between space-y-4 bg-[var(--hf-surface-secondary)] p-4 sm:p-6 rounded-sm border-[1.5px] border-[var(--hf-ink-border)]">
-            {/* Conversation / Response display area */}
+          <div className="lg:col-span-8 p-6 sm:p-7 bg-[var(--hf-surface-secondary)]/35 flex flex-col justify-between space-y-5">
             <div className="flex-1 min-h-[160px] flex flex-col justify-center">
               <AnimatePresence mode="wait">
                 {isCoachLoading ? (
@@ -1120,12 +1120,12 @@ export default function Dashboard() {
                   </div>
                 ) : coachAnswer ? (
                   <motion.div 
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="p-5 bg-[var(--hf-surface)] rounded-sm border-[1.5px] border-[var(--hf-ink-border)] shadow-[3px_3px_0px_var(--hf-shadow-color)] space-y-3"
+                    exit={{ opacity: 0, y: -8 }}
+                    className="p-5 bg-[var(--hf-surface)] rounded-xl border border-[var(--hf-border)] shadow-2xs space-y-3.5"
                   >
-                    <div className="flex items-center justify-between pb-2 border-b border-[var(--hf-border)]">
+                    <div className="flex items-center justify-between pb-2.5 border-b border-[var(--hf-border)]">
                       <div className="flex items-center gap-2">
                         <UserCheck className="w-4 h-4 text-[var(--hf-cta)]" />
                         <span className="text-xs font-semibold text-[var(--hf-text)]">Advisory insight</span>
@@ -1148,11 +1148,11 @@ export default function Dashboard() {
 
                     {coachAnswer.actionItems && coachAnswer.actionItems.length > 0 && (
                       <div className="pt-3 border-t border-[var(--hf-border)] mt-3">
-                        <p className="text-xs font-semibold text-[var(--hf-cta)] mb-2">Recommended next steps</p>
+                        <p className="text-xs font-semibold text-[var(--hf-cta)] mb-2.5">Recommended next steps</p>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                           {coachAnswer.actionItems.map((item: string, idx: number) => (
-                            <div key={idx} className="p-2.5 bg-[var(--hf-surface-secondary)] rounded-sm border border-[var(--hf-ink-border)] flex items-start gap-2">
-                              <span className="bg-[var(--hf-cta)]/15 text-[var(--hf-cta)] text-xs font-bold w-4 h-4 rounded-xs flex items-center justify-center shrink-0">
+                            <div key={idx} className="p-3 bg-[var(--hf-surface-secondary)]/65 rounded-xl flex items-start gap-2">
+                              <span className="bg-[var(--hf-cta)]/15 text-[var(--hf-cta)] text-[11px] font-bold w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                                 {idx + 1}
                               </span>
                               <span className="text-xs text-[var(--hf-text)] font-medium leading-snug">{item}</span>
@@ -1164,33 +1164,33 @@ export default function Dashboard() {
                   </motion.div>
                 ) : (
                   <div className="text-center py-6 px-4 space-y-2">
-                    <div className="w-10 h-10 rounded-sm bg-[var(--hf-surface)] border border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)] flex items-center justify-center mx-auto mb-3 text-[var(--hf-cta)]">
-                      <Sparkles className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-full bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs flex items-center justify-center mx-auto mb-2.5 text-[var(--hf-cta)]">
+                      <Sparkles className="w-4 h-4" />
                     </div>
                     <h4 className="text-sm font-semibold text-[var(--hf-text)]">Ask a question to get started</h4>
                     <p className="text-xs text-[var(--hf-text-secondary)] max-w-md mx-auto">
-                      Type below or choose a prompt on the left. Answers use your saved resume, applications, and skill goals.
+                      Type below or pick a prompt on the left. Answers adapt to your saved resume, applications, and skill goals.
                     </p>
                   </div>
                 )}
               </AnimatePresence>
             </div>
 
-            {/* Chat Input & Button */}
-            <form onSubmit={handleAskCoach} className="pt-3 border-t border-[var(--hf-border)]">
+            {/* Clean Pill Chat Input */}
+            <form onSubmit={handleAskCoach}>
               <div className="relative flex items-center">
                 <input 
                   type="text" 
                   value={coachQuestion}
                   onChange={(e) => setCoachQuestion(e.target.value)}
                   placeholder="Ask about offer negotiation, career transitions, or interview positioning..."
-                  className="w-full bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] rounded-sm pl-4 pr-24 py-3 text-xs sm:text-sm text-[var(--hf-text)] focus:outline-none focus:ring-2 focus:ring-[var(--hf-cta)] transition-all placeholder:text-[var(--hf-text-muted)]"
+                  className="w-full hf-input rounded-full pl-4 pr-24 py-3 text-xs sm:text-sm placeholder:text-[var(--hf-text-muted)]"
                 />
                 <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                   <button 
                     type="submit" 
                     disabled={isCoachLoading || !coachQuestion.trim()}
-                    className="hf-btn-primary min-h-[36px] px-4 py-1.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
+                    className="hf-btn-primary min-h-[36px] px-4 py-1.5 text-xs rounded-full disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5"
                   >
                     <span>Ask</span>
                     <Send className="w-3.5 h-3.5" />

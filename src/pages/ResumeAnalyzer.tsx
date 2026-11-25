@@ -1795,28 +1795,28 @@ export default function ResumeAnalyzer() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="mb-8 pb-6 border-b-[1.5px] border-[var(--hf-ink-border)] flex flex-col md:flex-row md:items-end justify-between gap-4 font-sans">
+      <div className="mb-8 pb-6 border-b border-[var(--hf-border)] flex flex-col md:flex-row md:items-end justify-between gap-4 font-sans">
         <div>
           <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
-            Resume Tools
+            Resume tools
           </span>
-          <h1 className="font-serif-display text-3xl sm:text-4xl font-normal text-[var(--hf-text)] tracking-tight">
+          <h1 className="font-serif-display text-3xl sm:text-4xl text-[var(--hf-text)] tracking-tight">
             Resume analyzer
           </h1>
           <p className="text-sm text-[var(--hf-text-secondary)] mt-1.5 max-w-2xl">
             Audit resume compatibility against target roles, identify keyword gaps, and generate tailored cover letters.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="px-3 py-1.5 border-[1.5px] border-[var(--hf-ink-border)] rounded-sm bg-[var(--hf-surface)] shadow-[2px_2px_0px_var(--hf-shadow-color)] flex items-center gap-2 text-xs text-[var(--hf-text)]">
-            <span className="w-2 h-2 bg-[var(--hf-ai-teal)]" aria-hidden="true" />
-            <span className="font-mono font-bold tabular-nums">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="px-3.5 py-1.5 border border-[var(--hf-border)] rounded-full bg-[var(--hf-surface)] shadow-2xs flex items-center gap-2 text-xs text-[var(--hf-text)]">
+            <span className="w-2 h-2 rounded-full bg-[var(--hf-ai-teal)]" aria-hidden="true" />
+            <span className="font-mono font-semibold tabular-nums">
               {formatCreditAvailability(creditWallet?.balance, creditCosts?.resumeScan ?? 20, 'scans')}
             </span>
           </div>
-          <div className="px-3 py-1.5 border-[1.5px] border-[var(--hf-ink-border)] rounded-sm bg-[var(--hf-surface)] shadow-[2px_2px_0px_var(--hf-shadow-color)] flex items-center gap-2 text-xs text-[var(--hf-text)]">
-            <span className="w-2 h-2 bg-[var(--hf-success)]" aria-hidden="true" />
-            <span className="font-mono font-bold tabular-nums">
+          <div className="px-3.5 py-1.5 border border-[var(--hf-border)] rounded-full bg-[var(--hf-surface)] shadow-2xs flex items-center gap-2 text-xs text-[var(--hf-text)]">
+            <span className="w-2 h-2 rounded-full bg-[var(--hf-success)]" aria-hidden="true" />
+            <span className="font-mono font-semibold tabular-nums">
               {formatCreditAvailability(creditWallet?.balance, creditCosts?.coverLetter ?? 15, 'letters')}
             </span>
           </div>
@@ -2125,7 +2125,7 @@ export default function ResumeAnalyzer() {
                     <div
                       role="tablist"
                       aria-label="Resume input method"
-                      className="grid grid-cols-2 gap-1.5 p-1 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm"
+                      className="grid grid-cols-2 gap-1 p-1 bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] rounded-full"
                     >
                       <button
                         id="tab-upload-resume"
@@ -2138,9 +2138,9 @@ export default function ResumeAnalyzer() {
                           setError(null);
                         }}
                         className={cn(
-                          "py-1.5 px-2.5 text-xs font-semibold rounded-sm transition-colors cursor-pointer",
+                          "py-1.5 px-3 text-xs font-semibold rounded-full transition-all cursor-pointer",
                           resumeInputTab === 'upload'
-                            ? "bg-[var(--hf-surface)] text-[var(--hf-text)] border border-[var(--hf-ink-border)] shadow-[1px_1px_0px_var(--hf-shadow-color)]"
+                            ? "bg-[var(--hf-surface)] text-[var(--hf-text)] border border-[var(--hf-border)] shadow-2xs"
                             : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]"
                         )}
                       >
@@ -2166,9 +2166,9 @@ export default function ResumeAnalyzer() {
                           }
                         }}
                         className={cn(
-                          "py-1.5 px-2.5 text-xs font-semibold rounded-sm transition-colors cursor-pointer",
+                          "py-1.5 px-3 text-xs font-semibold rounded-full transition-all cursor-pointer",
                           resumeInputTab === 'paste'
-                            ? "bg-[var(--hf-surface)] text-[var(--hf-text)] border border-[var(--hf-ink-border)] shadow-[1px_1px_0px_var(--hf-shadow-color)]"
+                            ? "bg-[var(--hf-surface)] text-[var(--hf-text)] border border-[var(--hf-border)] shadow-2xs"
                             : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]"
                         )}
                       >
@@ -2574,12 +2574,12 @@ export default function ResumeAnalyzer() {
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-4 p-4 rounded-sm border-[1.5px] border-[var(--hf-ink-border)] shadow-[3px_3px_0px_var(--hf-shadow-color)] bg-[var(--hf-surface-secondary)] shrink-0 self-start md:self-center">
+                    <div className="flex items-center gap-4 px-5 py-4 rounded-2xl border border-[var(--hf-border)] bg-[var(--hf-surface-secondary)]/65 shrink-0 self-start md:self-center">
                       <div>
                         <span className="text-xs font-semibold text-[var(--hf-text-muted)] block">ATS match score</span>
                         <div className="flex items-baseline gap-1">
                           <span className={cn(
-                            "font-mono text-3xl font-bold tabular-nums",
+                            "font-sans text-3xl font-bold tracking-tight tabular-nums",
                             isHigh ? "text-[var(--hf-success)]" : isMedium ? "text-[var(--hf-cta)]" : "text-[var(--hf-warning)]"
                           )}>
                             <AnimatedCounter value={scoreVal} />
@@ -2591,7 +2591,7 @@ export default function ResumeAnalyzer() {
                   </div>
 
                   {/* Limitations notice under score */}
-                  <div className="flex items-start gap-2.5 p-3.5 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] text-xs text-[var(--hf-text-secondary)]">
+                  <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[var(--hf-surface-secondary)]/55 border border-[var(--hf-border)] text-xs text-[var(--hf-text-secondary)]">
                     <Info className="w-4 h-4 text-[var(--hf-text-muted)] mt-0.5 shrink-0" />
                     <p className="leading-relaxed">
                       <strong>Limitations notice:</strong> This score is an AI estimate. Employer ATS configurations and recruiter screening criteria vary, and an ATS score is not a guarantee of interviews or employment offers.
@@ -2631,7 +2631,7 @@ export default function ResumeAnalyzer() {
                       : Math.round((catScore * catWeight) / 100);
 
                     return (
-                      <div key={idx} className="p-4 sm:p-5 rounded-sm border-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface-secondary)] flex flex-col justify-between space-y-4">
+                      <div key={idx} className="p-5 rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface-secondary)]/45 flex flex-col justify-between space-y-4">
                         <div className="space-y-3">
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-sm font-semibold text-[var(--hf-text)]">{cat.category}</span>
@@ -2707,7 +2707,7 @@ export default function ResumeAnalyzer() {
                 </div>
 
                 {/* Formula equation summary bar */}
-                <div className="p-4 rounded-sm border border-[var(--hf-ink-border)] bg-[var(--hf-surface-secondary)] flex flex-col gap-2 text-xs">
+                <div className="p-4 rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface-secondary)]/55 flex flex-col gap-2 text-xs">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <span className="font-semibold text-[var(--hf-text)] flex items-center gap-1.5">
                       <Calculator className="w-3.5 h-3.5 text-[var(--hf-teal)]" />
@@ -3308,17 +3308,17 @@ export default function ResumeAnalyzer() {
               )}
 
               {isGeneratingCL ? (
-                <div className="p-8 rounded-sm border border-[var(--hf-ink-border)] bg-[var(--hf-surface-secondary)] text-center space-y-2">
+                <div className="p-8 rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface-secondary)]/55 text-center space-y-2">
                   <Loader2 className="w-6 h-6 text-[var(--hf-teal)] animate-spin mx-auto" />
                   <p className="text-xs font-semibold text-[var(--hf-text)]">Drafting tailored 3-paragraph cover letter...</p>
                   <p className="text-xs text-[var(--hf-text-muted)]">Aligning your audited achievements with the specific requirements in the job description.</p>
                 </div>
               ) : coverLetter && coverLetter.length >= 120 ? (
-                <div className="p-5 sm:p-6 rounded-sm border-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface-secondary)] text-[var(--hf-text-secondary)] text-xs sm:text-sm leading-relaxed font-sans whitespace-pre-wrap max-h-[420px] overflow-y-auto">
+                <div className="p-5 sm:p-6 rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface-secondary)]/55 text-[var(--hf-text-secondary)] text-xs sm:text-sm leading-relaxed font-sans whitespace-pre-wrap max-h-[420px] overflow-y-auto">
                   {coverLetter}
                 </div>
               ) : (
-                <div className="p-6 rounded-sm border border-[var(--hf-ink-border)] bg-[var(--hf-surface-secondary)] text-center space-y-2">
+                <div className="p-6 rounded-xl border border-[var(--hf-border)] bg-[var(--hf-surface-secondary)]/55 text-center space-y-2">
                   <p className="text-xs text-[var(--hf-text-muted)] font-sans">
                     {jobDesc.trim()
                       ? "A tailored cover letter can be generated directly using this resume and target job."

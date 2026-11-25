@@ -572,16 +572,13 @@ export default function InterviewSimulator() {
               <span>Reset session</span>
             </button>
           )}
-          <div className="px-3.5 py-2 bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)] rounded-sm flex items-center gap-2.5">
-            <div className="w-2 h-2 bg-[var(--hf-success)]" />
-            <div className="flex flex-col">
-              <span className="font-mono text-[10px] font-bold uppercase text-[var(--hf-text-muted)]">SESSIONS AVAILABLE</span>
-              <span className="font-mono text-xs font-bold text-[var(--hf-text)]">
-                {creditCosts?.interviewSession
-                  ? formatCreditAvailability(creditWallet?.balance, creditCosts.interviewSession, 'sessions')
-                  : `${creditWallet?.balance ?? 0} credits available`}
-              </span>
-            </div>
+          <div className="px-4 py-2 bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs rounded-full flex items-center gap-2.5">
+            <div className="w-2 h-2 rounded-full bg-[var(--hf-success)]" />
+            <span className="font-mono text-xs font-semibold text-[var(--hf-text)]">
+              {creditCosts?.interviewSession
+                ? formatCreditAvailability(creditWallet?.balance, creditCosts.interviewSession, 'sessions')
+                : `${creditWallet?.balance ?? 0} credits available`}
+            </span>
           </div>
         </div>
       </div>
@@ -620,16 +617,16 @@ export default function InterviewSimulator() {
                   type="button"
                   onClick={() => setMode('ai')}
                   className={cn(
-                    "p-4 rounded-sm border-[1.5px] text-left transition-all cursor-pointer flex flex-col justify-between",
+                    "p-5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between",
                     mode === 'ai'
-                      ? "bg-[var(--hf-surface)] border-[var(--hf-ink-border)] shadow-[3px_3px_0px_var(--hf-cta)]"
-                      : "bg-[var(--hf-surface-secondary)] border-[var(--hf-border)] hover:border-[var(--hf-ink-border)]"
+                      ? "bg-[var(--hf-surface)] border-[var(--hf-cta)]/50 ring-2 ring-[var(--hf-cta)]/15 shadow-xs"
+                      : "bg-[var(--hf-surface-secondary)]/55 border-[var(--hf-border)] hover:border-[var(--hf-border-hover)]"
                   )}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
                       <Zap className="w-4 h-4 text-[var(--hf-cta)]" />
-                      <span className="font-serif-display text-base font-semibold text-[var(--hf-text)]">AI-evaluated practice</span>
+                      <span className="font-sans text-sm sm:text-base font-semibold text-[var(--hf-text)]">AI-evaluated practice</span>
                     </div>
                     <span className="hf-badge hf-badge-cta">
                       Uses 1 session
@@ -647,16 +644,16 @@ export default function InterviewSimulator() {
                   type="button"
                   onClick={() => setMode('text_practice')}
                   className={cn(
-                    "p-4 rounded-sm border-[1.5px] text-left transition-all cursor-pointer flex flex-col justify-between",
+                    "p-5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between",
                     mode === 'text_practice'
-                      ? "bg-[var(--hf-surface)] border-[var(--hf-ink-border)] shadow-[3px_3px_0px_var(--hf-cta)]"
-                      : "bg-[var(--hf-surface-secondary)] border-[var(--hf-border)] hover:border-[var(--hf-ink-border)]"
+                      ? "bg-[var(--hf-surface)] border-[var(--hf-cta)]/50 ring-2 ring-[var(--hf-cta)]/15 shadow-xs"
+                      : "bg-[var(--hf-surface-secondary)]/55 border-[var(--hf-border)] hover:border-[var(--hf-border-hover)]"
                   )}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
                       <BookOpen className="w-4 h-4 text-[var(--hf-ai-teal)]" />
-                      <span className="font-serif-display text-base font-semibold text-[var(--hf-text)]">Text practice with rubric</span>
+                      <span className="font-sans text-sm sm:text-base font-semibold text-[var(--hf-text)]">Text practice with rubric</span>
                     </div>
                     <span className="hf-badge">
                       0 credits
@@ -671,7 +668,7 @@ export default function InterviewSimulator() {
 
             {/* Target Role & Weak Skills Selection */}
             {mode === 'text_practice' && (
-              <div className="p-4 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm space-y-3">
+              <div className="p-4 bg-[var(--hf-surface-secondary)]/55 border border-[var(--hf-border)] rounded-xl space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-[var(--hf-text)] flex items-center gap-1.5">
                     <Sliders className="w-3.5 h-3.5 text-[var(--hf-ai-teal)]" /> Focus on target weak skills
@@ -931,7 +928,7 @@ export default function InterviewSimulator() {
                     onChange={(e) => setUserAnswer(e.target.value)}
                     placeholder="Structure your answer clearly: outline core architecture, trade-offs, algorithms, failure modes, or STAR situation..."
                     aria-label="Your response to the interview question"
-                    className="w-full h-48 sm:h-56 p-4 bg-[var(--hf-surface-secondary)] border-[1.5px] border-[var(--hf-ink-border)] rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-[var(--hf-cta)] text-[var(--hf-text)] resize-none leading-relaxed transition-colors"
+                    className="w-full h-48 sm:h-56 p-4 hf-input text-sm resize-none leading-relaxed"
                   />
                 </div>
               )}
@@ -1454,7 +1451,7 @@ export default function InterviewSimulator() {
           >
             {/* Score Banner */}
             <div className="hf-card p-6 sm:p-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-[1.5px] border-[var(--hf-ink-border)] pb-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--hf-border)] pb-6">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-2">
                     <span className="hf-badge hf-badge-teal flex items-center gap-1.5">
@@ -1482,17 +1479,17 @@ export default function InterviewSimulator() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-4 bg-[var(--hf-surface-secondary)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[3px_3px_0px_var(--hf-shadow-color)] p-4 rounded-sm self-start sm:self-auto shrink-0">
+                <div className="flex items-center gap-4 bg-[var(--hf-surface-secondary)]/65 border border-[var(--hf-border)] px-5 py-4 rounded-2xl self-start sm:self-auto shrink-0">
                   <div className="text-right">
                     <span className="text-xs font-medium text-[var(--hf-text-secondary)] block">
                       Practice score
                     </span>
-                    <span className="font-mono text-2xl sm:text-3xl font-bold text-[var(--hf-text)] tabular-nums">
+                    <span className="font-sans text-2xl sm:text-3xl font-bold text-[var(--hf-text)] tabular-nums">
                       <AnimatedCounter value={calculateTotalScore()} />
                       <span className="text-xs sm:text-sm font-normal text-[var(--hf-text-muted)]"> / 100</span>
                     </span>
                   </div>
-                  <div className="h-10 w-[1.5px] bg-[var(--hf-ink-border)]" aria-hidden="true" />
+                  <div className="h-10 w-px bg-[var(--hf-border)]" aria-hidden="true" />
                   <div>
                     <span className="text-xs font-medium text-[var(--hf-text-secondary)] block">
                       Questions
@@ -1559,7 +1556,7 @@ export default function InterviewSimulator() {
 
                 return (
                   <div key={q.id} className="hf-card p-5 sm:p-6 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-[1.5px] border-[var(--hf-ink-border)] pb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--hf-border)] pb-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs text-[var(--hf-text-muted)] font-mono">
                           #{idx + 1}
@@ -1614,7 +1611,7 @@ export default function InterviewSimulator() {
                     )}
 
                     {evalData && (
-                      <div className="bg-[var(--hf-surface-secondary)] p-4 rounded-sm border border-[var(--hf-ink-border)] space-y-4 text-xs">
+                      <div className="bg-[var(--hf-surface-secondary)]/60 p-4 rounded-xl border border-[var(--hf-border)] space-y-4 text-xs">
                         {/* Feedback / Self-reflection quote */}
                         {evalData.feedback && (
                           <div>

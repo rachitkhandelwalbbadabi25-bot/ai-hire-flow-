@@ -468,18 +468,18 @@ export default function CampusPlacement() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
       {/* Top Heading */}
-      <div className="mb-8 pb-6 border-b-[1.5px] border-[var(--hf-ink-border)] flex flex-col sm:flex-row sm:items-end justify-between gap-4 font-sans">
+      <div className="mb-8 pb-6 border-b border-[var(--hf-border)] flex flex-col sm:flex-row sm:items-end justify-between gap-4 font-sans">
         <div>
           <div className="flex items-center gap-2.5 mb-2">
             <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)]">
-              Campus Prep
+              Campus prep
             </span>
-            <span className="px-2 py-0.5 border border-[var(--hf-ink-border)] bg-[var(--hf-surface-secondary)] rounded-sm font-sans text-[11px] font-semibold text-[var(--hf-text-secondary)] flex items-center gap-1.5">
-              <GraduationCap className="w-3 h-3 text-[var(--hf-ai-teal)]" />
+            <span className="hf-badge hf-badge-teal">
+              <GraduationCap className="w-3 h-3" />
               Practice suite
             </span>
           </div>
-          <h1 className="font-serif-display text-3xl sm:text-4xl font-normal text-[var(--hf-text)] tracking-tight">
+          <h1 className="font-serif-display text-3xl sm:text-4xl text-[var(--hf-text)] tracking-tight">
             Campus placement preparation
           </h1>
           <p className="text-sm text-[var(--hf-text-secondary)] mt-1.5 max-w-2xl leading-relaxed">
@@ -490,7 +490,7 @@ export default function CampusPlacement() {
           <button
             type="button"
             onClick={handleResetAllCampusPrep}
-            className="hf-btn-secondary min-h-[44px] px-4 py-2.5 text-xs font-medium rounded-lg flex items-center gap-2 transition-colors shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--hf-cta)] self-start sm:self-auto"
+            className="hf-btn-secondary min-h-[40px] px-4 py-2 text-xs font-medium rounded-full flex items-center gap-2 transition-colors shrink-0 cursor-pointer self-start sm:self-auto"
             title="Explicitly clear all cached prep, drills, and challenges"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -506,11 +506,11 @@ export default function CampusPlacement() {
           {/* SECTION 1: Company Prep Search Engine */}
           <div className="hf-card p-6 sm:p-7 space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-[var(--hf-surface-secondary)] flex items-center justify-center">
                 <Search className="w-4.5 h-4.5 text-[var(--hf-ai-teal)]" />
               </div>
               <div>
-                <h2 className="font-serif-display text-xl font-normal text-[var(--hf-text)] tracking-tight">
+                <h2 className="font-sans text-lg font-semibold text-[var(--hf-text)] tracking-tight">
                   Company recruitment preparation
                 </h2>
                 <p className="text-xs text-[var(--hf-text-secondary)] mt-0.5">
@@ -520,36 +520,34 @@ export default function CampusPlacement() {
             </div>
 
             {/* Search Input Bar */}
-            <div className="p-4 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm">
-              <div className="flex flex-col sm:flex-row gap-3">
-                <input 
-                  type="text"
-                  placeholder="Enter target company (e.g. Infosys, TCS, Google, Amazon, Zoho)..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleCompanySearch(searchQuery)}
-                  aria-label="Target company name"
-                  className="flex-1 bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] px-4 py-3 rounded-sm text-sm text-[var(--hf-text)] placeholder:text-[var(--hf-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--hf-cta)] transition-colors min-h-[44px]"
-                />
-                <button 
-                  type="button"
-                  onClick={() => handleCompanySearch(searchQuery)}
-                  disabled={searching || !searchQuery.trim()}
-                  className="hf-btn-primary min-h-[44px] px-5 py-3 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
-                >
-                  {searching ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Preparing plan...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Sparkles className="w-4 h-4" />
-                      <span>Generate company plan</span>
-                    </>
-                  )}
-                </button>
-              </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <input 
+                type="text"
+                placeholder="Enter target company (e.g. Infosys, TCS, Google, Amazon, Zoho)..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleCompanySearch(searchQuery)}
+                aria-label="Target company name"
+                className="flex-1 hf-input px-4 py-3 text-sm placeholder:text-[var(--hf-text-muted)] min-h-[44px]"
+              />
+              <button 
+                type="button"
+                onClick={() => handleCompanySearch(searchQuery)}
+                disabled={searching || !searchQuery.trim()}
+                className="hf-btn-primary min-h-[44px] px-5 py-3 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+              >
+                {searching ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Preparing plan...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4" />
+                    <span>Generate company plan</span>
+                  </>
+                )}
+              </button>
             </div>
 
             {/* Error Message with role="alert" */}

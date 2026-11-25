@@ -1,6 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useNavigate } from 'react-router-dom';
-import { signInWithGoogle } from '../lib/firebase';
 import { useAuth } from '../context/AuthContext';
 import { usePlan } from '../context/PlanContext';
 import { SUBSCRIPTION_PLANS } from '../constants/subscriptionPlans';
@@ -23,7 +22,8 @@ import {
   X,
   RotateCcw,
   Sparkles,
-  ArrowRight
+  ArrowRight,
+  ArrowUpRight
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
@@ -127,7 +127,7 @@ export default function Landing() {
   const { user } = useAuth();
   const { openUpgradeModal } = usePlan();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [isLaunching, setIsLaunching] = useState(false);
+  const [isLaunching] = useState(false);
 
   const [activeHeroTab, setActiveHeroTab] = useState<HeroTabId>('audit');
   const [isHeroPaused, setIsHeroPaused] = useState(false);
@@ -269,20 +269,20 @@ export default function Landing() {
   };
 
   const heroTabs: { id: HeroTabId; label: string }[] = [
-    { id: 'audit', label: 'Score Breakdown' },
-    { id: 'rewrite', label: 'Bullet Rewrite' },
-    { id: 'jobs', label: 'Matched Jobs' },
-    { id: 'pipeline', label: 'Job Tracker' },
+    { id: 'audit', label: 'Score' },
+    { id: 'rewrite', label: 'Rewrites' },
+    { id: 'jobs', label: 'Jobs' },
+    { id: 'pipeline', label: 'Tracker' },
   ];
 
   const activeBenchmark = ROLE_BENCHMARKS[selectedRole];
 
   const heroScore = heroXyzApplied ? 91 : 74;
   const heroBars = [
-    { code: 'Technical Skills Match (40%)', val: heroXyzApplied ? 92 : 82, color: 'bg-[var(--hf-text)]' },
-    { code: 'Quantified Impact (30%)', val: heroXyzApplied ? 94 : 58, color: heroXyzApplied ? 'bg-[var(--hf-success)]' : 'bg-[var(--hf-cta)]' },
-    { code: 'Experience & Seniority (15%)', val: heroXyzApplied ? 88 : 79, color: 'bg-[var(--hf-success)]' },
-    { code: 'ATS Readability (15%)', val: 89, color: 'bg-[var(--hf-success)]' }
+    { code: 'Technical skills match (40%)', val: heroXyzApplied ? 92 : 82, color: 'bg-[var(--hf-text)]' },
+    { code: 'Quantified impact (30%)', val: heroXyzApplied ? 94 : 58, color: heroXyzApplied ? 'bg-[var(--hf-success)]' : 'bg-[var(--hf-cta)]' },
+    { code: 'Experience & seniority (15%)', val: heroXyzApplied ? 88 : 79, color: 'bg-[var(--hf-success)]' },
+    { code: 'ATS readability (15%)', val: 89, color: 'bg-[var(--hf-success)]' }
   ];
 
   const tickerSpecs = [
@@ -307,7 +307,7 @@ export default function Landing() {
       {/* ========================================================================= */}
       {/* 1. SPLIT-SCREEN EDITORIAL HERO                                            */}
       {/* ========================================================================= */}
-      <section className="relative pt-24 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <section className="relative pt-26 sm:pt-34 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask"
           aria-hidden="true"
@@ -315,36 +315,36 @@ export default function Landing() {
         <div className="hf-ambient-orb" aria-hidden="true" />
 
         <div className="relative z-10 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-            {/* Left 6 Columns: Editorial Headline & Clear Value Prop */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* Left 6 Columns: Editorial Headline & Open Metric Strip */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 space-y-6 text-left pt-2"
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 space-y-7 text-left"
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--hf-surface-secondary)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)] rounded-sm">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[var(--hf-surface)]/80 backdrop-blur-md border border-[var(--hf-border)] rounded-full shadow-2xs">
                 <span className="w-2 h-2 rounded-full bg-[var(--hf-cta)] inline-block" />
-                <span className="font-sans text-xs font-semibold text-[var(--hf-text)]">
+                <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
                   Resume Scoring · Live Jobs · Interview Prep
                 </span>
               </div>
 
-              <h1 className="font-serif-display font-normal text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[var(--hf-text)] leading-[1.08]">
+              <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[3.65rem] tracking-tight text-[var(--hf-text)] leading-[1.06]">
                 Know why your resume gets skipped—and{' '}
-                <em className="italic text-[var(--hf-cta)]">fix it in minutes.</em>
+                <em className="text-[var(--hf-cta)] font-normal text-[1.08em]">fix it in minutes.</em>
               </h1>
 
-              <p className="text-base text-[var(--hf-text-secondary)] leading-relaxed max-w-xl">
-                See a clear 4-part breakdown of how recruiters and ATS filters read your resume, strengthen vague bullet points from your real work, find matching roles, and rehearse interviews in one place.
+              <p className="text-base sm:text-[17px] text-[var(--hf-text-secondary)] leading-relaxed max-w-xl">
+                See an honest 4-part breakdown of how recruiters and ATS filters read your resume, strengthen vague bullet points from your real work, find matching roles, and rehearse interviews in one calm workspace.
               </p>
 
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={handleLaunch}
                   disabled={isLaunching}
-                  className="hf-btn-primary min-h-[46px] px-6 w-full sm:w-auto gap-2 disabled:opacity-60"
+                  className="hf-btn-primary min-h-[48px] px-6 w-full sm:w-auto gap-2 rounded-full text-sm disabled:opacity-60"
                 >
                   <span>{isLaunching ? 'Opening...' : 'Analyze my resume free'}</span>
                   {!isLaunching && <ArrowRight className="w-4 h-4" />}
@@ -352,74 +352,53 @@ export default function Landing() {
 
                 <a
                   href="#interactive-rubric"
-                  className="hf-btn-secondary min-h-[46px] px-5 w-full sm:w-auto"
+                  className="hf-btn-secondary min-h-[48px] px-6 w-full sm:w-auto rounded-full text-sm"
                 >
                   See how scoring works
                 </a>
               </div>
 
-              {/* Clean 3-Column Summary Strip (stacks cleanly on mobile, 3-col on sm+ desktop) */}
-              <div className="pt-4">
-                <div className="grid grid-cols-1 sm:grid-cols-3 border-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface)] shadow-[3px_3px_0px_var(--hf-shadow-color)] divide-y-[1.5px] sm:divide-y-0 sm:divide-x-[1.5px] divide-[var(--hf-ink-border)] rounded-sm overflow-hidden">
-                  <div className="p-3 sm:p-4">
-                    <span className="font-sans text-[11px] font-medium text-[var(--hf-text-muted)] block">Scoring rubric</span>
-                    <span className="font-serif-display text-lg sm:text-xl font-semibold text-[var(--hf-text)] mt-0.5 block">4 Clear Pillars</span>
-                    <span className="text-[11px] text-[var(--hf-text-secondary)]">Skills, impact &amp; format</span>
-                  </div>
-                  <div className="p-3 sm:p-4">
-                    <span className="font-sans text-[11px] font-medium text-[var(--hf-text-muted)] block">Bullet editing</span>
-                    <span className="font-serif-display text-lg sm:text-xl font-semibold text-[var(--hf-text)] mt-0.5 block">XYZ &amp; STAR</span>
-                    <span className="text-[11px] text-[var(--hf-text-secondary)]">Real impact rewrites</span>
-                  </div>
-                  <div className="p-3 sm:p-4">
-                    <span className="font-sans text-[11px] font-medium text-[var(--hf-text-muted)] block">Free allowance</span>
-                    <span className="font-serif-display text-lg sm:text-xl font-semibold text-[var(--hf-cta)] mt-0.5 block tabular-nums">150 / day</span>
-                    <span className="text-[11px] text-[var(--hf-text-secondary)]">Refreshes daily</span>
-                  </div>
+              {/* Open Typographic Summary Strip (Hairline Divided — Zero Box Clutter) */}
+              <div className="pt-6 border-t border-[var(--hf-border)] grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
+                <div>
+                  <span className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[var(--hf-text)] block">
+                    4 pillars
+                  </span>
+                  <span className="text-xs text-[var(--hf-text-secondary)] mt-0.5 block">
+                    Weighted ATS rubric
+                  </span>
+                </div>
+                <div className="border-l border-[var(--hf-border)] pl-4 sm:pl-6">
+                  <span className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[var(--hf-text)] block">
+                    XYZ + STAR
+                  </span>
+                  <span className="text-xs text-[var(--hf-text-secondary)] mt-0.5 block">
+                    Grounded rewrites
+                  </span>
+                </div>
+                <div className="border-l border-[var(--hf-border)] pl-4 sm:pl-6">
+                  <span className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[var(--hf-cta)] tabular-nums block">
+                    150 / day
+                  </span>
+                  <span className="text-xs text-[var(--hf-text-secondary)] mt-0.5 block">
+                    Free daily credits
+                  </span>
                 </div>
               </div>
             </motion.div>
 
-            {/* Right 6 Columns: Interactive Preview Card (Fixed-Height Stage, Downward Settling Transitions) */}
+            {/* Right 6 Columns: Unified Interactive Workspace Window */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               onMouseEnter={() => setIsHeroPaused(true)}
               onMouseLeave={() => setIsHeroPaused(false)}
               className="lg:col-span-6 w-full"
             >
-              {/* Tabs with Spring Active Pill */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-2">
-                {heroTabs.map((tab) => {
-                  const isActive = activeHeroTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setActiveHeroTab(tab.id)}
-                      className={`relative px-2.5 py-2 rounded-sm font-sans text-xs font-semibold border-[1.5px] border-[var(--hf-ink-border)] transition-colors cursor-pointer flex items-center justify-center overflow-hidden ${isActive
-                        ? 'text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
-                        : 'bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:bg-[var(--hf-surface-secondary)] hover:text-[var(--hf-text)]'
-                        }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="hero-tab-pill"
-                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 bg-[var(--hf-btn-primary-bg)] -z-0"
-                        />
-                      )}
-                      <span className="relative z-10">{tab.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Preview Sheet with Fixed-Height Inner Body so Page Never Jumps Upward */}
-              <div className="relative overflow-hidden bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[5px_5px_0px_var(--hf-shadow-color)] rounded-sm p-5 sm:p-6">
+              <div className="relative overflow-hidden rounded-2xl bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-[var(--hf-shadow-ink-lg)]">
                 {/* Auto-Cycle Hairline Progress Indicator */}
-                <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-[var(--hf-surface-secondary)] overflow-hidden" aria-hidden="true">
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent overflow-hidden z-20" aria-hidden="true">
                   {!isHeroPaused && (
                     <motion.div
                       key={activeHeroTab}
@@ -430,216 +409,267 @@ export default function Landing() {
                     />
                   )}
                 </div>
-                {/* Card Header */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b-[1.5px] border-[var(--hf-ink-border)]">
-                  <span className="font-sans text-xs font-semibold text-[var(--hf-text-secondary)]">
-                    Sample Resume Review · Senior Frontend
-                  </span>
-                  <span
-                    className={`font-mono text-xs font-bold px-2.5 py-0.5 rounded-sm border tabular-nums transition-colors ${heroXyzApplied
-                      ? 'bg-[var(--hf-mint)] text-[var(--hf-success)] border-[var(--hf-success)]'
-                      : 'bg-[var(--hf-surface-secondary)] text-[var(--hf-cta)] border-[var(--hf-ink-border)]'
+
+                {/* Integrated Window Chrome + Segmented Pill Tabs */}
+                <div className="px-4 sm:px-6 py-3.5 bg-[var(--hf-surface-secondary)]/55 border-b border-[var(--hf-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center justify-between sm:justify-start gap-3">
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
+                    </div>
+                    <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
+                      Senior Frontend · Audit
+                    </span>
+                    <span
+                      className={`sm:hidden font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums ${
+                        heroXyzApplied
+                          ? 'bg-[var(--hf-mint)] text-[var(--hf-success)]'
+                          : 'bg-[var(--hf-cta)]/12 text-[var(--hf-cta)]'
                       }`}
-                  >
-                    Score: {heroScore} / 100
-                  </span>
+                    >
+                      {heroScore}/100
+                    </span>
+                  </div>
+
+                  {/* Segmented Pill Control */}
+                  <div className="grid grid-cols-4 gap-0.5 p-1 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)]">
+                    {heroTabs.map((tab) => {
+                      const isActive = activeHeroTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setActiveHeroTab(tab.id)}
+                          className={`relative px-3 py-1 rounded-full font-sans text-xs font-medium transition-colors cursor-pointer flex items-center justify-center ${
+                            isActive
+                              ? 'text-[var(--hf-text)] font-semibold'
+                              : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]'
+                          }`}
+                        >
+                          {isActive && (
+                            <motion.span
+                              layoutId="hero-tab-pill"
+                              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                              className="absolute inset-0 rounded-full bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs -z-0"
+                            />
+                          )}
+                          <span className="relative z-10">{tab.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                {/* Locked-Height Transition Stage (Prevents Vertical Page Jump on Auto-Switch) */}
-                <div className="relative h-[430px] sm:h-[335px] overflow-hidden">
-                  <AnimatePresence initial={false}>
-                    {activeHeroTab === 'audit' && (
-                      <motion.div
-                        key="dossier-audit"
-                        initial={{ opacity: 0, y: -14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 14 }}
-                        transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute inset-0 flex flex-col justify-start space-y-3"
-                      >
-                        <div className="flex items-center justify-between bg-[var(--hf-surface-secondary)] p-3.5 border border-[var(--hf-ink-border)] rounded-sm">
-                          <div className="min-w-0 pr-3">
-                            <span className="font-sans text-[11px] font-semibold text-[var(--hf-cta)] block">
-                              {heroXyzApplied ? 'Impact bullet updated (+17 pts)' : 'Sample candidate baseline'}
-                            </span>
-                            <h2 className="font-serif-display text-lg font-semibold text-[var(--hf-text)] truncate">
-                              Alex Rivera — Frontend Engineer
-                            </h2>
+                {/* Locked-Height Transition Stage */}
+                <div className="p-5 sm:p-6">
+                  <div className="relative h-[405px] sm:h-[330px] overflow-hidden">
+                    <AnimatePresence initial={false}>
+                      {activeHeroTab === 'audit' && (
+                        <motion.div
+                          key="dossier-audit"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute inset-0 flex flex-col justify-between"
+                        >
+                          <div className="flex items-center justify-between pb-4 border-b border-[var(--hf-border)]">
+                            <div className="min-w-0 pr-3">
+                              <span className="font-sans text-xs font-semibold text-[var(--hf-cta)] block">
+                                {heroXyzApplied ? 'Impact bullet updated (+17 pts)' : 'Candidate baseline review'}
+                              </span>
+                              <h2 className="font-sans text-lg font-semibold text-[var(--hf-text)] truncate mt-0.5">
+                                Alex Rivera — Frontend Engineer
+                              </h2>
+                            </div>
+                            <AnimatedCircularGauge score={heroScore} size={58} strokeWidth={5.5} />
                           </div>
-                          <AnimatedCircularGauge score={heroScore} size={58} strokeWidth={6} />
-                        </div>
 
-                        {/* Interactive Simulator Toggle */}
-                        <div className="p-3 bg-[var(--hf-bg)] border border-[var(--hf-ink-border)] rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                          <div className="text-xs min-w-0">
-                            <span className="font-sans text-[11px] font-semibold text-[var(--hf-text-muted)] block">
-                              {heroXyzApplied ? 'Updated bullet:' : 'Weak bullet detected:'}
+                          {/* Interactive Simulator Bar */}
+                          <div className="py-3 px-3.5 rounded-xl bg-[var(--hf-surface-secondary)]/65 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <div className="text-xs min-w-0">
+                              <span className="font-sans text-[11px] font-medium text-[var(--hf-text-muted)] block">
+                                {heroXyzApplied ? 'Strengthened with XYZ metric:' : 'Weak bullet detected:'}
+                              </span>
+                              <p className={`text-xs truncate mt-0.5 ${heroXyzApplied ? 'text-[var(--hf-success)] font-medium' : 'text-[var(--hf-text-secondary)] italic'}`}>
+                                {heroXyzApplied
+                                  ? '“Redesigned React data fetching and splitting, cutting p95 load latency by 42%...”'
+                                  : '“Worked on the customer dashboard and improved loading speed.”'}
+                              </p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setHeroXyzApplied((v) => !v)}
+                              className={`px-3.5 py-1.5 rounded-full font-sans text-xs font-semibold shrink-0 cursor-pointer transition-all flex items-center justify-center gap-1.5 ${
+                                heroXyzApplied
+                                  ? 'bg-[var(--hf-surface)] text-[var(--hf-text)] border border-[var(--hf-border)]'
+                                  : 'bg-[var(--hf-btn-primary-bg)] text-[var(--hf-btn-primary-text)] shadow-xs'
+                              }`}
+                            >
+                              {heroXyzApplied ? (
+                                <>
+                                  <RotateCcw className="w-3.5 h-3.5" /> Reset
+                                </>
+                              ) : (
+                                <>
+                                  <Sparkles className="w-3.5 h-3.5" /> Fix bullet
+                                </>
+                              )}
+                            </button>
+                          </div>
+
+                          {/* 4 Clean Rounded Progress Bars */}
+                          <div className="space-y-2.5 text-xs pt-1">
+                            {heroBars.map((row) => (
+                              <div key={row.code} className="space-y-1">
+                                <div className="flex justify-between items-center">
+                                  <span className="font-medium text-[var(--hf-text-secondary)]">{row.code}</span>
+                                  <strong className="font-mono text-[var(--hf-text)] tabular-nums">{row.val}%</strong>
+                                </div>
+                                <div className="h-1.5 bg-[var(--hf-surface-secondary)] overflow-hidden rounded-full">
+                                  <motion.div
+                                    initial={false}
+                                    animate={{ width: `${row.val}%` }}
+                                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                                    className={`h-full rounded-full ${row.color}`}
+                                  />
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+
+                      {activeHeroTab === 'rewrite' && (
+                        <motion.div
+                          key="dossier-rewrite"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute inset-0 flex flex-col justify-between"
+                        >
+                          <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-border)]">
+                            <span className="font-sans text-xs font-semibold text-[var(--hf-text)]">
+                              Evidence-grounded XYZ rewrite
                             </span>
-                            <p className={`text-xs truncate mt-0.5 ${heroXyzApplied ? 'text-[var(--hf-success)] font-medium' : 'text-[var(--hf-text-secondary)] italic'}`}>
-                              {heroXyzApplied
-                                ? '“Redesigned React data fetching and splitting, cutting p95 load latency by 42%...”'
-                                : '“Worked on the customer dashboard and improved loading speed.”'}
+                            <span className="hf-badge hf-badge-teal">
+                              +17 pts impact
+                            </span>
+                          </div>
+
+                          <div className="border-l-2 border-[var(--hf-error)]/60 pl-4 py-1 space-y-1">
+                            <span className="font-sans text-[11px] font-semibold text-[var(--hf-error)] block">
+                              Original vague line
+                            </span>
+                            <p className="text-xs sm:text-sm text-[var(--hf-text-muted)] line-through">
+                              &ldquo;Worked on the customer dashboard and improved page loading performance.&rdquo;
                             </p>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => setHeroXyzApplied((v) => !v)}
-                            className={`px-3 py-1.5 rounded-sm font-sans text-xs font-semibold border-[1.5px] border-[var(--hf-ink-border)] shrink-0 cursor-pointer transition-all flex items-center gap-1.5 ${heroXyzApplied
-                              ? 'bg-[var(--hf-surface)] text-[var(--hf-text)] shadow-[2px_2px_0px_var(--hf-shadow-color)]'
-                              : 'bg-[var(--hf-btn-primary-bg)] text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
-                              }`}
-                          >
-                            {heroXyzApplied ? (
-                              <>
-                                <RotateCcw className="w-3.5 h-3.5" /> Reset example
-                              </>
-                            ) : (
-                              <>
-                                <Sparkles className="w-3.5 h-3.5" /> Try stronger bullet
-                              </>
-                            )}
-                          </button>
-                        </div>
 
-                        {/* 4 Weighted Score Bars */}
-                        <div className="space-y-2 text-xs">
-                          {heroBars.map((row) => (
-                            <div key={row.code} className="space-y-1">
-                              <div className="flex justify-between items-center">
-                                <span className="font-medium text-[var(--hf-text-secondary)]">{row.code}</span>
-                                <strong className="font-mono text-[var(--hf-text)] tabular-nums">{row.val}%</strong>
-                              </div>
-                              <div className="h-2 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] overflow-hidden rounded-xs">
-                                <motion.div
-                                  initial={false}
-                                  animate={{ width: `${row.val}%` }}
-                                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                                  className={`h-full ${row.color}`}
-                                />
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {activeHeroTab === 'rewrite' && (
-                      <motion.div
-                        key="dossier-rewrite"
-                        initial={{ opacity: 0, y: -14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 14 }}
-                        transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute inset-0 flex flex-col justify-start space-y-3"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="font-sans text-xs font-semibold text-[var(--hf-cta)]">
-                            Bullet Improvement Example (XYZ Method)
-                          </span>
-                          <span className="font-mono text-[11px] font-bold px-2 py-0.5 bg-[var(--hf-mint)] text-[var(--hf-success)] border border-[var(--hf-success)] rounded-sm">
-                            +17 pts impact
-                          </span>
-                        </div>
-
-                        <div className="p-3.5 bg-[var(--hf-error-bg)] border border-[var(--hf-error)] rounded-sm space-y-1">
-                          <span className="font-sans text-[11px] font-semibold text-[var(--hf-error)] block">
-                            Original vague line
-                          </span>
-                          <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] line-through">
-                            &ldquo;Worked on the customer dashboard and improved page loading performance.&rdquo;
-                          </p>
-                        </div>
-
-                        <div className="p-3.5 bg-[var(--hf-surface-secondary)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[3px_3px_0px_var(--hf-shadow-color)] rounded-sm space-y-2.5">
-                          <span className="font-sans text-[11px] font-semibold text-[var(--hf-success)] block">
-                            Clearer rewrite anchored to your work
-                          </span>
-                          <p className="font-serif-display text-sm sm:text-base text-[var(--hf-text)] leading-snug">
-                            &ldquo;Architected modular data-fetching in React and optimized bundle splitting, reducing p95 page load latency by 42% across 120,000 monthly active users.&rdquo;
-                          </p>
-                          <div className="flex flex-wrap gap-1.5 pt-1 text-[11px] font-medium">
-                            <span className="px-2 py-0.5 bg-[var(--hf-surface)] border border-[var(--hf-ink-border)] rounded-sm">Action: Architected</span>
-                            <span className="px-2 py-0.5 bg-[var(--hf-surface)] border border-[var(--hf-ink-border)] rounded-sm">Result: -42% latency</span>
-                            <span className="px-2 py-0.5 bg-[var(--hf-mint)] border border-[var(--hf-success)] text-[var(--hf-success)] font-semibold rounded-sm">Scale: 120k users</span>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {activeHeroTab === 'jobs' && (
-                      <motion.div
-                        key="dossier-jobs"
-                        initial={{ opacity: 0, y: -14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 14 }}
-                        transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute inset-0 flex flex-col justify-start space-y-2.5"
-                      >
-                        <div className="flex items-center justify-between text-xs pb-1">
-                          <span className="font-semibold text-[var(--hf-text)]">Open roles matched to your resume</span>
-                          <span className="font-medium text-[var(--hf-cta)]">3 top matches</span>
-                        </div>
-                        {[
-                          { company: 'CloudScale Payments', role: 'Senior Frontend Engineer', loc: 'Remote', fit: '94% match' },
-                          { company: 'Velocity DevTools', role: 'Staff UI Systems Engineer', loc: 'Bengaluru · Hybrid', fit: '91% match' },
-                          { company: 'Nexus Analytics', role: 'Frontend Platform Lead', loc: 'Remote', fit: '88% match' }
-                        ].map((job) => (
-                          <div key={job.company} className="p-3 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm flex items-center justify-between gap-3">
-                            <div>
-                              <span className="font-sans text-[11px] font-medium text-[var(--hf-text-muted)] block">{job.company} · {job.loc}</span>
-                              <span className="font-serif-display text-base font-semibold text-[var(--hf-text)]">{job.role}</span>
-                            </div>
-                            <span className="font-mono text-xs font-bold px-2.5 py-1 bg-[var(--hf-surface)] border border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)] text-[var(--hf-success)] shrink-0 rounded-sm">
-                              {job.fit}
+                          <div className="p-4 rounded-xl bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-border)] space-y-3">
+                            <span className="font-sans text-[11px] font-semibold text-[var(--hf-success)] flex items-center gap-1.5">
+                              <Check className="w-3.5 h-3.5" /> Rewritten around your real outcome
                             </span>
-                          </div>
-                        ))}
-                      </motion.div>
-                    )}
-
-                    {activeHeroTab === 'pipeline' && (
-                      <motion.div
-                        key="dossier-pipeline"
-                        initial={{ opacity: 0, y: -14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 14 }}
-                        transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute inset-0 flex flex-col justify-start space-y-3"
-                      >
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-[var(--hf-text)]">Your Application Board</span>
-                          <span className="text-[var(--hf-text-muted)]">8 active roles</span>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5 overflow-y-auto sm:overflow-visible pr-0.5 sm:pr-0">
-                          {[
-                            { stage: 'Applied (5)', company: 'CloudScale', note: '94% Match', second: 'MetricFlow', secondNote: 'Reviewed' },
-                            { stage: 'Interview (2)', company: 'Velocity', note: 'Round Tomorrow', second: 'StackGrid', secondNote: 'Tech Screen' },
-                            { stage: 'Offer (1)', company: 'DesignOps', note: '₹36L Base', second: 'Final check', secondNote: 'In review' }
-                          ].map((col) => (
-                            <div key={col.stage} className="p-2.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm space-y-2">
-                              <span className="font-sans text-[11px] font-semibold text-[var(--hf-text)] block border-b border-[var(--hf-ink-border)] pb-1">
-                                {col.stage}
-                              </span>
-                              <div className="p-2 bg-[var(--hf-surface)] border border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)] rounded-sm">
-                                <p className="text-xs font-semibold text-[var(--hf-text)]">{col.company}</p>
-                                <p className="text-[11px] font-medium text-[var(--hf-cta)] mt-0.5">{col.note}</p>
-                              </div>
-                              <div className="p-2 bg-[var(--hf-surface)] border border-[var(--hf-border)] rounded-sm opacity-85">
-                                <p className="text-xs font-medium text-[var(--hf-text)]">{col.second}</p>
-                                <p className="text-[10px] text-[var(--hf-text-muted)] mt-0.5">{col.secondNote}</p>
-                              </div>
+                            <p className="font-sans text-sm sm:text-[15px] font-medium text-[var(--hf-text)] leading-relaxed">
+                              &ldquo;Architected modular data-fetching in React and optimized bundle splitting, reducing p95 page load latency by 42% across 120,000 monthly active users.&rdquo;
+                            </p>
+                            <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px] font-medium">
+                              <span className="px-2.5 py-0.5 bg-[var(--hf-surface)] border border-[var(--hf-border)] rounded-full text-[var(--hf-text-secondary)]">Action: Architected</span>
+                              <span className="px-2.5 py-0.5 bg-[var(--hf-surface)] border border-[var(--hf-border)] rounded-full text-[var(--hf-text-secondary)]">Result: -42% latency</span>
+                              <span className="px-2.5 py-0.5 bg-[var(--hf-mint)] text-[var(--hf-success)] font-semibold rounded-full">Scale: 120k users</span>
                             </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                          </div>
+                        </motion.div>
+                      )}
 
-                {/* Preview Footer Note */}
-                <div className="pt-3 mt-3 border-t border-[var(--hf-border)] flex items-center justify-between text-[11px] text-[var(--hf-text-muted)]">
-                  <span>{isHeroPaused ? 'Paused while inspecting' : 'Sample workflow · Hover to pause'}</span>
-                  <span className="font-medium text-[var(--hf-text-secondary)]">4-pillar rubric</span>
+                      {activeHeroTab === 'jobs' && (
+                        <motion.div
+                          key="dossier-jobs"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute inset-0 flex flex-col justify-between"
+                        >
+                          <div className="flex items-center justify-between text-xs pb-2 border-b border-[var(--hf-border)]">
+                            <span className="font-semibold text-[var(--hf-text)]">Open roles ranked against your resume</span>
+                            <span className="font-medium text-[var(--hf-cta)]">Live feed</span>
+                          </div>
+                          <div className="divide-y divide-[var(--hf-border)] flex-1 flex flex-col justify-around">
+                            {[
+                              { company: 'CloudScale Payments', role: 'Senior Frontend Engineer', loc: 'Remote', fit: '94% match' },
+                              { company: 'Velocity DevTools', role: 'Staff UI Systems Engineer', loc: 'Bengaluru · Hybrid', fit: '91% match' },
+                              { company: 'Nexus Analytics', role: 'Frontend Platform Lead', loc: 'Remote', fit: '88% match' }
+                            ].map((job) => (
+                              <div key={job.company} className="py-3 flex items-center justify-between gap-3">
+                                <div className="flex items-center gap-3 min-w-0">
+                                  <div className="w-9 h-9 rounded-xl bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center font-sans text-xs font-bold text-[var(--hf-text-secondary)] shrink-0">
+                                    {job.company[0]}
+                                  </div>
+                                  <div className="min-w-0">
+                                    <span className="font-sans text-sm font-semibold text-[var(--hf-text)] block truncate">{job.role}</span>
+                                    <span className="font-sans text-xs text-[var(--hf-text-muted)] block truncate">{job.company} · {job.loc}</span>
+                                  </div>
+                                </div>
+                                <span className="hf-badge hf-badge-teal font-mono tabular-nums shrink-0">
+                                  {job.fit}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+
+                      {activeHeroTab === 'pipeline' && (
+                        <motion.div
+                          key="dossier-pipeline"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute inset-0 flex flex-col justify-between space-y-3"
+                        >
+                          <div className="flex items-center justify-between text-xs pb-2 border-b border-[var(--hf-border)]">
+                            <span className="font-semibold text-[var(--hf-text)]">Application pipeline</span>
+                            <span className="text-[var(--hf-text-muted)]">8 active roles</span>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1 overflow-y-auto sm:overflow-visible">
+                            {[
+                              { stage: 'Applied', count: '5', dot: 'bg-[var(--hf-text-muted)]', company: 'CloudScale', note: '94% Match', second: 'MetricFlow', secondNote: 'Reviewed' },
+                              { stage: 'Interview', count: '2', dot: 'bg-[var(--hf-cta)]', company: 'Velocity', note: 'Round tomorrow', second: 'StackGrid', secondNote: 'Tech screen' },
+                              { stage: 'Offer', count: '1', dot: 'bg-[var(--hf-success)]', company: 'DesignOps', note: '₹36L Base', second: 'Final check', secondNote: 'In review' }
+                            ].map((col) => (
+                              <div key={col.stage} className="p-3 rounded-xl bg-[var(--hf-surface-secondary)]/60 space-y-2.5">
+                                <div className="flex items-center justify-between text-xs pb-1.5 border-b border-[var(--hf-border)]">
+                                  <span className="font-semibold text-[var(--hf-text)] flex items-center gap-1.5">
+                                    <span className={`w-1.5 h-1.5 rounded-full ${col.dot}`} />
+                                    {col.stage}
+                                  </span>
+                                  <span className="font-mono text-[11px] text-[var(--hf-text-muted)]">{col.count}</span>
+                                </div>
+                                <div className="p-2.5 rounded-lg bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs">
+                                  <p className="text-xs font-semibold text-[var(--hf-text)]">{col.company}</p>
+                                  <p className="text-[11px] font-medium text-[var(--hf-cta)] mt-0.5">{col.note}</p>
+                                </div>
+                                <div className="px-2.5 py-2 rounded-lg bg-[var(--hf-surface)]/65">
+                                  <p className="text-xs font-medium text-[var(--hf-text-secondary)]">{col.second}</p>
+                                  <p className="text-[10px] text-[var(--hf-text-muted)] mt-0.5">{col.secondNote}</p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Preview Footer Note */}
+                  <div className="pt-3.5 mt-4 border-t border-[var(--hf-border)] flex items-center justify-between text-[11px] text-[var(--hf-text-muted)]">
+                    <span>{isHeroPaused ? 'Paused while inspecting' : 'Interactive workflow · Hover to pause'}</span>
+                    <span className="font-mono font-medium text-[var(--hf-text-secondary)]">Score: {heroScore}/100</span>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -648,286 +678,225 @@ export default function Landing() {
       </section>
 
       {/* ========================================================================= */}
-      {/* EDITORIAL FEATURE RIBBON                                                  */}
+      {/* SUBTLE EDITORIAL FEATURE RIBBON                                           */}
       {/* ========================================================================= */}
-      <div className="border-y-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface-secondary)] py-2.5 overflow-hidden select-none">
+      <div className="border-y border-[var(--hf-border)] bg-[var(--hf-surface)]/70 py-3 overflow-hidden select-none">
         <div className="animate-marquee font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
           {[...tickerSpecs, ...tickerSpecs].map((item, idx) => (
-            <span key={idx} className="inline-flex items-center gap-4 mx-4">
+            <span key={idx} className="inline-flex items-center gap-5 mx-5">
               <span>{item}</span>
-              <span className="text-[var(--hf-cta)] text-[10px]">◆</span>
+              <span className="w-1 h-1 rounded-full bg-[var(--hf-cta)]" />
             </span>
           ))}
         </div>
       </div>
 
       {/* ========================================================================= */}
-      {/* 2. WORKSPACE TOOLS OVERVIEW                                               */}
+      {/* 2. CONNECTED WORKSPACE ARCHITECTURE (ASYMMETRIC SHOWCASE + HAIRLINE FLOW) */}
       {/* ========================================================================= */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface)]">
-        <div className="max-w-7xl mx-auto">
-          <FadeInSection className="max-w-2xl mb-12">
-            <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
-              Workspace tools
-            </span>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-normal tracking-tight text-[var(--hf-text)]">
-              Six connected tools, from first draft to final offer.
-            </h2>
-            <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] mt-2.5 leading-relaxed">
-              Your saved resume, matched jobs, missing skills, and mock interview feedback stay connected in one place—no copying text across disconnected apps.
+      <section className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)]">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <FadeInSection className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
+                Connected workflow
+              </span>
+              <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-[var(--hf-text)] leading-[1.12]">
+                One continuous flow, from first draft to <em className="text-[var(--hf-cta)]">final offer.</em>
+              </h2>
+            </div>
+            <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] max-w-md leading-relaxed">
+              Your master resume, missing skills, live job matches, and interview drills share context automatically—no copying text across disconnected tabs.
             </p>
           </FadeInSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* 1. Resume Analyzer */}
-            <FadeInSection delay={0.04}>
-              <SpotlightCard className="p-6 h-full flex flex-col justify-between space-y-5">
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-border)]">
-                    <span className="font-sans text-xs font-semibold px-2.5 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm">
-                      01 · Audit
-                    </span>
-                    <span className="font-sans text-xs font-medium text-[var(--hf-cta)]">ATS Compatibility</span>
+          {/* Top Asymmetric Flagship Pair (7 Cols + 5 Cols) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Flagship 1: Resume Analyzer (Wide Split Panel) */}
+            <FadeInSection delay={0.04} className="lg:col-span-7">
+              <SpotlightCard className="p-6 sm:p-8 h-full">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center h-full">
+                  <div className="md:col-span-6 flex flex-col justify-between h-full space-y-4">
+                    <div className="space-y-3">
+                      <span className="hf-badge hf-badge-cta">
+                        <FileSearch className="w-3.5 h-3.5" /> ATS Diagnostic
+                      </span>
+                      <h3 className="font-serif-display text-2xl sm:text-[1.65rem] text-[var(--hf-text)] leading-tight">
+                        Resume Analyzer
+                      </h3>
+                      <p className="text-sm text-[var(--hf-text-secondary)] leading-relaxed">
+                        Audit your resume against any job description with an explainable 4-pillar rubric covering technical skills, measurable impact, seniority scope, and parser readability.
+                      </p>
+                    </div>
+                    <Link
+                      to="/resume-analyzer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--hf-text)] hover:text-[var(--hf-cta)] transition-colors group pt-2"
+                    >
+                      <span>Explore Resume Analyzer</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </Link>
                   </div>
-                  <h3 className="font-serif-display text-2xl font-normal text-[var(--hf-text)] flex items-center gap-2">
-                    <FileSearch className="w-5 h-5 text-[var(--hf-cta)]" />
-                    <span>Resume Analyzer</span>
-                  </h3>
-                  <p className="text-sm text-[var(--hf-text-secondary)] leading-relaxed">
-                    Check your resume against target roles with a transparent breakdown of technical skills, measurable impact, seniority fit, and ATS formatting.
-                  </p>
-                  {/* Mini Rubric Preview */}
-                  <div className="p-3 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm text-xs space-y-1.5">
-                    <div className="flex justify-between font-medium"><span>Skills match (40%)</span><strong className="font-mono">85%</strong></div>
-                    <div className="h-1.5 bg-[var(--hf-surface)] border border-[var(--hf-ink-border)]"><div className="h-full bg-[var(--hf-text)]" style={{ width: '85%' }} /></div>
-                    <div className="flex justify-between font-medium pt-0.5"><span>Impact metrics (30%)</span><strong className="font-mono text-[var(--hf-cta)]">75%</strong></div>
-                    <div className="h-1.5 bg-[var(--hf-surface)] border border-[var(--hf-ink-border)]"><div className="h-full bg-[var(--hf-cta)]" style={{ width: '75%' }} /></div>
-                  </div>
-                </div>
-                <div className="pt-3 border-t border-[var(--hf-border)]">
-                  <Link to="/resume-analyzer" className="font-sans text-xs font-semibold text-[var(--hf-text)] hover:text-[var(--hf-cta)] transition-colors inline-flex items-center gap-1">
-                    <span>Explore Resume Analyzer</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </SpotlightCard>
-            </FadeInSection>
 
-            {/* 2. Resume Editor */}
-            <FadeInSection delay={0.08}>
-              <SpotlightCard className="p-6 h-full flex flex-col justify-between space-y-5">
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-border)]">
-                    <span className="font-sans text-xs font-semibold px-2.5 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm">
-                      02 · Editor
-                    </span>
-                    <span className="font-sans text-xs font-medium text-[var(--hf-cta)]">XYZ Bullet Writer</span>
-                  </div>
-                  <h3 className="font-serif-display text-2xl font-normal text-[var(--hf-text)] flex items-center gap-2">
-                    <FileEdit className="w-5 h-5 text-[var(--hf-cta)]" />
-                    <span>Resume Editor</span>
-                  </h3>
-                  <p className="text-sm text-[var(--hf-text-secondary)] leading-relaxed">
-                    Build a clean single-column resume with inline suggestions that turn vague tasks into concrete, results-first bullet points.
-                  </p>
-                  {/* Mini Diff Preview */}
-                  <div className="p-3 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm space-y-1.5 text-xs">
-                    <div className="font-sans text-[11px] font-semibold text-[var(--hf-success)]">Suggested rewrite</div>
-                    <p className="text-[var(--hf-text)] leading-snug">
-                      &ldquo;Reduced p95 API latency <strong>38%</strong> using Redis read-through caching...&rdquo;
-                    </p>
-                  </div>
-                </div>
-                <div className="pt-3 border-t border-[var(--hf-border)]">
-                  <Link to="/resume-editor" className="font-sans text-xs font-semibold text-[var(--hf-text)] hover:text-[var(--hf-cta)] transition-colors inline-flex items-center gap-1">
-                    <span>Explore Resume Editor</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </SpotlightCard>
-            </FadeInSection>
-
-            {/* 3. Job Finder */}
-            <FadeInSection delay={0.12}>
-              <SpotlightCard className="p-6 h-full flex flex-col justify-between space-y-5">
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-border)]">
-                    <span className="font-sans text-xs font-semibold px-2.5 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm">
-                      03 · Discovery
-                    </span>
-                    <span className="font-sans text-xs font-medium text-[var(--hf-cta)]">Live Job Feed</span>
-                  </div>
-                  <h3 className="font-serif-display text-2xl font-normal text-[var(--hf-text)] flex items-center gap-2">
-                    <Briefcase className="w-5 h-5 text-[var(--hf-cta)]" />
-                    <span>Job Finder</span>
-                  </h3>
-                  <p className="text-sm text-[var(--hf-text-secondary)] leading-relaxed">
-                    Search verified tech openings ranked against your saved resume so you immediately spot strong-fit roles and missing skills.
-                  </p>
-                  {/* Mini Job Fit Preview */}
-                  <div className="p-3 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[var(--hf-text)] truncate">Staff Frontend Engineer</p>
-                      <p className="text-[11px] text-[var(--hf-text-muted)]">Remote · React, TypeScript</p>
+                  {/* Clean Open Visual Preview */}
+                  <div className="md:col-span-6 rounded-xl bg-[var(--hf-surface-secondary)]/65 p-4 sm:p-5 space-y-3.5 border border-[var(--hf-border)]/70">
+                    <div className="flex items-center justify-between text-xs pb-2.5 border-b border-[var(--hf-border)]">
+                      <span className="font-medium text-[var(--hf-text-secondary)]">Weighted breakdown</span>
+                      <span className="font-mono font-semibold text-[var(--hf-success)]">85 / 100</span>
                     </div>
-                    <span className="font-mono text-[11px] font-bold px-2 py-0.5 bg-[var(--hf-mint)] border border-[var(--hf-success)] text-[var(--hf-success)] shrink-0 rounded-sm">
-                      92% match
-                    </span>
-                  </div>
-                </div>
-                <div className="pt-3 border-t border-[var(--hf-border)]">
-                  <Link to="/job-finder" className="font-sans text-xs font-semibold text-[var(--hf-text)] hover:text-[var(--hf-cta)] transition-colors inline-flex items-center gap-1">
-                    <span>Explore Job Finder</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </SpotlightCard>
-            </FadeInSection>
-
-            {/* 4. Job Tracker */}
-            <FadeInSection delay={0.16}>
-              <SpotlightCard className="p-6 h-full flex flex-col justify-between space-y-5">
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-border)]">
-                    <span className="font-sans text-xs font-semibold px-2.5 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm">
-                      04 · Pipeline
-                    </span>
-                    <span className="font-sans text-xs font-medium text-[var(--hf-cta)]">Board &amp; Table</span>
-                  </div>
-                  <h3 className="font-serif-display text-2xl font-normal text-[var(--hf-text)] flex items-center gap-2">
-                    <Target className="w-5 h-5 text-[var(--hf-cta)]" />
-                    <span>Application Tracker</span>
-                  </h3>
-                  <p className="text-sm text-[var(--hf-text-secondary)] leading-relaxed">
-                    Keep every application organized across Applied, Interview, and Offer stages with a switchable Kanban board and table view.
-                  </p>
-                  {/* Mini 3-Col Kanban Strip */}
-                  <div className="grid grid-cols-3 gap-1.5 text-[11px]">
-                    <div className="p-2 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm text-center">
-                      <span className="block text-[var(--hf-text-muted)] font-medium">Applied</span>
-                      <strong className="font-mono text-xs">5</strong>
-                    </div>
-                    <div className="p-2 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm text-center">
-                      <span className="block text-[var(--hf-cta)] font-medium">Interview</span>
-                      <strong className="font-mono text-xs">2</strong>
-                    </div>
-                    <div className="p-2 bg-[var(--hf-mint)] border border-[var(--hf-success)] rounded-sm text-center text-[var(--hf-success)]">
-                      <span className="block font-medium">Offer</span>
-                      <strong className="font-mono text-xs">1</strong>
-                    </div>
-                  </div>
-                </div>
-                <div className="pt-3 border-t border-[var(--hf-border)]">
-                  <Link to="/job-tracker" className="font-sans text-xs font-semibold text-[var(--hf-text)] hover:text-[var(--hf-cta)] transition-colors inline-flex items-center gap-1">
-                    <span>Explore Job Tracker</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </SpotlightCard>
-            </FadeInSection>
-
-            {/* 5. Career Roadmap */}
-            <FadeInSection delay={0.2}>
-              <SpotlightCard className="p-6 h-full flex flex-col justify-between space-y-5">
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-border)]">
-                    <span className="font-sans text-xs font-semibold px-2.5 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm">
-                      05 · Roadmap
-                    </span>
-                    <span className="font-sans text-xs font-medium text-[var(--hf-cta)]">Skill Plan</span>
-                  </div>
-                  <h3 className="font-serif-display text-2xl font-normal text-[var(--hf-text)] flex items-center gap-2">
-                    <Compass className="w-5 h-5 text-[var(--hf-cta)]" />
-                    <span>Career Advisor</span>
-                  </h3>
-                  <p className="text-sm text-[var(--hf-text-secondary)] leading-relaxed">
-                    Turn your resume gaps into a practical step-by-step learning roadmap and portfolio project ideas tailored to your target role.
-                  </p>
-                  {/* Mini Milestone Strip */}
-                  <div className="p-3 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm text-xs space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium">1. Core Web Vitals</span>
-                      <span className="text-[var(--hf-success)] font-semibold">Done</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium">2. Bundle Telemetry</span>
-                      <span className="text-[var(--hf-cta)] font-semibold">In progress</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="pt-3 border-t border-[var(--hf-border)]">
-                  <Link to="/career-advisor" className="font-sans text-xs font-semibold text-[var(--hf-text)] hover:text-[var(--hf-cta)] transition-colors inline-flex items-center gap-1">
-                    <span>Explore Career Path</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </SpotlightCard>
-            </FadeInSection>
-
-            {/* 6. Interview Lab */}
-            <FadeInSection delay={0.24}>
-              <SpotlightCard className="p-6 h-full flex flex-col justify-between space-y-5">
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-border)]">
-                    <span className="font-sans text-xs font-semibold px-2.5 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm">
-                      06 · Practice
-                    </span>
-                    <span className="font-sans text-xs font-medium text-[var(--hf-cta)]">STAR Feedback</span>
-                  </div>
-                  <h3 className="font-serif-display text-2xl font-normal text-[var(--hf-text)] flex items-center gap-2">
-                    <Mic className="w-5 h-5 text-[var(--hf-cta)]" />
-                    <span>Interview Lab</span>
-                  </h3>
-                  <p className="text-sm text-[var(--hf-text-secondary)] leading-relaxed">
-                    Practice technical and behavioral interviews tailored to your target role, with structured STAR scoring and example answers.
-                  </p>
-                  {/* Mini STAR Score Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px] text-center">
                     {[
-                      { k: 'Situation', v: '22' },
-                      { k: 'Task', v: '21' },
-                      { k: 'Action', v: '23' },
-                      { k: 'Result', v: '20' }
-                    ].map((s) => (
-                      <div key={s.k} className="p-1.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm">
-                        <span className="text-[var(--hf-text-muted)] block text-[10px]">{s.k}</span>
-                        <strong className="font-mono text-[var(--hf-text)]">{s.v}/25</strong>
+                      { label: 'Technical skills (40%)', pct: 88, tone: 'bg-[var(--hf-text)]' },
+                      { label: 'Quantified impact (30%)', pct: 76, tone: 'bg-[var(--hf-cta)]' },
+                      { label: 'Role relevance (15%)', pct: 84, tone: 'bg-[var(--hf-success)]' },
+                      { label: 'ATS parsability (15%)', pct: 92, tone: 'bg-[var(--hf-success)]' },
+                    ].map((bar) => (
+                      <div key={bar.label} className="space-y-1 text-xs">
+                        <div className="flex justify-between">
+                          <span className="text-[var(--hf-text-secondary)]">{bar.label}</span>
+                          <span className="font-mono font-semibold text-[var(--hf-text)]">{bar.pct}%</span>
+                        </div>
+                        <div className="h-1.5 rounded-full bg-[var(--hf-surface)] overflow-hidden">
+                          <div className={`h-full rounded-full ${bar.tone}`} style={{ width: `${bar.pct}%` }} />
+                        </div>
                       </div>
                     ))}
                   </div>
                 </div>
-                <div className="pt-3 border-t border-[var(--hf-border)]">
-                  <Link to="/interview-lab" className="font-sans text-xs font-semibold text-[var(--hf-text)] hover:text-[var(--hf-cta)] transition-colors inline-flex items-center gap-1">
-                    <span>Explore Interview Lab</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+              </SpotlightCard>
+            </FadeInSection>
+
+            {/* Flagship 2: Resume Editor */}
+            <FadeInSection delay={0.08} className="lg:col-span-5">
+              <SpotlightCard className="p-6 sm:p-8 h-full flex flex-col justify-between space-y-6">
+                <div className="space-y-3">
+                  <span className="hf-badge">
+                    <FileEdit className="w-3.5 h-3.5 text-[var(--hf-cta)]" /> Single-Column Builder
+                  </span>
+                  <h3 className="font-serif-display text-2xl sm:text-[1.65rem] text-[var(--hf-text)] leading-tight">
+                    Resume Editor
+                  </h3>
+                  <p className="text-sm text-[var(--hf-text-secondary)] leading-relaxed">
+                    Turn passive task descriptions into concrete XYZ accomplishments without fabricating fake metrics.
+                  </p>
                 </div>
+
+                <div className="border-l-2 border-[var(--hf-success)] pl-4 py-1 space-y-1.5">
+                  <span className="text-[11px] font-semibold text-[var(--hf-success)] block">
+                    Inline XYZ rewrite
+                  </span>
+                  <p className="text-xs sm:text-sm text-[var(--hf-text)] leading-relaxed">
+                    &ldquo;Reduced p95 API latency <strong className="text-[var(--hf-cta)]">38%</strong> using Redis read-through caching across 90k daily requests.&rdquo;
+                  </p>
+                </div>
+
+                <Link
+                  to="/resume-editor"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--hf-text)] hover:text-[var(--hf-cta)] transition-colors group"
+                >
+                  <span>Explore Resume Editor</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
               </SpotlightCard>
             </FadeInSection>
           </div>
+
+          {/* Bottom Seamless Hairline Workflow Strip (Zero Separate Floating Boxes) */}
+          <FadeInSection delay={0.12}>
+            <div className="rounded-2xl border border-[var(--hf-border)] bg-[var(--hf-surface)] shadow-[var(--hf-shadow-ink)] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--hf-border)]">
+              {[
+                {
+                  icon: Briefcase,
+                  tag: 'Live Discovery',
+                  title: 'Job Finder',
+                  desc: 'Search verified tech roles ranked directly against your saved skills and experience.',
+                  meta: '92% match scoring',
+                  path: '/job-finder'
+                },
+                {
+                  icon: Target,
+                  tag: 'Kanban & Ledger',
+                  title: 'Application Tracker',
+                  desc: 'Organize every role across Applied, Interview, and Offer stages in board or table view.',
+                  meta: 'Stage conversion view',
+                  path: '/job-tracker'
+                },
+                {
+                  icon: Compass,
+                  tag: 'Skill Gap Plan',
+                  title: 'Career Advisor',
+                  desc: 'Convert missing resume keywords into a focused learning roadmap and proof-of-work projects.',
+                  meta: 'Targeted milestones',
+                  path: '/career-advisor'
+                },
+                {
+                  icon: Mic,
+                  tag: 'Mock Drills',
+                  title: 'Interview Lab',
+                  desc: 'Rehearse role-specific technical and behavioral questions with 100-point STAR feedback.',
+                  meta: 'STAR rubric scoring',
+                  path: '/interview-lab'
+                }
+              ].map((tool) => {
+                const Icon = tool.icon;
+                return (
+                  <Link
+                    key={tool.path}
+                    to={tool.path}
+                    className="group p-6 sm:p-7 flex flex-col justify-between gap-6 hover:bg-[var(--hf-surface-secondary)]/45 transition-colors"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="w-9 h-9 rounded-xl bg-[var(--hf-surface-secondary)] flex items-center justify-center text-[var(--hf-cta)] group-hover:scale-105 transition-transform">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <ArrowUpRight className="w-4 h-4 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-cta)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-medium text-[var(--hf-cta)] block mb-0.5">
+                          {tool.tag}
+                        </span>
+                        <h3 className="font-sans text-lg font-semibold text-[var(--hf-text)] tracking-tight">
+                          {tool.title}
+                        </h3>
+                      </div>
+                      <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed">
+                        {tool.desc}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-[var(--hf-border)]/70 flex items-center justify-between text-xs">
+                      <span className="font-mono text-[11px] text-[var(--hf-text-muted)]">{tool.meta}</span>
+                      <span className="font-semibold text-[var(--hf-text)] group-hover:text-[var(--hf-cta)] transition-colors">
+                        Open
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </FadeInSection>
         </div>
       </section>
 
       {/* ========================================================================= */}
       {/* 3. INTERACTIVE SCORING RUBRIC & BULLET REWRITE DEMO                       */}
       {/* ========================================================================= */}
-      <section id="interactive-rubric" className="py-20 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)]">
-        <div className="max-w-7xl mx-auto space-y-10">
+      <section id="interactive-rubric" className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)] bg-[var(--hf-surface)]/50">
+        <div className="max-w-7xl mx-auto space-y-12">
           <FadeInSection className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
               <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
                 Transparent scoring
               </span>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-normal tracking-tight text-[var(--hf-text)]">
-                See how your score is calculated—and how to improve it.
+              <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
+                See how your score is calculated—and <em className="text-[var(--hf-cta)]">how to raise it.</em>
               </h2>
               <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] mt-2 leading-relaxed">
-                Pick a role track below to inspect how each of the 4 scoring areas works and how weak bullet points get rewritten.
+                Select a role track to inspect how each weighted pillar works and how vague bullets are sharpened.
               </p>
             </div>
 
-            {/* Tactile Track Selector Buttons with Spring Pill */}
-            <div className="flex flex-wrap items-center gap-2 self-start">
+            {/* Unified Segmented Pill Selector */}
+            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] self-start">
               {(Object.keys(ROLE_BENCHMARKS) as RoleBenchmarkId[]).map((roleKey) => {
                 const isSelected = selectedRole === roleKey;
                 return (
@@ -935,16 +904,17 @@ export default function Landing() {
                     key={roleKey}
                     type="button"
                     onClick={() => setSelectedRole(roleKey)}
-                    className={`relative px-3.5 py-2 rounded-sm font-sans text-xs font-semibold border-[1.5px] border-[var(--hf-ink-border)] transition-colors cursor-pointer overflow-hidden ${isSelected
-                      ? 'text-[var(--hf-btn-primary-text)] shadow-[2px_2px_0px_var(--hf-cta)]'
-                      : 'bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:bg-[var(--hf-surface-secondary)] hover:text-[var(--hf-text)]'
-                      }`}
+                    className={`relative px-4 py-1.5 rounded-full font-sans text-xs font-medium transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'text-[var(--hf-text)] font-semibold'
+                        : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]'
+                    }`}
                   >
                     {isSelected && (
                       <motion.span
                         layoutId="rubric-role-pill"
                         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 bg-[var(--hf-btn-primary-bg)] -z-0"
+                        className="absolute inset-0 rounded-full bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs -z-0"
                       />
                     )}
                     <span className="relative z-10">{ROLE_BENCHMARKS[roleKey].code}</span>
@@ -957,27 +927,27 @@ export default function Landing() {
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedRole}
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
+              exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25 }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6"
+              className="rounded-2xl border border-[var(--hf-border)] bg-[var(--hf-surface)] shadow-[var(--hf-shadow-ink)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--hf-border)]"
             >
               {/* Left 5 Cols: Weighted Rubric Breakdown */}
-              <div className="lg:col-span-5 hf-card p-6 space-y-5 flex flex-col justify-between">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between pb-4 border-b-[1.5px] border-[var(--hf-ink-border)]">
+              <div className="lg:col-span-5 p-6 sm:p-8 space-y-6 flex flex-col justify-between">
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between pb-4 border-b border-[var(--hf-border)]">
                     <div>
                       <span className="font-sans text-[11px] font-medium text-[var(--hf-text-muted)] block">
                         Sample target role
                       </span>
-                      <h3 className="font-serif-display text-xl font-semibold text-[var(--hf-text)] mt-0.5">
+                      <h3 className="font-sans text-lg sm:text-xl font-semibold text-[var(--hf-text)] mt-0.5">
                         {activeBenchmark.roleTitle}
                       </h3>
                     </div>
-                    <div className="px-3 py-1 bg-[var(--hf-surface-secondary)] border-[1.5px] border-[var(--hf-ink-border)] rounded-sm font-mono text-base font-bold text-[var(--hf-text)]">
+                    <span className="px-3 py-1 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] font-mono text-sm font-bold text-[var(--hf-text)] tabular-nums">
                       {activeBenchmark.overallScore} / 100
-                    </div>
+                    </span>
                   </div>
 
                   <div className="space-y-4">
@@ -987,17 +957,17 @@ export default function Landing() {
                           <span className="font-semibold text-[var(--hf-text)]">
                             {pillar.code} <span className="text-[var(--hf-text-muted)] font-normal">({pillar.weight})</span>
                           </span>
-                          <span className="font-mono font-bold text-[var(--hf-cta)]">{pillar.score}%</span>
+                          <span className="font-mono font-semibold text-[var(--hf-cta)]">{pillar.score}%</span>
                         </div>
-                        <div className="w-full h-2 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-xs overflow-hidden">
+                        <div className="w-full h-1.5 bg-[var(--hf-surface-secondary)] rounded-full overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${pillar.score}%` }}
-                            transition={{ duration: 0.6, delay: i * 0.05 }}
-                            className="h-full bg-[var(--hf-text)]"
+                            transition={{ duration: 0.55, delay: i * 0.05 }}
+                            className="h-full rounded-full bg-[var(--hf-text)]"
                           />
                         </div>
-                        <p className="text-xs text-[var(--hf-text-secondary)] leading-snug">
+                        <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed">
                           {pillar.evidence}
                         </p>
                       </div>
@@ -1005,64 +975,64 @@ export default function Landing() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[var(--hf-border)] flex items-start gap-2 text-[11px] text-[var(--hf-text-muted)]">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                  <span>Scores show transparent weighting across skills, metrics, seniority, and formatting so you know what to edit next.</span>
+                <div className="pt-4 border-t border-[var(--hf-border)] flex items-start gap-2 text-xs text-[var(--hf-text-muted)]">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[var(--hf-cta)]" />
+                  <span>Scores use fixed category weights across skills, metrics, seniority, and formatting so you always know what to edit next.</span>
                 </div>
               </div>
 
               {/* Right 7 Cols: Before/After Bullet Rewrite + Keyword Summary */}
-              <div className="lg:col-span-7 space-y-6 flex flex-col justify-between">
-                <div className="hf-card p-6 space-y-4">
+              <div className="lg:col-span-7 p-6 sm:p-8 space-y-7 flex flex-col justify-between bg-[var(--hf-bg)]/35">
+                <div className="space-y-5">
                   <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-border)]">
                     <span className="font-sans text-xs font-semibold text-[var(--hf-cta)]">
-                      Before &amp; After Bullet Rewrite
+                      Before &amp; after bullet rewrite
                     </span>
-                    <span className="font-sans text-[11px] font-medium text-[var(--hf-text-muted)]">XYZ Clarity Framework</span>
+                    <span className="font-sans text-xs text-[var(--hf-text-muted)]">XYZ Clarity Framework</span>
                   </div>
 
-                  {/* Before Draft */}
-                  <div className="p-4 bg-[var(--hf-error-bg)] border border-[var(--hf-error)] rounded-sm space-y-1.5">
+                  {/* Before Draft — Editorial Left Accent */}
+                  <div className="border-l-2 border-[var(--hf-error)]/60 pl-4 py-1 space-y-1">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-semibold text-[var(--hf-error)] flex items-center gap-1">
-                        <X className="w-3.5 h-3.5" /> Before (vague)
+                        <X className="w-3.5 h-3.5" /> Before · Vague responsibility
                       </span>
-                      <span className="text-[11px] text-[var(--hf-error)]">Missing impact</span>
+                      <span className="text-[11px] text-[var(--hf-text-muted)]">No measurable scope</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] line-through">
+                    <p className="text-xs sm:text-sm text-[var(--hf-text-muted)] line-through">
                       &ldquo;{activeBenchmark.beforeBullet}&rdquo;
                     </p>
                   </div>
 
-                  {/* After Revision */}
-                  <div className="p-4 bg-[var(--hf-surface-secondary)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[3px_3px_0px_var(--hf-shadow-color)] rounded-sm space-y-3">
+                  {/* After Revision — Elevated Clean Surface */}
+                  <div className="p-5 rounded-xl bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs space-y-3.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[var(--hf-success)] flex items-center gap-1">
-                        <Check className="w-3.5 h-3.5" /> After (clear &amp; measurable)
+                      <span className="font-semibold text-[var(--hf-success)] flex items-center gap-1.5">
+                        <Check className="w-3.5 h-3.5" /> After · Clear &amp; measurable
                       </span>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 bg-[var(--hf-mint)] text-[var(--hf-success)] border border-[var(--hf-success)] rounded-sm">
+                      <span className="hf-badge hf-badge-teal">
                         Quantified result
                       </span>
                     </div>
-                    <p className="font-serif-display text-base sm:text-lg text-[var(--hf-text)] leading-snug">
+                    <p className="font-sans text-base sm:text-[17px] font-medium text-[var(--hf-text)] leading-relaxed">
                       &ldquo;{activeBenchmark.afterBullet}&rdquo;
                     </p>
-                    <div className="flex flex-wrap gap-2 pt-1 text-xs">
-                      <span className="px-2.5 py-0.5 bg-[var(--hf-surface)] border border-[var(--hf-ink-border)] rounded-sm">
-                        <strong>Verb:</strong> {activeBenchmark.verbTag}
+                    <div className="flex flex-wrap gap-2 pt-0.5 text-xs">
+                      <span className="px-3 py-1 bg-[var(--hf-surface-secondary)] rounded-full text-[var(--hf-text-secondary)]">
+                        <strong className="text-[var(--hf-text)]">Verb:</strong> {activeBenchmark.verbTag}
                       </span>
-                      <span className="px-2.5 py-0.5 bg-[var(--hf-surface)] border border-[var(--hf-ink-border)] rounded-sm">
-                        <strong>Scope:</strong> {activeBenchmark.scopeTag}
+                      <span className="px-3 py-1 bg-[var(--hf-surface-secondary)] rounded-full text-[var(--hf-text-secondary)]">
+                        <strong className="text-[var(--hf-text)]">Scope:</strong> {activeBenchmark.scopeTag}
                       </span>
-                      <span className="px-2.5 py-0.5 bg-[var(--hf-mint)] border border-[var(--hf-success)] text-[var(--hf-success)] font-semibold rounded-sm">
+                      <span className="px-3 py-1 bg-[var(--hf-mint)] text-[var(--hf-success)] font-semibold rounded-full">
                         <strong>Impact:</strong> {activeBenchmark.metricTag}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Keyword Match Summary */}
-                <div className="hf-card p-5 space-y-3">
+                {/* Keyword Match Summary — Open Hairline Footer */}
+                <div className="pt-5 border-t border-[var(--hf-border)] space-y-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-[var(--hf-text)]">Keywords check ({activeBenchmark.label})</span>
                     <span className="text-[var(--hf-text-muted)]">
@@ -1071,12 +1041,12 @@ export default function Landing() {
                   </div>
                   <div className="flex flex-wrap gap-1.5 text-xs">
                     {activeBenchmark.matchedKeywords.map((kw) => (
-                      <span key={kw} className="inline-flex items-center gap-1 px-2.5 py-1 bg-[var(--hf-surface-secondary)] text-[var(--hf-text)] border border-[var(--hf-ink-border)] font-medium rounded-sm">
+                      <span key={kw} className="inline-flex items-center gap-1.5 px-3 py-1 bg-[var(--hf-surface)] text-[var(--hf-text)] border border-[var(--hf-border)] font-medium rounded-full">
                         <Check className="w-3 h-3 text-[var(--hf-success)]" /> {kw}
                       </span>
                     ))}
                     {activeBenchmark.missingKeywords.map((kw) => (
-                      <span key={kw} className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-500/15 text-[var(--hf-cta)] border border-[var(--hf-cta)] font-semibold rounded-sm">
+                      <span key={kw} className="inline-flex items-center gap-1 px-3 py-1 bg-[var(--hf-cta)]/10 text-[var(--hf-cta)] border border-[var(--hf-cta)]/25 font-semibold rounded-full">
                         + {kw}
                       </span>
                     ))}
@@ -1086,23 +1056,23 @@ export default function Landing() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Practical Comparison Table */}
-          <FadeInSection className="pt-4">
-            <div className="hf-card overflow-hidden">
-              <div className="px-4 sm:px-5 py-3.5 bg-[var(--hf-surface-secondary)] border-b-[1.5px] border-[var(--hf-ink-border)] flex items-center justify-between gap-2">
-                <span className="font-sans text-xs font-semibold text-[var(--hf-text)]">
+          {/* Practical Comparison Table — Clean Minimalist Ledger */}
+          <FadeInSection className="pt-2">
+            <div className="rounded-2xl border border-[var(--hf-border)] bg-[var(--hf-surface)] overflow-hidden">
+              <div className="px-5 sm:px-6 py-4 border-b border-[var(--hf-border)] flex items-center justify-between gap-2">
+                <span className="font-sans text-sm font-semibold text-[var(--hf-text)]">
                   Why structured checks beat generic AI chat
                 </span>
-                <span className="text-[11px] text-[var(--hf-cta)] font-mono font-semibold sm:hidden shrink-0">Swipe →</span>
+                <span className="text-[11px] text-[var(--hf-cta)] font-medium sm:hidden shrink-0">Swipe →</span>
                 <span className="text-xs text-[var(--hf-text-muted)] hidden sm:inline">Side-by-side comparison</span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[540px] text-left border-collapse text-xs sm:text-sm">
                   <thead>
-                    <tr className="border-b-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-bg)]">
-                      <th className="p-3.5 font-semibold text-[var(--hf-text)]">Area</th>
-                      <th className="p-3.5 font-semibold text-[var(--hf-text-muted)]">Generic Chatbots</th>
-                      <th className="p-3.5 font-semibold text-[var(--hf-cta)]">AI HireFlow</th>
+                    <tr className="border-b border-[var(--hf-border)] bg-[var(--hf-surface-secondary)]/50">
+                      <th className="py-3.5 px-5 sm:px-6 font-semibold text-[var(--hf-text-secondary)]">Capability</th>
+                      <th className="py-3.5 px-5 sm:px-6 font-semibold text-[var(--hf-text-muted)]">Generic Chatbots</th>
+                      <th className="py-3.5 px-5 sm:px-6 font-semibold text-[var(--hf-cta)]">AI HireFlow</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--hf-border)]">
@@ -1112,12 +1082,14 @@ export default function Landing() {
                       ['Job Matching', 'Copy-pasting links across 10 tabs', 'Live job search scored directly against your saved resume'],
                       ['Interview Practice', 'Unstructured Q&A chat', '100-point STAR feedback with role-specific example answers'],
                     ].map(([dim, gen, hf]) => (
-                      <tr key={dim} className="hover:bg-[var(--hf-surface-secondary)]/40 transition-colors">
-                        <td className="p-3.5 font-semibold text-[var(--hf-text)]">{dim}</td>
-                        <td className="p-3.5 text-[var(--hf-text-muted)]">{gen}</td>
-                        <td className="p-3.5 font-medium text-[var(--hf-text)] flex items-center gap-2">
-                          <Check className="w-4 h-4 text-[var(--hf-success)] shrink-0" />
-                          <span>{hf}</span>
+                      <tr key={dim} className="hover:bg-[var(--hf-surface-secondary)]/35 transition-colors">
+                        <td className="py-4 px-5 sm:px-6 font-semibold text-[var(--hf-text)]">{dim}</td>
+                        <td className="py-4 px-5 sm:px-6 text-[var(--hf-text-muted)]">{gen}</td>
+                        <td className="py-4 px-5 sm:px-6 font-medium text-[var(--hf-text)]">
+                          <span className="inline-flex items-center gap-2">
+                            <Check className="w-4 h-4 text-[var(--hf-success)] shrink-0" />
+                            <span>{hf}</span>
+                          </span>
                         </td>
                       </tr>
                     ))}
@@ -1132,36 +1104,36 @@ export default function Landing() {
       {/* ========================================================================= */}
       {/* 4. PRICING (EXACT TIERS, PRICES, AND LIMITS PRESERVED)                    */}
       {/* ========================================================================= */}
-      <section id="pricing" className="py-20 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface)]">
+      <section id="pricing" className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)]">
         <div className="max-w-6xl mx-auto">
-          <FadeInSection className="max-w-2xl mb-12">
+          <FadeInSection className="max-w-2xl mb-14">
             <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
               Pricing
             </span>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-normal tracking-tight text-[var(--hf-text)]">
-              Simple pricing that starts free.
+            <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
+              Simple pricing that <em className="text-[var(--hf-cta)]">starts free.</em>
             </h2>
             <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] mt-2 leading-relaxed">
               Every account starts with 150 daily renewing free credits. Upgrade only when you want higher volume.
             </p>
           </FadeInSection>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {/* Free Plan */}
             <FadeInSection delay={0.05}>
-              <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between space-y-6">
+              <div className="p-7 rounded-2xl border border-[var(--hf-border)] bg-[var(--hf-surface)]/75 h-full flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-border)]">
-                    <h3 className="font-serif-display text-2xl font-semibold text-[var(--hf-text)]">{SUBSCRIPTION_PLANS.free.name}</h3>
-                    <span className="hf-badge">Free</span>
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-sans text-xl font-bold text-[var(--hf-text)]">{SUBSCRIPTION_PLANS.free.name}</h3>
+                    <span className="hf-badge">Free forever</span>
                   </div>
                   <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">{SUBSCRIPTION_PLANS.free.tagline}</p>
-                  <div className="pt-1 flex items-baseline gap-1">
-                    <span className="font-mono text-3xl font-bold text-[var(--hf-text)] tabular-nums">{SUBSCRIPTION_PLANS.free.priceFormatted.INR}</span>
+                  <div className="pt-1 flex items-baseline gap-1.5">
+                    <span className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-[var(--hf-text)] tabular-nums">{SUBSCRIPTION_PLANS.free.priceFormatted.INR}</span>
                     <span className="text-xs text-[var(--hf-text-muted)]">{SUBSCRIPTION_PLANS.free.period}</span>
                   </div>
 
-                  <div className="pt-4 border-t border-[var(--hf-border)] space-y-2.5">
+                  <div className="pt-5 border-t border-[var(--hf-border)] space-y-3">
                     {SUBSCRIPTION_PLANS.free.bulletFeatures.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--hf-text-secondary)]">
                         <Check className="w-4 h-4 text-[var(--hf-success)] shrink-0 mt-0.5" />
@@ -1174,28 +1146,28 @@ export default function Landing() {
                 <button
                   type="button"
                   onClick={() => handlePlanAction('free')}
-                  className="hf-btn-secondary w-full min-h-[44px]"
+                  className="hf-btn-secondary w-full min-h-[46px] rounded-xl"
                 >
                   {user ? 'Open workspace' : 'Start free'}
                 </button>
-              </SpotlightCard>
+              </div>
             </FadeInSection>
 
-            {/* Pro Plan */}
+            {/* Pro Plan — Featured Elevation */}
             <FadeInSection delay={0.1}>
-              <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between space-y-6 bg-[var(--hf-surface-secondary)]/50">
+              <div className="relative p-7 rounded-2xl border border-[var(--hf-cta)]/40 ring-1 ring-[var(--hf-cta)]/20 bg-[var(--hf-surface)] shadow-[var(--hf-shadow-ink-lg)] h-full flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-ink-border)]">
-                    <h3 className="font-serif-display text-2xl font-semibold text-[var(--hf-text)]">{SUBSCRIPTION_PLANS.pro.name}</h3>
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-sans text-xl font-bold text-[var(--hf-text)]">{SUBSCRIPTION_PLANS.pro.name}</h3>
                     <span className="hf-badge hf-badge-cta">{SUBSCRIPTION_PLANS.pro.badge}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">{SUBSCRIPTION_PLANS.pro.tagline}</p>
-                  <div className="pt-1 flex items-baseline gap-1">
-                    <span className="font-mono text-3xl font-bold text-[var(--hf-text)] tabular-nums">{SUBSCRIPTION_PLANS.pro.priceFormatted.INR}</span>
+                  <div className="pt-1 flex items-baseline gap-1.5">
+                    <span className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-[var(--hf-text)] tabular-nums">{SUBSCRIPTION_PLANS.pro.priceFormatted.INR}</span>
                     <span className="text-xs text-[var(--hf-text-muted)]">{SUBSCRIPTION_PLANS.pro.period}</span>
                   </div>
 
-                  <div className="pt-4 border-t border-[var(--hf-ink-border)] space-y-2.5">
+                  <div className="pt-5 border-t border-[var(--hf-border)] space-y-3">
                     {SUBSCRIPTION_PLANS.pro.bulletFeatures.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--hf-text)] font-medium">
                         <Check className="w-4 h-4 text-[var(--hf-cta)] shrink-0 mt-0.5" />
@@ -1208,29 +1180,29 @@ export default function Landing() {
                 <button
                   type="button"
                   onClick={() => handlePlanAction('pro')}
-                  className="hf-btn-primary w-full min-h-[44px] gap-1.5"
+                  className="hf-btn-primary w-full min-h-[46px] rounded-xl gap-1.5"
                 >
                   <span>Upgrade to Pro</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-              </SpotlightCard>
+              </div>
             </FadeInSection>
 
             {/* Premium Plan */}
             <FadeInSection delay={0.15}>
-              <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between space-y-6">
+              <div className="p-7 rounded-2xl border border-[var(--hf-border)] bg-[var(--hf-surface)]/75 h-full flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-border)]">
-                    <h3 className="font-serif-display text-2xl font-semibold text-[var(--hf-text)]">{SUBSCRIPTION_PLANS.premium.name}</h3>
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-sans text-xl font-bold text-[var(--hf-text)]">{SUBSCRIPTION_PLANS.premium.name}</h3>
                     <span className="hf-badge">All-Access</span>
                   </div>
                   <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">{SUBSCRIPTION_PLANS.premium.tagline}</p>
-                  <div className="pt-1 flex items-baseline gap-1">
-                    <span className="font-mono text-3xl font-bold text-[var(--hf-text)] tabular-nums">{SUBSCRIPTION_PLANS.premium.priceFormatted.INR}</span>
+                  <div className="pt-1 flex items-baseline gap-1.5">
+                    <span className="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-[var(--hf-text)] tabular-nums">{SUBSCRIPTION_PLANS.premium.priceFormatted.INR}</span>
                     <span className="text-xs text-[var(--hf-text-muted)]">{SUBSCRIPTION_PLANS.premium.period}</span>
                   </div>
 
-                  <div className="pt-4 border-t border-[var(--hf-border)] space-y-2.5">
+                  <div className="pt-5 border-t border-[var(--hf-border)] space-y-3">
                     {SUBSCRIPTION_PLANS.premium.bulletFeatures.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--hf-text-secondary)]">
                         <Check className="w-4 h-4 text-[var(--hf-success)] shrink-0 mt-0.5" />
@@ -1243,100 +1215,99 @@ export default function Landing() {
                 <button
                   type="button"
                   onClick={() => handlePlanAction('premium')}
-                  className="hf-btn-secondary w-full min-h-[44px]"
+                  className="hf-btn-secondary w-full min-h-[46px] rounded-xl"
                 >
                   Upgrade to Premium
                 </button>
-              </SpotlightCard>
+              </div>
             </FadeInSection>
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 5. FAQ ACCORDION                                                          */}
+      {/* 5. OPEN HAIRLINE FAQ ACCORDION (NO STACKED BOXES)                         */}
       {/* ========================================================================= */}
-      <section id="faq" className="py-20 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)]">
+      <section id="faq" className="py-24 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)] bg-[var(--hf-surface)]/40">
         <div className="max-w-3xl mx-auto">
-          <FadeInSection className="mb-12">
+          <FadeInSection className="mb-10">
             <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
               Common questions
             </span>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-normal tracking-tight text-[var(--hf-text)]">
-              Frequently asked questions.
+            <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
+              Frequently asked questions
             </h2>
           </FadeInSection>
 
-          <div className="space-y-3.5">
-            {faqItems.map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
-              return (
-                <FadeInSection key={idx} delay={idx * 0.04}>
-                  <div className="hf-card overflow-hidden">
+          <FadeInSection>
+            <div className="divide-y divide-[var(--hf-border)] border-y border-[var(--hf-border)]">
+              {faqItems.map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div key={idx} className="py-1">
                     <button
                       type="button"
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="w-full min-h-[52px] p-4 sm:p-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                      className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
                       aria-expanded={isOpen}
                     >
-                      <span className="font-serif-display text-base sm:text-lg font-semibold text-[var(--hf-text)]">
+                      <span className="font-sans text-base sm:text-[17px] font-semibold text-[var(--hf-text)] group-hover:text-[var(--hf-cta)] transition-colors">
                         {faq.q}
                       </span>
-                      <ChevronDown className={`w-4 h-4 text-[var(--hf-text)] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[var(--hf-cta)]' : ''}`} />
+                      <ChevronDown className={`w-4 h-4 text-[var(--hf-text-secondary)] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[var(--hf-cta)]' : ''}`} />
                     </button>
 
                     <div
-                      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                        }`}
+                      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0">
-                          <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed border-t border-[var(--hf-border)] pt-3">
-                            {faq.a}
-                          </p>
-                        </div>
+                        <p className="pb-5 text-sm text-[var(--hf-text-secondary)] leading-relaxed max-w-2xl">
+                          {faq.a}
+                        </p>
                       </div>
                     </div>
                   </div>
-                </FadeInSection>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </FadeInSection>
         </div>
       </section>
 
       {/* ========================================================================= */}
       {/* 6. FINAL CONVERSION CTA                                                   */}
       {/* ========================================================================= */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8 text-center bg-[var(--hf-surface)] overflow-hidden">
+      <section className="relative py-26 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask"
           aria-hidden="true"
         />
         <div className="hf-ambient-orb" aria-hidden="true" />
-        <FadeInSection className="relative z-10 max-w-2xl mx-auto space-y-5">
-          <span className="inline-block font-sans text-xs font-semibold px-3 py-1 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm text-[var(--hf-text)]">
+        <FadeInSection className="relative z-10 max-w-2xl mx-auto space-y-6">
+          <span className="hf-badge">
             Free to start · 150 credits daily
           </span>
-          <h2 className="font-serif-display text-3xl sm:text-5xl font-normal tracking-tight text-[var(--hf-text)]">
-            Ready to tighten your resume?
+          <h2 className="font-serif-display text-3xl sm:text-5xl tracking-tight text-[var(--hf-text)] leading-[1.1]">
+            Ready to tighten your <em className="text-[var(--hf-cta)]">resume?</em>
           </h2>
           <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] leading-relaxed max-w-lg mx-auto">
             Upload your resume to see your 4-part ATS breakdown, rewrite weak bullet points, and match with live roles.
           </p>
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               type="button"
               onClick={handleLaunch}
               disabled={isLaunching}
-              className="hf-btn-primary min-h-[46px] px-7 w-full sm:w-auto gap-2 disabled:opacity-60"
+              className="hf-btn-primary min-h-[48px] px-7 w-full sm:w-auto gap-2 rounded-full disabled:opacity-60"
             >
               <span>{isLaunching ? 'Signing in...' : 'Analyze my resume free'}</span>
               {!isLaunching && <ArrowRight className="w-4 h-4" />}
             </button>
             <Link
               to="/resume-analyzer"
-              className="hf-btn-secondary min-h-[46px] px-6 w-full sm:w-auto"
+              className="hf-btn-secondary min-h-[48px] px-6 w-full sm:w-auto rounded-full"
             >
               See how it works
             </Link>

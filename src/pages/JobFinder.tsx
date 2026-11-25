@@ -467,19 +467,19 @@ export default function JobFinder() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 font-sans">
       {/* Header */}
-      <div className="mb-8 pb-6 border-b-[1.5px] border-[var(--hf-ink-border)] font-sans">
+      <div className="mb-8 pb-6 border-b border-[var(--hf-border)] font-sans">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
           <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)]">
-            Job Discovery
+            Job discovery
           </span>
-          <div className="px-3 py-1.5 border-[1.5px] border-[var(--hf-ink-border)] rounded-sm bg-[var(--hf-surface)] shadow-[2px_2px_0px_var(--hf-shadow-color)] flex items-center gap-2 text-xs text-[var(--hf-text)]">
-            <span className="w-2 h-2 bg-[var(--hf-success)]" />
-            <span className="font-mono font-bold tabular-nums">
+          <div className="px-3.5 py-1.5 border border-[var(--hf-border)] rounded-full bg-[var(--hf-surface)] shadow-2xs flex items-center gap-2 text-xs text-[var(--hf-text)]">
+            <span className="w-2 h-2 rounded-full bg-[var(--hf-success)]" />
+            <span className="font-mono font-semibold tabular-nums">
               {formatCreditAvailability(creditWallet?.balance, creditCosts?.jobMatchAnalysis ?? 20, 'searches')}
             </span>
           </div>
         </div>
-        <h1 className="font-serif-display text-3xl sm:text-4xl font-normal text-[var(--hf-text)] tracking-tight mb-1.5">Job finder</h1>
+        <h1 className="font-serif-display text-3xl sm:text-4xl text-[var(--hf-text)] tracking-tight mb-1.5">Job finder</h1>
         <p className="text-sm text-[var(--hf-text-secondary)] max-w-2xl">
           Discover verified job vacancies from live external sources with AI-powered candidate compatibility matching.
         </p>
@@ -508,7 +508,7 @@ export default function JobFinder() {
                 id="job-role-input"
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
-                className="w-full min-h-[44px] pl-10 pr-10 py-2.5 bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] rounded-sm text-sm text-[var(--hf-text)] placeholder:text-[var(--hf-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--hf-cta)] transition-all"
+                className="w-full min-h-[44px] pl-10 pr-10 py-2.5 hf-input text-sm placeholder:text-[var(--hf-text-muted)]"
                 placeholder="e.g. AI Product Intern at Mumbai, Software Engineer"
                 aria-label="Job Role or Title"
               />
@@ -517,7 +517,7 @@ export default function JobFinder() {
                 <button
                   type="button"
                   onClick={() => handleQueryChange('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] p-1 text-[var(--hf-text-muted)] hover:text-[var(--hf-text)] rounded-sm transition-colors cursor-pointer flex items-center justify-center"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] p-1 text-[var(--hf-text-muted)] hover:text-[var(--hf-text)] rounded-full transition-colors cursor-pointer flex items-center justify-center"
                   aria-label="Clear job role"
                 >
                   <X className="w-4 h-4" />
@@ -546,7 +546,7 @@ export default function JobFinder() {
                 id="job-location-input"
                 value={location}
                 onChange={(e) => handleLocationChange(e.target.value)}
-                className="w-full min-h-[44px] pl-10 pr-10 py-2.5 bg-[var(--hf-surface)] border-[1.5px] border-[var(--hf-ink-border)] rounded-sm text-sm text-[var(--hf-text)] placeholder:text-[var(--hf-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--hf-cta)] transition-all"
+                className="w-full min-h-[44px] pl-10 pr-10 py-2.5 hf-input text-sm placeholder:text-[var(--hf-text-muted)]"
                 placeholder="e.g. Remote or Worldwide"
                 aria-label="Job Location or Remote"
               />
@@ -555,7 +555,7 @@ export default function JobFinder() {
                 <button
                   type="button"
                   onClick={() => handleLocationChange('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] p-1 text-[var(--hf-text-muted)] hover:text-[var(--hf-text)] rounded-sm transition-colors cursor-pointer flex items-center justify-center"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] p-1 text-[var(--hf-text-muted)] hover:text-[var(--hf-text)] rounded-full transition-colors cursor-pointer flex items-center justify-center"
                   aria-label="Clear location"
                 >
                   <X className="w-4 h-4" />
@@ -605,7 +605,7 @@ export default function JobFinder() {
               <button
                 key={chip}
                 onClick={() => handlePopularSearch(chip)}
-                className="min-h-[34px] px-3 py-1 bg-[var(--hf-surface-secondary)] hover:bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] border border-[var(--hf-ink-border)] rounded-sm text-xs font-medium transition-all cursor-pointer flex items-center shadow-[1px_1px_0px_var(--hf-shadow-color)] hover:-translate-y-0.5"
+                className="min-h-[32px] px-3.5 py-1 bg-[var(--hf-surface-secondary)] hover:bg-[var(--hf-surface)] text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] border border-[var(--hf-border)] hover:border-[var(--hf-border-hover)] rounded-full text-xs font-medium transition-all cursor-pointer flex items-center"
               >
                 {chip}
               </button>
@@ -726,7 +726,7 @@ export default function JobFinder() {
             {currentActiveJob && (
               <div className="mb-6 p-4 sm:p-5 hf-card flex flex-col md:flex-row md:items-center justify-between gap-4 font-sans">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] flex items-center justify-center text-[var(--hf-teal)] shrink-0 mt-0.5 shadow-[2px_2px_0px_var(--hf-shadow-color)]">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--hf-surface-secondary)] flex items-center justify-center text-[var(--hf-teal)] shrink-0 mt-0.5">
                     <Target className="w-5 h-5 text-[var(--hf-teal)]" />
                   </div>
                   <div>
@@ -739,15 +739,15 @@ export default function JobFinder() {
                         Selected for analysis and application actions
                       </span>
                       {currentActiveJob.relevanceLabel && (
-                        <span className={`px-2 py-0.5 rounded-sm text-[11px] font-semibold border ${currentActiveJob.relevanceLabel.toLowerCase().includes('exact')
-                            ? 'bg-[var(--hf-mint)]/30 text-[var(--hf-success)] border-[var(--hf-success)]'
-                            : 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/40'
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${currentActiveJob.relevanceLabel.toLowerCase().includes('exact')
+                            ? 'bg-[var(--hf-mint)] text-[var(--hf-success)] border-[var(--hf-success)]/30'
+                            : 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/30'
                           }`}>
                           {currentActiveJob.relevanceLabel}
                         </span>
                       )}
                       {currentActiveJob.provider && (
-                        <span className="px-2 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] rounded-sm text-[11px] font-medium text-[var(--hf-text-secondary)]">
+                        <span className="px-2.5 py-0.5 bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] rounded-full text-[11px] font-medium text-[var(--hf-text-secondary)]">
                           {currentActiveJob.provider}
                         </span>
                       )}
@@ -961,37 +961,31 @@ export default function JobFinder() {
       </div>
 
       {!hasSearched && (
-        <div className="py-16 text-center">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
-            <FadeInSection delay={0.04}>
-              <SpotlightCard className="p-6 text-left h-full">
-                <div className="w-10 h-10 bg-[var(--hf-surface-secondary)] rounded-sm flex items-center justify-center mb-3 border border-[var(--hf-ink-border)] text-[var(--hf-teal)] shadow-[2px_2px_0px_var(--hf-shadow-color)]">
-                  <TargetIcon className="w-5 h-5" />
-                </div>
-                <h4 className="font-serif-display text-lg font-semibold text-[var(--hf-text)] mb-1">Live job feeds</h4>
-                <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed">Open roles pulled from verified external portals and employer job boards.</p>
-              </SpotlightCard>
-            </FadeInSection>
-            <FadeInSection delay={0.1}>
-              <SpotlightCard className="p-6 text-left h-full">
-                <div className="w-10 h-10 bg-[var(--hf-surface-secondary)] rounded-sm flex items-center justify-center mb-3 border border-[var(--hf-ink-border)] text-[var(--hf-cta)] shadow-[2px_2px_0px_var(--hf-shadow-color)]">
-                  <Zap className="w-5 h-5" />
-                </div>
-                <h4 className="font-serif-display text-lg font-semibold text-[var(--hf-text)] mb-1">Real-time matching</h4>
-                <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed">Direct comparison against your latest analyzed resume skills and profile.</p>
-              </SpotlightCard>
-            </FadeInSection>
-            <FadeInSection delay={0.16}>
-              <SpotlightCard className="p-6 text-left h-full">
-                <div className="w-10 h-10 bg-[var(--hf-surface-secondary)] rounded-sm flex items-center justify-center mb-3 border border-[var(--hf-ink-border)] text-[var(--hf-teal)] shadow-[2px_2px_0px_var(--hf-shadow-color)]">
-                  <Building2 className="w-5 h-5" />
-                </div>
-                <h4 className="font-serif-display text-lg font-semibold text-[var(--hf-text)] mb-1">One-click tracking</h4>
-                <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed">Save openings to your job tracker pipeline and trigger tailored interview prep.</p>
-              </SpotlightCard>
-            </FadeInSection>
+        <FadeInSection className="py-12">
+          <div className="hf-card overflow-hidden grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--hf-border)] max-w-4xl mx-auto">
+            <div className="p-6 text-left space-y-2.5">
+              <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] rounded-xl flex items-center justify-center text-[var(--hf-teal)]">
+                <TargetIcon className="w-4 h-4" />
+              </div>
+              <h4 className="font-sans text-sm font-semibold text-[var(--hf-text)]">Live job feeds</h4>
+              <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed">Open roles pulled from verified external portals and employer job boards.</p>
+            </div>
+            <div className="p-6 text-left space-y-2.5">
+              <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] rounded-xl flex items-center justify-center text-[var(--hf-cta)]">
+                <Zap className="w-4 h-4" />
+              </div>
+              <h4 className="font-sans text-sm font-semibold text-[var(--hf-text)]">Real-time matching</h4>
+              <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed">Direct comparison against your latest analyzed resume skills and profile.</p>
+            </div>
+            <div className="p-6 text-left space-y-2.5">
+              <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] rounded-xl flex items-center justify-center text-[var(--hf-teal)]">
+                <Building2 className="w-4 h-4" />
+              </div>
+              <h4 className="font-sans text-sm font-semibold text-[var(--hf-text)]">One-click tracking</h4>
+              <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed">Save openings to your job tracker pipeline and trigger tailored interview prep.</p>
+            </div>
           </div>
-        </div>
+        </FadeInSection>
       )}
     </div>
   );
@@ -1062,7 +1056,7 @@ function JobListingCard({
       {/* 1. Opportunity Header (Company & Top-Level Match Signals) */}
       <div className="flex items-start justify-between gap-3 mb-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-sm bg-[var(--hf-surface-secondary)] border border-[var(--hf-ink-border)] flex items-center justify-center text-[var(--hf-teal)] shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-[var(--hf-surface-secondary)] flex items-center justify-center text-[var(--hf-teal)] shrink-0">
             <Building2 className="w-4 h-4" />
           </div>
           <p className="text-xs font-semibold font-sans text-[var(--hf-text-secondary)] truncate">

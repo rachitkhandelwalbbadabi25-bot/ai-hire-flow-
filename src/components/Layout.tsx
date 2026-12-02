@@ -8,6 +8,7 @@ import { usePlan } from '../context/PlanContext';
 
 const UpgradeModal = lazy(() => import('./UpgradeModal'));
 const OnboardingTour = lazy(() => import('./OnboardingTour'));
+const ThreeAmbientBackground = lazy(() => import('./three/ThreeAmbientBackground'));
 
 interface LayoutProps {
   user: User | null;
@@ -45,7 +46,10 @@ export default function Layout({ user, children }: LayoutProps) {
   const showAppSidebar = !isPublicRoute;
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip bg-[var(--hf-bg)] selection:bg-[var(--hf-cta)] selection:text-white text-[var(--hf-text)] transition-colors duration-150">
+    <div className="relative min-h-screen flex flex-col overflow-x-clip bg-transparent selection:bg-[var(--hf-cta)] selection:text-white text-[var(--hf-text)] transition-colors duration-150">
+      <Suspense fallback={null}>
+        <ThreeAmbientBackground />
+      </Suspense>
       <Navbar user={user} />
       {isUpgradeModalOpen && (
         <Suspense fallback={null}>
@@ -57,7 +61,7 @@ export default function Layout({ user, children }: LayoutProps) {
           <OnboardingTour />
         </Suspense>
       )}
-      <main className={showAppSidebar ? "flex-1 pt-20 sm:pt-22 pb-28 md:pb-12 lg:ml-60 transition-all min-w-0" : "flex-1 min-w-0"}>
+      <main className={showAppSidebar ? "relative z-10 flex-1 pt-20 sm:pt-22 pb-28 md:pb-12 lg:ml-60 transition-all min-w-0" : "relative z-10 flex-1 min-w-0"}>
         <motion.div
           key={location.pathname}
           initial={{ opacity: 0, y: 8 }}
@@ -69,7 +73,7 @@ export default function Layout({ user, children }: LayoutProps) {
       </main>
 
       {isPublicRoute ? (
-        <footer className="border-t border-[var(--hf-border)] bg-[var(--hf-surface)] transition-colors">
+        <footer className="relative z-10 border-t border-[var(--hf-border)] bg-[var(--hf-surface)]/85 backdrop-blur-md transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--hf-border)]">
               {/* Brand Column */}
@@ -160,7 +164,7 @@ export default function Layout({ user, children }: LayoutProps) {
           </div>
         </footer>
       ) : (
-        <footer className="py-4 border-t border-[var(--hf-border)] bg-[var(--hf-bg)] mb-16 safe-area-pb md:mb-0 lg:ml-60 transition-colors">
+        <footer className="relative z-10 py-4 border-t border-[var(--hf-border)] bg-[var(--hf-bg)]/80 backdrop-blur-md mb-16 safe-area-pb md:mb-0 lg:ml-60 transition-colors">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--hf-text-muted)]">
             <span>© {new Date().getFullYear()} AI HireFlow</span>
             <div className="flex items-center gap-5">

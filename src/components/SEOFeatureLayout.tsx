@@ -1,9 +1,12 @@
-import React, { ReactNode, useState, useMemo } from 'react';
+import React, { ReactNode, useState, useMemo, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { LucideIcon, ArrowRight, ArrowUpRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import SEOHead from './SEOHead';
 import { FadeInSection } from './AnimatedPrimitives';
+
+const ThreeHeroConstellation = lazy(() => import('./three/ThreeHeroConstellation'));
+const ThreeWaveBanner = lazy(() => import('./three/ThreeWaveBanner'));
 
 export interface SEOFeatureStep {
   step: string;
@@ -214,6 +217,9 @@ export default function SEOFeatureLayout({
           aria-hidden="true"
         />
         <div className="hf-ambient-orb" aria-hidden="true" />
+        <Suspense fallback={null}>
+          <ThreeHeroConstellation className="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[460px] opacity-45" />
+        </Suspense>
 
         <div className="relative z-10 max-w-6xl mx-auto">
           {/* Semantic Breadcrumb Navigation */}
@@ -485,6 +491,9 @@ export default function SEOFeatureLayout({
           aria-hidden="true"
         />
         <div className="hf-ambient-orb" aria-hidden="true" />
+        <Suspense fallback={null}>
+          <ThreeWaveBanner className="absolute inset-x-0 bottom-0 h-[320px] opacity-80" />
+        </Suspense>
         <FadeInSection className="relative z-10 max-w-2xl mx-auto space-y-5">
           <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
             {finalCtaTitle}

@@ -24,6 +24,7 @@ export default defineConfig(() => {
           manualChunks(id) {
             const normalized = id.replace(/\\/g, '/');
             if (normalized.includes('/node_modules/')) {
+              if (normalized.includes('/node_modules/three/')) return 'vendor-three';
               if (normalized.includes('/node_modules/pdfjs-dist/')) return 'vendor-pdf';
               if (normalized.includes('/node_modules/clsx/') || normalized.includes('/node_modules/tailwind-merge/')) return 'vendor-react';
               if (normalized.includes('/node_modules/recharts/') || normalized.includes('/node_modules/d3-') || normalized.includes('/node_modules/victory-vendor/')) return 'vendor-charts';

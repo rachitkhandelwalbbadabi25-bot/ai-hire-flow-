@@ -28,7 +28,6 @@ import {
 import { useState, useEffect, lazy, Suspense } from 'react';
 
 const ThreeHeroConstellation = lazy(() => import('../components/three/ThreeHeroConstellation'));
-const ThreeWaveBanner = lazy(() => import('../components/three/ThreeWaveBanner'));
 
 type HeroTabId = 'audit' | 'rewrite' | 'jobs' | 'pipeline';
 type RoleBenchmarkId = 'frontend' | 'backend' | 'ai' | 'product';
@@ -1291,9 +1290,6 @@ export default function Landing() {
           aria-hidden="true"
         />
         <div className="hf-ambient-orb" aria-hidden="true" />
-        <Suspense fallback={null}>
-          <ThreeWaveBanner className="absolute inset-x-0 bottom-0 h-[340px] opacity-85" />
-        </Suspense>
         <FadeInSection className="relative z-10 max-w-2xl mx-auto space-y-6">
           <span className="hf-badge">
             Free to start · 150 credits daily

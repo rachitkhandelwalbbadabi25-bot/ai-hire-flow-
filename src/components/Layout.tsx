@@ -2,9 +2,10 @@ import { User } from 'firebase/auth';
 import Navbar from './Navbar';
 import { motion } from 'motion/react';
 import { useLocation, Link } from 'react-router-dom';
-import { ReactNode, lazy, Suspense } from 'react';
+import { ReactNode, lazy, Suspense, useEffect } from 'react';
 import HireFlowLogo from './HireFlowLogo';
 import { usePlan } from '../context/PlanContext';
+import { prewarmWorkspaceRoutes } from '../lib/routePrefetch';
 
 const UpgradeModal = lazy(() => import('./UpgradeModal'));
 const OnboardingTour = lazy(() => import('./OnboardingTour'));
@@ -45,6 +46,10 @@ export default function Layout({ user, children }: LayoutProps) {
   const isPublicRoute = PUBLIC_SEO_ROUTES.includes(location.pathname);
   const showAppSidebar = !isPublicRoute;
 
+  useEffect(() => {
+    prewarmWorkspaceRoutes();
+  }, []);
+
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-clip bg-transparent selection:bg-[var(--hf-cta)] selection:text-white text-[var(--hf-text)] transition-colors duration-150">
       <Suspense fallback={null}>
@@ -64,9 +69,9 @@ export default function Layout({ user, children }: LayoutProps) {
       <main className={showAppSidebar ? "relative z-10 flex-1 pt-20 sm:pt-22 pb-28 md:pb-12 lg:ml-60 transition-all min-w-0" : "relative z-10 flex-1 min-w-0"}>
         <motion.div
           key={location.pathname}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.14, ease: 'easeOut' }}
         >
           {children}
         </motion.div>

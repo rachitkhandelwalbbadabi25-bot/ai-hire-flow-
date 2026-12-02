@@ -61,3 +61,30 @@ export function prefetchRoute(path: string): void {
     prefetchedRoutes.delete(path);
   });
 }
+
+let hasPrewarmed = false;
+export function prewarmWorkspaceRoutes(): void {
+  if (hasPrewarmed || typeof window === 'undefined') return;
+  hasPrewarmed = true;
+  const targets = [
+    '/dashboard',
+    '/analyzer',
+    '/finder',
+    '/jobs',
+    '/editor',
+    '/interview',
+    '/learning',
+    '/profile',
+    '/credits',
+  ];
+  const run = () => {
+    targets.forEach((p, i) => {
+      setTimeout(() => prefetchRoute(p), i * 120);
+    });
+  };
+  if ('requestIdleCallback' in window) {
+    (window as any).requestIdleCallback(run, { timeout: 2500 });
+  } else {
+    setTimeout(run, 1200);
+  }
+}

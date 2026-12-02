@@ -6,6 +6,40 @@ interface ThreeHeroConstellationProps {
   className?: string;
 }
 
+const NODE_VERTEX = `
+  attribute float aPhase;
+  uniform float uTime;
+  uniform float uPixelRatio;
+  varying float vPulse;
+
+  void main() {
+    vec3 pos = position;
+    float angle = uTime * 0.25 + aPhase;
+    float c = cos(angle * 0.15);
+    float s = sin(angle * 0.15);
+    pos.xz = mat2(c, -s, s, c) * pos.xz;
+    pos.y += sin(uTime * 0.9 + aPhase) * 0.18;
+
+    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+    gl_Position = projectionMatrix * mvPosition;
+    vPulse = 0.55 + 0.45 * sin(uTime * 1.4 + aPhase);
+    gl_PointSize = (4.2 + vPulse * 2.0) * uPixelRatio * (12.0 / max(1.0, -mvPosition.z));
+  }
+`;
+
+const NODE_FRAGMENT = `
+  uniform vec3 uColor;
+  uniform float uOpacity;
+  varying float vPulse;
+
+  void main() {
+    float d = length(gl_PointCoord - vec2(0.5));
+    if (d > 0.5) discard;
+    float glow = pow(1.0 - d * 2.0, 1.8);
+    gl_FragColor = vec4(uColor, glow * vPulse * uOpacity);
+  }
+`;
+
 export default function ThreeHeroConstellation({ className = '' }: ThreeHeroConstellationProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { theme } = useTheme();
@@ -17,8 +51,12 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     innerMat?: THREE.MeshBasicMaterial;
     ring1Mat?: THREE.MeshBasicMaterial;
     ring2Mat?: THREE.MeshBasicMaterial;
-    nodeMat?: THREE.PointsMaterial;
-    lineMat?: THREE.LineBasicMaterial;
+    nodeUniforms?: {
+      uTime: { value: number };
+      uPixelRatio: { value: number };
+      uColor: { value: THREE.Color };
+      uOpacity: { value: number };
+    };
   }>({});
 
   useEffect(() => {
@@ -30,7 +68,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     }
     if (m.innerMat) {
       m.innerMat.color.set(isDark ? '#34d399' : '#059669');
-      m.innerMat.opacity = isDark ? 0.18 : 0.12;
+      m.innerMat.opacity = isDark ? 0.2 : 0.13;
     }
     if (m.ring1Mat) {
       m.ring1Mat.color.set(isDark ? '#fbbf24' : '#c2410c');
@@ -40,13 +78,9 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
       m.ring2Mat.color.set(isDark ? '#34d399' : '#059669');
       m.ring2Mat.opacity = isDark ? 0.18 : 0.12;
     }
-    if (m.nodeMat) {
-      m.nodeMat.color.set(isDark ? '#fde68a' : '#c2410c');
-      m.nodeMat.opacity = isDark ? 0.85 : 0.65;
-    }
-    if (m.lineMat) {
-      m.lineMat.color.set(isDark ? '#f59e0b' : '#9a3412');
-      m.lineMat.opacity = isDark ? 0.18 : 0.11;
+    if (m.nodeUniforms) {
+      m.nodeUniforms.uColor.value.set(isDark ? '#fde68a' : '#c2410c');
+      m.nodeUniforms.uOpacity.value = isDark ? 0.92 : 0.7;
     }
   }, [theme]);
 
@@ -62,7 +96,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     try {
       renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: true,
+        antialias: false,
         powerPreference: 'high-performance',
       });
     } catch {
@@ -71,7 +105,8 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
 
     const width = container.clientWidth || 600;
     const height = container.clientHeight || 500;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const pr = Math.min(window.devicePixelRatio || 1, 1.5);
+    renderer.setPixelRatio(pr);
     renderer.setSize(width, height);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
@@ -79,7 +114,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, width / Math.max(1, height), 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(42, width / Math.max(1, height), 0.1, 60);
     camera.position.set(0, 0, 10.5);
 
     const rootGroup = new THREE.Group();
@@ -87,7 +122,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
 
     const isDark = themeRef.current === 'dark';
 
-    // 1. Outer Faceted Wireframe Core
+    // 1. Faceted Icosahedral Wireframe Core
     const coreGeo = new THREE.IcosahedronGeometry(2.35, 1);
     const coreMat = new THREE.MeshBasicMaterial({
       color: isDark ? '#f59e0b' : '#c2410c',
@@ -99,18 +134,18 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     rootGroup.add(coreMesh);
 
     // 2. Inner Counter-Rotating Octahedral Core
-    const innerGeo = new THREE.OctahedronGeometry(1.35, 0);
+    const innerGeo = new THREE.OctahedronGeometry(1.32, 0);
     const innerMat = new THREE.MeshBasicMaterial({
       color: isDark ? '#34d399' : '#059669',
       wireframe: true,
       transparent: true,
-      opacity: isDark ? 0.18 : 0.12,
+      opacity: isDark ? 0.2 : 0.13,
     });
     const innerMesh = new THREE.Mesh(innerGeo, innerMat);
     rootGroup.add(innerMesh);
 
-    // 3. Orbital Rings
-    const ring1Geo = new THREE.TorusGeometry(3.35, 0.014, 12, 96);
+    // 3. Tilted Orbital Rings
+    const ring1Geo = new THREE.TorusGeometry(3.35, 0.015, 8, 72);
     const ring1Mat = new THREE.MeshBasicMaterial({
       color: isDark ? '#fbbf24' : '#c2410c',
       transparent: true,
@@ -121,7 +156,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     ring1.rotation.y = Math.PI * 0.15;
     rootGroup.add(ring1);
 
-    const ring2Geo = new THREE.TorusGeometry(4.05, 0.011, 12, 96);
+    const ring2Geo = new THREE.TorusGeometry(4.0, 0.012, 8, 72);
     const ring2Mat = new THREE.MeshBasicMaterial({
       color: isDark ? '#34d399' : '#059669',
       transparent: true,
@@ -132,41 +167,43 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     ring2.rotation.z = Math.PI * 0.22;
     rootGroup.add(ring2);
 
-    // 4. Orbiting Constellation Nodes + Dynamic Proximity Edges
-    const nodeCount = 26;
+    // 4. GPU-animated Glowing Constellation Nodes (Zero CPU loop)
+    const nodeCount = 32;
     const nodePositions = new Float32Array(nodeCount * 3);
-    const nodeOrbitData = Array.from({ length: nodeCount }, (_, i) => ({
-      radius: 2.5 + (i % 5) * 0.42 + Math.random() * 0.35,
-      speed: (0.18 + Math.random() * 0.22) * (i % 2 === 0 ? 1 : -1),
-      angle: (i / nodeCount) * Math.PI * 2,
-      tilt: (Math.random() - 0.5) * 1.6,
-      yAmp: 0.45 + Math.random() * 0.7,
-    }));
+    const nodePhases = new Float32Array(nodeCount);
+    for (let i = 0; i < nodeCount; i++) {
+      const r = 2.6 + (i % 5) * 0.42;
+      const theta = (i / nodeCount) * Math.PI * 2;
+      const phi = Math.acos(2 * ((i * 0.6180339) % 1) - 1);
+      nodePositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      nodePositions[i * 3 + 1] = r * Math.cos(phi) * 0.75;
+      nodePositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      nodePhases[i] = i * 0.7;
+    }
 
     const nodesGeo = new THREE.BufferGeometry();
     nodesGeo.setAttribute('position', new THREE.BufferAttribute(nodePositions, 3));
-    const nodeMat = new THREE.PointsMaterial({
-      color: isDark ? '#fde68a' : '#c2410c',
-      size: 0.11,
+    nodesGeo.setAttribute('aPhase', new THREE.BufferAttribute(nodePhases, 1));
+
+    const nodeUniforms = {
+      uTime: { value: 0 },
+      uPixelRatio: { value: pr },
+      uColor: { value: new THREE.Color(isDark ? '#fde68a' : '#c2410c') },
+      uOpacity: { value: isDark ? 0.92 : 0.7 },
+    };
+
+    const nodeMat = new THREE.ShaderMaterial({
+      vertexShader: NODE_VERTEX,
+      fragmentShader: NODE_FRAGMENT,
+      uniforms: nodeUniforms,
       transparent: true,
-      opacity: isDark ? 0.85 : 0.65,
+      depthWrite: false,
     });
+
     const nodesPoints = new THREE.Points(nodesGeo, nodeMat);
     rootGroup.add(nodesPoints);
 
-    const maxLines = nodeCount * nodeCount;
-    const linePositions = new Float32Array(maxLines * 6);
-    const lineGeo = new THREE.BufferGeometry();
-    lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-    const lineMat = new THREE.LineBasicMaterial({
-      color: isDark ? '#f59e0b' : '#9a3412',
-      transparent: true,
-      opacity: isDark ? 0.18 : 0.11,
-    });
-    const lineSegments = new THREE.LineSegments(lineGeo, lineMat);
-    rootGroup.add(lineSegments);
-
-    materialsRef.current = { coreMat, innerMat, ring1Mat, ring2Mat, nodeMat, lineMat };
+    materialsRef.current = { coreMat, innerMat, ring1Mat, ring2Mat, nodeUniforms };
 
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     const handleMouseMove = (e: MouseEvent) => {
@@ -187,64 +224,43 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
 
     let rafId = 0;
     let isHidden = document.hidden;
+    let isInViewport = true;
     const clock = new THREE.Clock();
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const wasInView = isInViewport;
+        isInViewport = entry.isIntersecting;
+        if (!wasInView && isInViewport && !isHidden && !prefersReducedMotion) {
+          clock.getDelta();
+          rafId = requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(container);
+
     const animate = () => {
-      if (isHidden) return;
+      if (isHidden || !isInViewport) return;
       const t = clock.getElapsedTime();
+      nodeUniforms.uTime.value = t;
 
       pointer.x += (pointer.targetX - pointer.x) * 0.05;
       pointer.y += (pointer.targetY - pointer.y) * 0.05;
 
       rootGroup.rotation.y = pointer.x * 0.25 + t * 0.06;
-      rootGroup.rotation.x = pointer.y * 0.18;
+      rootGroup.rotation.x = pointer.y * 0.16;
 
-      coreMesh.rotation.y = t * 0.14;
-      coreMesh.rotation.x = Math.sin(t * 0.2) * 0.18;
+      coreMesh.rotation.y = t * 0.13;
+      coreMesh.rotation.x = Math.sin(t * 0.2) * 0.16;
 
-      innerMesh.rotation.y = -t * 0.22;
-      innerMesh.rotation.z = t * 0.15;
+      innerMesh.rotation.y = -t * 0.2;
+      innerMesh.rotation.z = t * 0.14;
 
-      ring1.rotation.z = t * 0.12;
-      ring2.rotation.y = -t * 0.1;
-
-      const nodePosAttr = nodesGeo.attributes.position as THREE.BufferAttribute;
-      for (let i = 0; i < nodeCount; i++) {
-        const d = nodeOrbitData[i];
-        const a = d.angle + t * d.speed;
-        const x = Math.cos(a) * d.radius;
-        const z = Math.sin(a) * d.radius;
-        const y = Math.sin(a * 1.5 + d.tilt) * d.yAmp;
-        nodePosAttr.setXYZ(i, x, y, z);
-      }
-      nodePosAttr.needsUpdate = true;
-
-      // Update dynamic constellation connections
-      let lineIdx = 0;
-      const thresholdSq = 4.6;
-      for (let i = 0; i < nodeCount; i++) {
-        const ax = nodePosAttr.getX(i);
-        const ay = nodePosAttr.getY(i);
-        const az = nodePosAttr.getZ(i);
-        for (let j = i + 1; j < nodeCount; j++) {
-          const bx = nodePosAttr.getX(j);
-          const by = nodePosAttr.getY(j);
-          const bz = nodePosAttr.getZ(j);
-          const dx = ax - bx;
-          const dy = ay - by;
-          const dz = az - bz;
-          if (dx * dx + dy * dy + dz * dz < thresholdSq) {
-            linePositions[lineIdx++] = ax;
-            linePositions[lineIdx++] = ay;
-            linePositions[lineIdx++] = az;
-            linePositions[lineIdx++] = bx;
-            linePositions[lineIdx++] = by;
-            linePositions[lineIdx++] = bz;
-          }
-        }
-      }
-      lineGeo.setDrawRange(0, lineIdx / 3);
-      (lineGeo.attributes.position as THREE.BufferAttribute).needsUpdate = true;
+      ring1.rotation.z = t * 0.11;
+      ring2.rotation.y = -t * 0.09;
 
       renderer.render(scene, camera);
 
@@ -255,7 +271,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
 
     const handleVisibility = () => {
       isHidden = document.hidden;
-      if (!isHidden && !prefersReducedMotion) {
+      if (!isHidden && isInViewport && !prefersReducedMotion) {
         clock.getDelta();
         rafId = requestAnimationFrame(animate);
       } else if (isHidden && rafId) {
@@ -268,6 +284,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibility);
@@ -282,8 +299,6 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
       ring2Mat.dispose();
       nodesGeo.dispose();
       nodeMat.dispose();
-      lineGeo.dispose();
-      lineMat.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);

@@ -20,61 +20,60 @@ export function SpotlightCard({
   onClick
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const [opacity, setOpacity] = useState(0);
+  const glowRef = useRef<HTMLDivElement>(null);
+  const borderGlowRef = useRef<HTMLDivElement>(null);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!divRef.current) return;
-    const rect = divRef.current.getBoundingClientRect();
+    const el = divRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    setPosition({ x, y });
+
+    if (glowRef.current) {
+      glowRef.current.style.opacity = '1';
+      glowRef.current.style.background = `radial-gradient(460px circle at ${x}px ${y}px, var(--hf-spotlight), transparent 52%)`;
+    }
+    if (borderGlowRef.current) {
+      borderGlowRef.current.style.opacity = '0.7';
+      borderGlowRef.current.style.background = `radial-gradient(250px circle at ${x}px ${y}px, rgba(var(--accent-rgb), 0.16), transparent 62%)`;
+    }
     if (hoverLift) {
       const nx = (x / Math.max(1, rect.width) - 0.5) * 2;
       const ny = (y / Math.max(1, rect.height) - 0.5) * 2;
-      setTilt({ rx: -ny * 1.8, ry: nx * 1.8 });
+      el.style.transform = `perspective(1000px) rotateX(${(-ny * 1.4).toFixed(2)}deg) rotateY(${(nx * 1.4).toFixed(2)}deg) translateY(-2px)`;
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (glowRef.current) glowRef.current.style.opacity = '0';
+    if (borderGlowRef.current) borderGlowRef.current.style.opacity = '0';
+    if (divRef.current) {
+      divRef.current.style.transform = '';
     }
   };
 
   return (
-    <motion.div
+    <div
       ref={divRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setOpacity(1)}
-      onMouseLeave={() => {
-        setOpacity(0);
-        setTilt({ rx: 0, ry: 0 });
-      }}
+      onMouseLeave={handleMouseLeave}
       onClick={onClick}
-      animate={
-        hoverLift
-          ? { rotateX: tilt.rx, rotateY: tilt.ry }
-          : undefined
-      }
-      whileHover={hoverLift ? { y: -2 } : undefined}
-      whileTap={onClick ? { scale: 0.994 } : undefined}
-      transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-      style={hoverLift ? { transformPerspective: 1000, transformStyle: 'preserve-3d' } : undefined}
       className={cn(
-        'hf-card hf-card-interactive relative overflow-hidden',
+        'hf-card hf-card-interactive relative overflow-hidden will-change-transform',
         onClick && 'cursor-pointer',
         className
       )}
     >
       <div
-        className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-0"
-        style={{
-          opacity,
-          background: `radial-gradient(480px circle at ${position.x}px ${position.y}px, var(--hf-spotlight), transparent 52%)`,
-        }}
+        ref={glowRef}
+        className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-0 opacity-0"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-0"
+        ref={borderGlowRef}
+        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-0 opacity-0"
         style={{
-          opacity: opacity * 0.7,
-          background: `radial-gradient(260px circle at ${position.x}px ${position.y}px, rgba(var(--accent-rgb), 0.16), transparent 62%)`,
           maskImage: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           maskComposite: 'exclude',
           WebkitMaskComposite: 'xor',
@@ -83,7 +82,7 @@ export function SpotlightCard({
         aria-hidden="true"
       />
       <div className="relative z-10 h-full">{children}</div>
-    </motion.div>
+    </div>
   );
 }
 

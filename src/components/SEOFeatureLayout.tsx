@@ -6,7 +6,6 @@ import SEOHead from './SEOHead';
 import { FadeInSection } from './AnimatedPrimitives';
 
 const ThreeHeroConstellation = lazy(() => import('./three/ThreeHeroConstellation'));
-const ThreeWaveBanner = lazy(() => import('./three/ThreeWaveBanner'));
 
 export interface SEOFeatureStep {
   step: string;
@@ -491,9 +490,6 @@ export default function SEOFeatureLayout({
           aria-hidden="true"
         />
         <div className="hf-ambient-orb" aria-hidden="true" />
-        <Suspense fallback={null}>
-          <ThreeWaveBanner className="absolute inset-x-0 bottom-0 h-[320px] opacity-80" />
-        </Suspense>
         <FadeInSection className="relative z-10 max-w-2xl mx-auto space-y-5">
           <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
             {finalCtaTitle}

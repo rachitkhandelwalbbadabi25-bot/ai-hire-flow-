@@ -14,13 +14,13 @@ const PARTICLE_VERTEX = `
   void main() {
     vColor = aColor;
     vec3 pos = position;
-    pos.y += sin(uTime * 0.35 + aPhase) * 0.45;
-    pos.x += cos(uTime * 0.25 + aPhase * 1.3) * 0.35;
+    pos.y += sin(uTime * 0.3 + aPhase) * 0.4;
+    pos.x += cos(uTime * 0.22 + aPhase * 1.2) * 0.3;
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mvPosition;
-    gl_PointSize = aScale * uPixelRatio * (18.0 / max(1.0, -mvPosition.z));
-    vAlpha = 0.45 + 0.35 * sin(uTime * 0.6 + aPhase);
+    gl_PointSize = aScale * uPixelRatio * (16.0 / max(1.0, -mvPosition.z));
+    vAlpha = 0.45 + 0.35 * sin(uTime * 0.55 + aPhase);
   }
 `;
 
@@ -37,6 +37,37 @@ const PARTICLE_FRAGMENT = `
   }
 `;
 
+const RIBBON_VERTEX = `
+  uniform float uTime;
+  varying vec2 vUv;
+  varying float vWave;
+
+  void main() {
+    vUv = uv;
+    vec3 pos = position;
+    float w1 = sin(pos.x * 0.32 + uTime * 0.55) * 0.52;
+    float w2 = cos(pos.y * 0.45 + uTime * 0.4) * 0.38;
+    pos.z += w1 + w2;
+    vWave = (w1 + w2) * 0.5 + 0.5;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+  }
+`;
+
+const RIBBON_FRAGMENT = `
+  uniform vec3 uColorA;
+  uniform vec3 uColorB;
+  uniform float uOpacity;
+  varying vec2 vUv;
+  varying float vWave;
+
+  void main() {
+    float edgeFadeX = smoothstep(0.0, 0.2, vUv.x) * smoothstep(1.0, 0.8, vUv.x);
+    float edgeFadeY = smoothstep(0.0, 0.25, vUv.y) * smoothstep(1.0, 0.75, vUv.y);
+    vec3 color = mix(uColorA, uColorB, clamp(vWave, 0.0, 1.0));
+    gl_FragColor = vec4(color, uOpacity * edgeFadeX * edgeFadeY);
+  }
+`;
+
 export default function ThreeAmbientBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { theme } = useTheme();
@@ -48,7 +79,14 @@ export default function ThreeAmbientBackground() {
     uPixelRatio: { value: number };
     uOpacity: { value: number };
   } | null>(null);
-  const waveMaterialRef = useRef<THREE.MeshBasicMaterial | null>(null);
+
+  const ribbonUniformsRef = useRef<{
+    uTime: { value: number };
+    uColorA: { value: THREE.Color };
+    uColorB: { value: THREE.Color };
+    uOpacity: { value: number };
+  } | null>(null);
+
   const particleColorsAttrRef = useRef<THREE.BufferAttribute | null>(null);
   const particleSeedsRef = useRef<Float32Array | null>(null);
 
@@ -56,11 +94,12 @@ export default function ThreeAmbientBackground() {
   useEffect(() => {
     const isDark = theme === 'dark';
     if (uniformsRef.current) {
-      uniformsRef.current.uOpacity.value = isDark ? 0.72 : 0.48;
+      uniformsRef.current.uOpacity.value = isDark ? 0.72 : 0.45;
     }
-    if (waveMaterialRef.current) {
-      waveMaterialRef.current.color.set(isDark ? '#f59e0b' : '#c2410c');
-      waveMaterialRef.current.opacity = isDark ? 0.065 : 0.045;
+    if (ribbonUniformsRef.current) {
+      ribbonUniformsRef.current.uColorA.value.set(isDark ? '#f59e0b' : '#c2410c');
+      ribbonUniformsRef.current.uColorB.value.set(isDark ? '#34d399' : '#059669');
+      ribbonUniformsRef.current.uOpacity.value = isDark ? 0.095 : 0.06;
     }
     if (particleColorsAttrRef.current && particleSeedsRef.current) {
       const attr = particleColorsAttrRef.current;
@@ -90,14 +129,14 @@ export default function ThreeAmbientBackground() {
     try {
       renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: true,
-        powerPreference: 'low-power',
+        antialias: false,
+        powerPreference: 'high-performance',
       });
     } catch {
       return;
     }
 
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.75);
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.domElement.style.width = '100%';
@@ -107,16 +146,16 @@ export default function ThreeAmbientBackground() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      50,
+      48,
       window.innerWidth / Math.max(1, window.innerHeight),
       0.1,
-      100
+      80
     );
     camera.position.set(0, 0, 14);
 
-    // 1. Soft Ambient Particle Field
+    // 1. GPU-driven Soft Bokeh Particle Field
     const isMobile = window.innerWidth < 768;
-    const count = isMobile ? 65 : 130;
+    const count = isMobile ? 48 : 96;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const scales = new Float32Array(count);
@@ -131,9 +170,9 @@ export default function ThreeAmbientBackground() {
     for (let i = 0; i < count; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 26;
       positions[i * 3 + 1] = (Math.random() - 0.5) * 16;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 10 - 2;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 9 - 2;
 
-      scales[i] = 1.4 + Math.random() * 2.8;
+      scales[i] = 1.6 + Math.random() * 3.0;
       phases[i] = Math.random() * Math.PI * 2;
       const s = Math.random();
       seeds[i] = s;
@@ -155,7 +194,7 @@ export default function ThreeAmbientBackground() {
     const uniforms = {
       uTime: { value: 0 },
       uPixelRatio: { value: pixelRatio },
-      uOpacity: { value: isDark ? 0.72 : 0.48 },
+      uOpacity: { value: isDark ? 0.72 : 0.45 },
     };
     uniformsRef.current = uniforms;
 
@@ -165,23 +204,29 @@ export default function ThreeAmbientBackground() {
       uniforms,
       transparent: true,
       depthWrite: false,
-      blending: THREE.NormalBlending,
     });
 
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
 
-    // 2. Flowing Architectural Wireframe Ribbon
-    const waveGeo = new THREE.PlaneGeometry(30, 14, 36, 18);
-    const waveBasePos = new Float32Array(waveGeo.attributes.position.array);
-    const waveMat = new THREE.MeshBasicMaterial({
-      color: isDark ? '#f59e0b' : '#c2410c',
+    // 2. 100% GPU-animated Flowing Aurora Wireframe Ribbon (zero JS vertex loop)
+    const waveGeo = new THREE.PlaneGeometry(32, 14, 32, 14);
+    const ribbonUniforms = {
+      uTime: { value: 0 },
+      uColorA: { value: new THREE.Color(isDark ? '#f59e0b' : '#c2410c') },
+      uColorB: { value: new THREE.Color(isDark ? '#34d399' : '#059669') },
+      uOpacity: { value: isDark ? 0.095 : 0.06 },
+    };
+    ribbonUniformsRef.current = ribbonUniforms;
+
+    const waveMat = new THREE.ShaderMaterial({
+      vertexShader: RIBBON_VERTEX,
+      fragmentShader: RIBBON_FRAGMENT,
+      uniforms: ribbonUniforms,
       wireframe: true,
       transparent: true,
-      opacity: isDark ? 0.065 : 0.045,
       depthWrite: false,
     });
-    waveMaterialRef.current = waveMat;
 
     const waveMesh = new THREE.Mesh(waveGeo, waveMat);
     waveMesh.rotation.x = -Math.PI * 0.36;
@@ -200,7 +245,7 @@ export default function ThreeAmbientBackground() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-      const pr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const pr = Math.min(window.devicePixelRatio || 1, 1.5);
       renderer.setPixelRatio(pr);
       uniforms.uPixelRatio.value = pr;
     };
@@ -216,29 +261,17 @@ export default function ThreeAmbientBackground() {
       if (isHidden) return;
       const elapsed = clock.getElapsedTime();
       uniforms.uTime.value = elapsed;
+      ribbonUniforms.uTime.value = elapsed;
 
-      // Smooth pointer parallax + subtle scroll offset
-      pointer.x += (pointer.targetX - pointer.x) * 0.035;
-      pointer.y += (pointer.targetY - pointer.y) * 0.035;
+      pointer.x += (pointer.targetX - pointer.x) * 0.04;
+      pointer.y += (pointer.targetY - pointer.y) * 0.04;
 
-      const scrollFactor = Math.min(window.scrollY / 2000, 1.5);
-      camera.position.x = pointer.x * 0.85;
-      camera.position.y = pointer.y * 0.55 - scrollFactor * 0.6;
-      camera.lookAt(0, -scrollFactor * 0.3, -1);
+      const scrollFactor = Math.min(window.scrollY / 2200, 1.4);
+      camera.position.x = pointer.x * 0.75;
+      camera.position.y = pointer.y * 0.45 - scrollFactor * 0.5;
+      camera.lookAt(0, -scrollFactor * 0.25, -1);
 
-      particles.rotation.y = elapsed * 0.015 + pointer.x * 0.05;
-
-      // Gentle vertex wave displacement
-      const posAttr = waveGeo.attributes.position as THREE.BufferAttribute;
-      for (let i = 0; i < posAttr.count; i++) {
-        const bx = waveBasePos[i * 3];
-        const by = waveBasePos[i * 3 + 1];
-        const z =
-          Math.sin(bx * 0.32 + elapsed * 0.55) * 0.48 +
-          Math.cos(by * 0.45 + elapsed * 0.4) * 0.35;
-        posAttr.setZ(i, z);
-      }
-      posAttr.needsUpdate = true;
+      particles.rotation.y = elapsed * 0.012 + pointer.x * 0.04;
 
       renderer.render(scene, camera);
 

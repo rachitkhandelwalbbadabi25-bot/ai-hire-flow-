@@ -182,7 +182,7 @@ export default function JobTracker() {
           </div>
 
           {/* Search box */}
-          <div className="relative w-full sm:w-56 sm:flex-1 min-w-0">
+          <div className="relative w-full sm:w-56 shrink-0">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--hf-text-muted)] pointer-events-none" aria-hidden="true" />
             <input 
               type="text" 

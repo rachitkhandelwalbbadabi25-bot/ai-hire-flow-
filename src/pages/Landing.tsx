@@ -316,16 +316,16 @@ export default function Landing() {
         />
         <div className="hf-ambient-orb" aria-hidden="true" />
         <Suspense fallback={null}>
-          <ThreeHeroConstellation className="hidden lg:block absolute -top-6 right-[-4%] w-[62%] h-[620px] opacity-85" />
+          <ThreeHeroConstellation className="hidden sm:block absolute -top-6 right-[-4%] w-[62%] h-[620px] opacity-85" />
         </Suspense>
 
         <div className="relative z-10 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             {/* Left 6 Columns: Editorial Headline & Open Metric Strip */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0.9, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 space-y-7 text-left"
             >
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[var(--hf-surface)]/80 backdrop-blur-md border border-[var(--hf-border)] rounded-full shadow-2xs">
@@ -469,15 +469,15 @@ export default function Landing() {
                 {/* Locked-Height Transition Stage */}
                 <div className="p-5 sm:p-6">
                   <div className="relative h-[405px] sm:h-[330px] overflow-hidden">
-                    <AnimatePresence initial={false}>
+                    <AnimatePresence mode="wait" initial={false}>
                       {activeHeroTab === 'audit' && (
                         <motion.div
                           key="dossier-audit"
-                          initial={{ opacity: 0, y: 10 }}
+                          initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -10 }}
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute inset-0 flex flex-col justify-between"
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.18, ease: 'easeOut' }}
+                          className="h-full flex flex-col justify-between"
                         >
                           <div className="flex items-center justify-between pb-4 border-b border-[var(--hf-border)]">
                             <div className="min-w-0 pr-3">
@@ -549,11 +549,11 @@ export default function Landing() {
                       {activeHeroTab === 'rewrite' && (
                         <motion.div
                           key="dossier-rewrite"
-                          initial={{ opacity: 0, y: 10 }}
+                          initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -10 }}
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute inset-0 flex flex-col justify-between"
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.18, ease: 'easeOut' }}
+                          className="h-full flex flex-col justify-between"
                         >
                           <div className="flex items-center justify-between pb-3 border-b border-[var(--hf-border)]">
                             <span className="font-sans text-xs font-semibold text-[var(--hf-text)]">
@@ -592,11 +592,11 @@ export default function Landing() {
                       {activeHeroTab === 'jobs' && (
                         <motion.div
                           key="dossier-jobs"
-                          initial={{ opacity: 0, y: 10 }}
+                          initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -10 }}
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute inset-0 flex flex-col justify-between"
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.18, ease: 'easeOut' }}
+                          className="h-full flex flex-col justify-between"
                         >
                           <div className="flex items-center justify-between text-xs pb-2 border-b border-[var(--hf-border)]">
                             <span className="font-semibold text-[var(--hf-text)]">Open roles ranked against your resume</span>
@@ -630,11 +630,11 @@ export default function Landing() {
                       {activeHeroTab === 'pipeline' && (
                         <motion.div
                           key="dossier-pipeline"
-                          initial={{ opacity: 0, y: 10 }}
+                          initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -10 }}
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute inset-0 flex flex-col justify-between space-y-3"
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.18, ease: 'easeOut' }}
+                          className="h-full flex flex-col justify-between space-y-3"
                         >
                           <div className="flex items-center justify-between text-xs pb-2 border-b border-[var(--hf-border)]">
                             <span className="font-semibold text-[var(--hf-text)]">Application pipeline</span>

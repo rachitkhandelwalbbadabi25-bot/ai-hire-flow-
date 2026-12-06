@@ -2,10 +2,9 @@ import { User } from 'firebase/auth';
 import Navbar from './Navbar';
 import { motion } from 'motion/react';
 import { useLocation, Link } from 'react-router-dom';
-import { ReactNode, lazy, Suspense, useEffect } from 'react';
+import { ReactNode, lazy, Suspense } from 'react';
 import HireFlowLogo from './HireFlowLogo';
 import { usePlan } from '../context/PlanContext';
-import { prewarmWorkspaceRoutes } from '../lib/routePrefetch';
 
 const UpgradeModal = lazy(() => import('./UpgradeModal'));
 const OnboardingTour = lazy(() => import('./OnboardingTour'));
@@ -45,10 +44,6 @@ export default function Layout({ user, children }: LayoutProps) {
   const { isUpgradeModalOpen } = usePlan();
   const isPublicRoute = PUBLIC_SEO_ROUTES.includes(location.pathname);
   const showAppSidebar = !isPublicRoute;
-
-  useEffect(() => {
-    prewarmWorkspaceRoutes();
-  }, []);
 
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-clip bg-transparent selection:bg-[var(--hf-cta)] selection:text-white text-[var(--hf-text)] transition-colors duration-150">

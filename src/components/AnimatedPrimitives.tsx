@@ -233,15 +233,15 @@ interface FadeInSectionProps {
 export function FadeInSection({
   children,
   delay = 0,
-  y = 16,
+  y = 10,
   className = ''
 }: FadeInSectionProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 0.01, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.02 }}
+      transition={{ duration: 0.32, delay: Math.min(delay, 0.12), ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}
@@ -278,7 +278,7 @@ export function ScrollProgressBar({ className = '' }: { className?: string }) {
 export function StaggerContainer({
   children,
   className = '',
-  staggerDelay = 0.06,
+  staggerDelay = 0.05,
 }: {
   children: ReactNode;
   className?: string;
@@ -288,7 +288,7 @@ export function StaggerContainer({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-50px' }}
+      viewport={{ once: true, amount: 0.02 }}
       variants={{
         hidden: {},
         visible: {

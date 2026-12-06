@@ -509,7 +509,7 @@ export default function JobFinder() {
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
                 className="w-full min-h-[44px] pl-10 pr-10 py-2.5 hf-input text-sm placeholder:text-[var(--hf-text-muted)]"
-                placeholder="e.g. AI Product Intern at Mumbai, Software Engineer"
+                placeholder="e.g. Software Engineer, AI Intern"
                 aria-label="Job Role or Title"
               />
               <Briefcase className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--hf-text-muted)]" aria-hidden="true" />
@@ -547,7 +547,7 @@ export default function JobFinder() {
                 value={location}
                 onChange={(e) => handleLocationChange(e.target.value)}
                 className="w-full min-h-[44px] pl-10 pr-10 py-2.5 hf-input text-sm placeholder:text-[var(--hf-text-muted)]"
-                placeholder="e.g. Remote or Worldwide"
+                placeholder="e.g. Remote, NYC"
                 aria-label="Job Location or Remote"
               />
               <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--hf-text-muted)]" aria-hidden="true" />

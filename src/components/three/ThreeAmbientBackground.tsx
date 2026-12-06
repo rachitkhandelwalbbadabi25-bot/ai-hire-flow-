@@ -314,7 +314,7 @@ export default function ThreeAmbientBackground() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
+      className="fixed inset-0 w-screen h-screen z-0 pointer-events-none select-none overflow-hidden"
     />
   );
 }

@@ -371,11 +371,11 @@ export default function Navbar({ user }: NavbarProps) {
           aria-label="Sidebar Navigation"
           className="hidden lg:flex lg:w-60 lg:flex-col lg:fixed lg:top-16 lg:bottom-0 lg:left-0 lg:z-40 lg:border-r lg:border-[var(--hf-border)] lg:bg-[var(--hf-bg)]/70 lg:backdrop-blur-md transition-colors"
         >
-          <div className="flex-1 px-3 py-5 space-y-5 overflow-y-auto custom-scrollbar">
+          <div className="flex-1 min-h-0 px-3 py-3.5 space-y-4 overflow-y-auto custom-scrollbar">
             {navGroups.map((group) => (
-              <div key={group.label} className="space-y-1">
-                <div className="px-3 mb-1.5">
-                  <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-[var(--hf-text-muted)]">
+              <div key={group.label} className="space-y-0.5">
+                <div className="px-3 mb-1">
+                  <span className="font-sans text-[10px] font-semibold uppercase tracking-wider text-[var(--hf-text-muted)]">
                     {group.label}
                   </span>
                 </div>
@@ -388,7 +388,7 @@ export default function Navbar({ user }: NavbarProps) {
                       onMouseEnter={() => prefetchRoute(item.path)}
                       onFocus={() => prefetchRoute(item.path)}
                       className={cn(
-                        "relative flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors z-10",
+                        "relative flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors z-10",
                         isActive
                           ? "text-[var(--hf-text)] font-semibold"
                           : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)]/65"
@@ -414,7 +414,7 @@ export default function Navbar({ user }: NavbarProps) {
           </div>
 
           {/* Sidebar Bottom Account & Credits Strip */}
-          <div className="p-3 border-t border-[var(--hf-border)] mt-auto space-y-2">
+          <div className="shrink-0 p-3 border-t border-[var(--hf-border)] space-y-2 bg-[var(--hf-bg)]/80">
             {user ? (
               <>
                 {creditWallet && (

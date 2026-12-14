@@ -331,3 +331,139 @@ export function StaggerItem({
     </motion.div>
   );
 }
+
+/**
+ * 7. BlurFade — Apple / Framer blurred-to-sharp kinetic entrance
+ */
+export function BlurFade({
+  children,
+  delay = 0,
+  duration = 0.5,
+  y = 12,
+  className = '',
+}: {
+  children: ReactNode;
+  delay?: number;
+  duration?: number;
+  y?: number;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y, filter: 'blur(7px)' }}
+      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      transition={{ duration, delay, ease: [0.16, 1, 0.3, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * 8. AnimatedGridBeams — Aceternity / Vercel laser-thin light streaks along dark-mode grid lines
+ */
+export function AnimatedGridBeams({ className = '' }: { className?: string }) {
+  const hBeams = [
+    { top: '22%', duration: '7.5s', delay: '0s', emerald: false },
+    { top: '52%', duration: '9.5s', delay: '2.4s', emerald: true },
+    { top: '78%', duration: '8.2s', delay: '4.6s', emerald: false },
+  ];
+  const vBeams = [
+    { left: '18%', duration: '8.8s', delay: '1.1s', emerald: false },
+    { left: '54%', duration: '10.2s', delay: '3.2s', emerald: true },
+    { left: '82%', duration: '7.8s', delay: '5.1s', emerald: false },
+  ];
+
+  return (
+    <div
+      className={cn(
+        'pointer-events-none absolute inset-0 overflow-hidden hidden dark:sm:block hf-radial-mask',
+        className
+      )}
+      aria-hidden="true"
+    >
+      {hBeams.map((beam, i) => (
+        <div
+          key={`h-${i}`}
+          className="absolute inset-x-0 h-px"
+          style={{ top: beam.top }}
+        >
+          <div
+            className={cn(
+              'h-full w-40 rounded-full',
+              beam.emerald
+                ? 'bg-gradient-to-r from-transparent via-emerald-400/75 to-transparent'
+                : 'bg-gradient-to-r from-transparent via-white/60 to-transparent'
+            )}
+            style={{
+              animation: `hf-grid-shoot-x ${beam.duration} cubic-bezier(0.4, 0, 0.2, 1) ${beam.delay} infinite`,
+            }}
+          />
+        </div>
+      ))}
+      {vBeams.map((beam, i) => (
+        <div
+          key={`v-${i}`}
+          className="absolute inset-y-0 w-px"
+          style={{ left: beam.left }}
+        >
+          <div
+            className={cn(
+              'w-full h-36 rounded-full',
+              beam.emerald
+                ? 'bg-gradient-to-b from-transparent via-emerald-400/70 to-transparent'
+                : 'bg-gradient-to-b from-transparent via-white/55 to-transparent'
+            )}
+            style={{
+              animation: `hf-grid-shoot-y ${beam.duration} cubic-bezier(0.4, 0, 0.2, 1) ${beam.delay} infinite`,
+            }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * 9. HeroCursorSpotlight — Raycast / Linear mouse-following OLED ambient light beam
+ */
+export function HeroCursorSpotlight({ className = '' }: { className?: string }) {
+  const spotRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = spotRef.current;
+    const parent = el?.parentElement;
+    if (!el || !parent) return;
+
+    const handleMove = (e: MouseEvent) => {
+      const rect = parent.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      el.style.opacity = '1';
+      el.style.background = `radial-gradient(640px circle at ${x}px ${y}px, rgba(255, 255, 255, 0.085), rgba(52, 211, 153, 0.05) 36%, transparent 70%)`;
+    };
+
+    const handleLeave = () => {
+      el.style.opacity = '0';
+    };
+
+    parent.addEventListener('mousemove', handleMove, { passive: true });
+    parent.addEventListener('mouseleave', handleLeave);
+    return () => {
+      parent.removeEventListener('mousemove', handleMove);
+      parent.removeEventListener('mouseleave', handleLeave);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={spotRef}
+      className={cn(
+        'pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 hidden dark:md:block z-0',
+        className
+      )}
+      aria-hidden="true"
+    />
+  );
+}

@@ -7,7 +7,10 @@ import SEOHead from '../components/SEOHead';
 import {
   SpotlightCard,
   AnimatedCircularGauge,
-  FadeInSection
+  FadeInSection,
+  BlurFade,
+  AnimatedGridBeams,
+  HeroCursorSpotlight
 } from '../components/AnimatedPrimitives';
 import {
   FileSearch,
@@ -314,6 +317,8 @@ export default function Landing() {
           className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask"
           aria-hidden="true"
         />
+        <AnimatedGridBeams />
+        <HeroCursorSpotlight />
         <div className="hf-dark-horizon" aria-hidden="true" />
         <div className="hf-ambient-orb" aria-hidden="true" />
         <Suspense fallback={null}>
@@ -323,78 +328,83 @@ export default function Landing() {
         <div className="relative z-10 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
             {/* Left 6 Columns: Editorial Headline & Open Metric Strip */}
-            <motion.div
-              initial={{ opacity: 0.9, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 space-y-7 text-left"
-            >
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[var(--hf-surface)] border border-[var(--hf-border)] rounded-full">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-50" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
-                  Resume Scoring · Live Jobs · Interview Prep
-                </span>
-              </div>
+            <div className="lg:col-span-6 space-y-7 text-left">
+              <BlurFade delay={0.02}>
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[var(--hf-surface)] border border-[var(--hf-border)] rounded-full">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-50" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  </span>
+                  <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
+                    Resume Scoring · Live Jobs · Interview Prep
+                  </span>
+                </div>
+              </BlurFade>
 
-              <h1 className="font-sans font-semibold text-4xl sm:text-5xl lg:text-[3.75rem] tracking-[-0.035em] text-[var(--hf-text)] leading-[1.05]">
-                Know why your resume gets skipped—{' '}
-                <span className="text-[var(--hf-text-secondary)]">and fix it in minutes.</span>
-              </h1>
+              <BlurFade delay={0.08}>
+                <h1 className="font-sans font-semibold text-4xl sm:text-5xl lg:text-[3.75rem] tracking-[-0.035em] text-[var(--hf-text)] leading-[1.05]">
+                  Know why your resume gets skipped—{' '}
+                  <span className="text-[var(--hf-text-secondary)]">and fix it in minutes.</span>
+                </h1>
+              </BlurFade>
 
-              <p className="text-base sm:text-[17px] text-[var(--hf-text-secondary)] leading-relaxed max-w-xl">
-                See an honest 4-part breakdown of how recruiters and ATS filters read your resume, strengthen vague bullet points from your real work, find matching roles, and rehearse interviews in one calm workspace.
-              </p>
+              <BlurFade delay={0.14}>
+                <p className="text-base sm:text-[17px] text-[var(--hf-text-secondary)] leading-relaxed max-w-xl">
+                  See an honest 4-part breakdown of how recruiters and ATS filters read your resume, strengthen vague bullet points from your real work, find matching roles, and rehearse interviews in one calm workspace.
+                </p>
+              </BlurFade>
 
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={handleLaunch}
-                  disabled={isLaunching}
-                  className="hf-btn-primary min-h-[48px] px-6 w-full sm:w-auto gap-2 rounded-full text-sm disabled:opacity-60"
-                >
-                  <span>{isLaunching ? 'Opening...' : 'Analyze my resume free'}</span>
-                  {!isLaunching && <ArrowRight className="w-4 h-4" />}
-                </button>
+              <BlurFade delay={0.2}>
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={handleLaunch}
+                    disabled={isLaunching}
+                    className="hf-btn-primary min-h-[48px] px-6 w-full sm:w-auto gap-2 rounded-full text-sm disabled:opacity-60"
+                  >
+                    <span>{isLaunching ? 'Opening...' : 'Analyze my resume free'}</span>
+                    {!isLaunching && <ArrowRight className="w-4 h-4" />}
+                  </button>
 
-                <a
-                  href="#interactive-rubric"
-                  className="hf-btn-secondary min-h-[48px] px-6 w-full sm:w-auto rounded-full text-sm"
-                >
-                  See how scoring works
-                </a>
-              </div>
+                  <a
+                    href="#interactive-rubric"
+                    className="hf-btn-secondary min-h-[48px] px-6 w-full sm:w-auto rounded-full text-sm"
+                  >
+                    See how scoring works
+                  </a>
+                </div>
+              </BlurFade>
 
               {/* Open Typographic Summary Strip (Hairline Divided — Zero Box Clutter) */}
-              <div className="pt-6 border-t border-[var(--hf-border)] grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
-                <div>
-                  <span className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[var(--hf-text)] block">
-                    4 pillars
-                  </span>
-                  <span className="text-xs text-[var(--hf-text-secondary)] mt-0.5 block">
-                    Weighted ATS rubric
-                  </span>
+              <BlurFade delay={0.26}>
+                <div className="pt-6 border-t border-[var(--hf-border)] grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
+                  <div>
+                    <span className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[var(--hf-text)] block">
+                      4 pillars
+                    </span>
+                    <span className="text-xs text-[var(--hf-text-secondary)] mt-0.5 block">
+                      Weighted ATS rubric
+                    </span>
+                  </div>
+                  <div className="border-l border-[var(--hf-border)] pl-4 sm:pl-6">
+                    <span className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[var(--hf-text)] block">
+                      XYZ + STAR
+                    </span>
+                    <span className="text-xs text-[var(--hf-text-secondary)] mt-0.5 block">
+                      Grounded rewrites
+                    </span>
+                  </div>
+                  <div className="border-l border-[var(--hf-border)] pl-4 sm:pl-6">
+                    <span className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[var(--hf-success)] tabular-nums block">
+                      150 / day
+                    </span>
+                    <span className="text-xs text-[var(--hf-text-secondary)] mt-0.5 block">
+                      Free daily credits
+                    </span>
+                  </div>
                 </div>
-                <div className="border-l border-[var(--hf-border)] pl-4 sm:pl-6">
-                  <span className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[var(--hf-text)] block">
-                    XYZ + STAR
-                  </span>
-                  <span className="text-xs text-[var(--hf-text-secondary)] mt-0.5 block">
-                    Grounded rewrites
-                  </span>
-                </div>
-                <div className="border-l border-[var(--hf-border)] pl-4 sm:pl-6">
-                  <span className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-[var(--hf-cta)] tabular-nums block">
-                    150 / day
-                  </span>
-                  <span className="text-xs text-[var(--hf-text-secondary)] mt-0.5 block">
-                    Free daily credits
-                  </span>
-                </div>
-              </div>
-            </motion.div>
+              </BlurFade>
+            </div>
 
             {/* Right 6 Columns: Unified Interactive Workspace Window */}
             <motion.div
@@ -405,7 +415,7 @@ export default function Landing() {
               onMouseLeave={() => setIsHeroPaused(false)}
               className="lg:col-span-6 w-full relative"
             >
-              <div className="hf-glow-frame hf-specular-sweep relative overflow-hidden rounded-2xl bg-[var(--hf-surface)]">
+              <div className="hf-glow-frame hf-border-beam hf-specular-sweep relative overflow-hidden rounded-2xl bg-[var(--hf-surface)]">
                 {/* Auto-Cycle Hairline Progress Indicator */}
                 <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-transparent overflow-hidden z-20" aria-hidden="true">
                   {!isHeroPaused && (
@@ -1179,7 +1189,7 @@ export default function Landing() {
 
             {/* Pro Plan — Featured Elevation */}
             <FadeInSection delay={0.1}>
-              <div className="hf-glow-frame hf-specular-sweep relative overflow-hidden p-7 rounded-2xl bg-[var(--hf-surface)] h-full flex flex-col justify-between space-y-6 transition-transform duration-150 hover:-translate-y-0.5">
+              <div className="hf-glow-frame hf-border-beam hf-specular-sweep relative overflow-hidden p-7 rounded-2xl bg-[var(--hf-surface)] h-full flex flex-col justify-between space-y-6 transition-transform duration-150 hover:-translate-y-0.5">
                 <div className="absolute top-0 inset-x-0 h-[2px] bg-[var(--hf-text)]" aria-hidden="true" />
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -1309,6 +1319,8 @@ export default function Landing() {
           className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask"
           aria-hidden="true"
         />
+        <AnimatedGridBeams />
+        <HeroCursorSpotlight />
         <div className="hf-dark-horizon" aria-hidden="true" />
         <div className="hf-ambient-orb" aria-hidden="true" />
         <FadeInSection className="relative z-10 max-w-2xl mx-auto space-y-6">

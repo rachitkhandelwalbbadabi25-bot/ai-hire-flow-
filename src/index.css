@@ -103,22 +103,28 @@
   --hf-spotlight: rgba(9, 9, 11, 0.032);
 }
 
+@property --hf-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .dark {
   color-scheme: dark;
-  --background: #07080A;
-  --surface: #0E1014;
-  --surface-light: #15181F;
+  --background: #050608;
+  --surface: #0C0E13;
+  --surface-light: #141820;
   --ink: #FAFAFA;
   --ink-dim: #A1A1AA;
   --ink-muted: #71717A;
   --border: rgba(255, 255, 255, 0.085);
   --accent-rgb: 255, 255, 255;
 
-  /* Dark Mode — Linear / Resend / Raycast Precision Instrument Architecture */
-  --hf-bg: #07080A;
-  --hf-surface: #0E1014;
-  --hf-surface-secondary: #15181F;
-  --hf-surface-elevated: #1B1F28;
+  /* Dark Mode — OLED Precision Instrument Surface Ladder (Raycast / Linear / Resend) */
+  --hf-bg: #050608;
+  --hf-surface: #0C0E13;
+  --hf-surface-secondary: #141820;
+  --hf-surface-elevated: #1C212C;
   --hf-text: #FAFAFA;
   --hf-text-secondary: #A1A1AA;
   --hf-text-muted: #71717A;
@@ -128,29 +134,29 @@
   --hf-accent: #FAFAFA;
   --hf-primary: #FAFAFA;
   --hf-btn-primary-bg: #FAFAFA;
-  --hf-btn-primary-text: #07080A;
-  --hf-navy: #07080A;
-  --hf-dark-panel: #0E1014;
+  --hf-btn-primary-text: #050608;
+  --hf-navy: #050608;
+  --hf-dark-panel: #0C0E13;
   --hf-ai-teal: #34D399;
   --hf-teal: #34D399;
-  --hf-mint: rgba(52, 211, 153, 0.11);
+  --hf-mint: rgba(52, 211, 153, 0.13);
   --hf-success: #34D399;
   --hf-warning: #FBBF24;
   --hf-error: #FB7185;
-  --hf-error-bg: rgba(251, 113, 133, 0.10);
-  --hf-border: rgba(255, 255, 255, 0.08);
-  --hf-border-hover: rgba(255, 255, 255, 0.2);
-  --hf-ink-border: rgba(255, 255, 255, 0.12);
-  --hf-shadow-color: rgba(0, 0, 0, 0.6);
-  --hf-shadow-ink: 0 1px 2px rgba(0, 0, 0, 0.55), 0 12px 32px -16px rgba(0, 0, 0, 0.85);
-  --hf-shadow-ink-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
-  --hf-shadow-ink-lg: 0 10px 36px -10px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.05);
-  --hf-shadow-accent: 0 1px 2px rgba(0, 0, 0, 0.55), 0 6px 20px -6px rgba(255, 255, 255, 0.14);
-  --hf-card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 0 rgba(255, 255, 255, 0.02);
-  --hf-ambient-glow: rgba(255, 255, 255, 0.065);
-  --hf-ambient-secondary: rgba(52, 211, 153, 0.055);
-  --hf-grid-line: rgba(255, 255, 255, 0.036);
-  --hf-spotlight: rgba(255, 255, 255, 0.065);
+  --hf-error-bg: rgba(251, 113, 133, 0.11);
+  --hf-border: rgba(255, 255, 255, 0.085);
+  --hf-border-hover: rgba(255, 255, 255, 0.24);
+  --hf-ink-border: rgba(255, 255, 255, 0.13);
+  --hf-shadow-color: rgba(0, 0, 0, 0.65);
+  --hf-shadow-ink: 0 2px 4px rgba(0, 0, 0, 0.6), 0 16px 40px -16px rgba(0, 0, 0, 0.92);
+  --hf-shadow-ink-sm: 0 2px 6px rgba(0, 0, 0, 0.55);
+  --hf-shadow-ink-lg: 0 16px 48px -12px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --hf-shadow-accent: 0 2px 8px rgba(0, 0, 0, 0.6), 0 8px 26px -6px rgba(255, 255, 255, 0.22);
+  --hf-card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 0 rgba(255, 255, 255, 0.025);
+  --hf-ambient-glow: rgba(255, 255, 255, 0.085);
+  --hf-ambient-secondary: rgba(52, 211, 153, 0.085);
+  --hf-grid-line: rgba(255, 255, 255, 0.045);
+  --hf-spotlight: rgba(255, 255, 255, 0.095);
 }
 
 @layer base {
@@ -518,6 +524,33 @@
     z-index: 2;
   }
 
+  /* Magic UI / Linear Animated Conic Border Beam (360° Silver + Emerald Orbit) */
+  .hf-border-beam {
+    position: relative;
+  }
+  .dark .hf-border-beam::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+      from var(--hf-beam-angle),
+      transparent 0deg,
+      transparent 235deg,
+      rgba(52, 211, 153, 0.55) 285deg,
+      rgba(255, 255, 255, 0.92) 325deg,
+      rgba(52, 211, 153, 0.35) 350deg,
+      transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 25;
+    animation: hf-border-spin 6.5s linear infinite;
+  }
+
   /* Slow Orbiting Silver Specular Sheen (Resend / Linear Hero Window Beam) */
   .hf-specular-sweep {
     position: relative;
@@ -582,9 +615,27 @@
   .dark .hf-dark-horizon {
     opacity: 1;
     background:
-      radial-gradient(ellipse 65% 55% at 50% 15%, rgba(255, 255, 255, 0.085) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 45% at 62% 28%, rgba(52, 211, 153, 0.06) 0%, transparent 72%);
-    filter: blur(42px);
+      radial-gradient(ellipse 68% 58% at 50% 10%, rgba(255, 255, 255, 0.13) 0%, transparent 68%),
+      radial-gradient(ellipse 46% 50% at 64% 26%, rgba(52, 211, 153, 0.11) 0%, transparent 72%),
+      radial-gradient(ellipse 42% 45% at 32% 24%, rgba(148, 163, 184, 0.09) 0%, transparent 70%);
+    filter: blur(44px);
+  }
+
+  /* Primary Button Dark Mode Specular Sweep */
+  .hf-btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+    transform: translateX(-130%);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .dark .hf-btn-primary::after {
+    background: linear-gradient(110deg, transparent 25%, rgba(0, 0, 0, 0.12) 50%, transparent 75%);
+  }
+  .hf-btn-primary:hover::after {
+    transform: translateX(130%);
   }
 
   /* Quiet Chrome Surface Strip */
@@ -655,6 +706,53 @@
   50% {
     opacity: 0.9;
     transform: translateX(14%);
+  }
+}
+
+@keyframes hf-border-spin {
+  to {
+    --hf-beam-angle: 360deg;
+  }
+}
+
+@keyframes hf-grid-shoot-x {
+  0% {
+    transform: translateX(-20%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes hf-grid-shoot-y {
+  0% {
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark .hf-border-beam::before,
+  .dark .hf-specular-sweep::after {
+    animation: none;
   }
 }
 

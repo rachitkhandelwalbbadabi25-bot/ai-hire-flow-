@@ -43,7 +43,10 @@ import {
   SpotlightCard,
   AnimatedCircularGauge,
   AnimatedCounter,
-  FadeInSection
+  FadeInSection,
+  BlurFade,
+  AnimatedGridBeams,
+  HeroCursorSpotlight
 } from '../components/AnimatedPrimitives';
 
 interface RecommendedJob {
@@ -515,11 +518,15 @@ export default function Dashboard() {
 
   return (
     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-      <div className="hf-dark-horizon" aria-hidden="true" />
+      <div className="pointer-events-none absolute -top-8 inset-x-0 h-[360px] overflow-hidden" aria-hidden="true">
+        <div className="hf-dark-horizon" />
+        <AnimatedGridBeams />
+      </div>
+      <HeroCursorSpotlight className="h-[420px]" />
       {/* ========================================================================= */}
       {/* 0. QUIET CHROME EXECUTIVE HEADER (LINEAR / MERCURY STYLE)                 */}
       {/* ========================================================================= */}
-      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end mb-7 gap-5 pt-2 pb-6 border-b border-[var(--hf-border)]">
+      <BlurFade className="relative z-10 flex flex-col lg:flex-row lg:justify-between lg:items-end mb-7 gap-5 pt-2 pb-6 border-b border-[var(--hf-border)]">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--hf-text-muted)]">
@@ -586,12 +593,13 @@ export default function Dashboard() {
             </button>
           )}
         </div>
-      </div>
+      </BlurFade>
 
       {/* ========================================================================= */}
       {/* 0.5 UNIFIED HAIRLINE KPI LEDGER (VERCEL / MERCURY DATA-FIRST PATTERN)     */}
       {/* ========================================================================= */}
-      <div className="hf-card hf-glow-frame hf-specular-sweep overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[var(--hf-border)] mb-7">
+      <BlurFade delay={0.07} className="relative z-10 mb-7">
+        <div className="hf-card hf-glow-frame hf-border-beam hf-specular-sweep overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[var(--hf-border)]">
         {[
           {
             label: 'ATS Resume Score',
@@ -664,21 +672,25 @@ export default function Dashboard() {
             </div>
           </button>
         ))}
-      </div>
+        </div>
+      </BlurFade>
 
       {/* Quick Launch Command Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
+      <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
         {[
           { label: 'Analyze resume', sub: '4-part ATS audit', path: '/analyzer', icon: FileText },
           { label: 'Resume editor', sub: 'XYZ bullet rewrites', path: '/editor', icon: FileEdit },
           { label: 'Find live jobs', sub: 'Matched openings', path: '/finder', icon: Search },
           { label: 'Interview lab', sub: 'Mock STAR drills', path: '/interview', icon: Mic },
-        ].map((item) => {
+        ].map((item, idx) => {
           const Icon = item.icon;
           return (
-            <button
+            <motion.button
               key={item.path}
               type="button"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.12 + idx * 0.045, ease: [0.16, 1, 0.3, 1] }}
               onClick={() => navigate(item.path)}
               className="hf-card hf-card-interactive p-3.5 text-left flex items-center justify-between gap-2.5 group cursor-pointer active:scale-[0.99]"
             >
@@ -692,7 +704,7 @@ export default function Dashboard() {
                 </div>
               </div>
               <ArrowUpRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-text)] transition-colors shrink-0 hidden sm:block" />
-            </button>
+            </motion.button>
           );
         })}
       </div>

@@ -46,7 +46,8 @@ import {
   FadeInSection,
   BlurFade,
   AnimatedGridBeams,
-  HeroCursorSpotlight
+  HeroCursorSpotlight,
+  MiniSparkline
 } from '../components/AnimatedPrimitives';
 
 interface RecommendedJob {
@@ -97,6 +98,7 @@ export default function Dashboard() {
   const [coachQuestion, setCoachQuestion] = useState("");
   const [coachAnswer, setCoachAnswer] = useState<any>(null);
   const [isCoachLoading, setIsCoachLoading] = useState(false);
+  const [rightRailTab, setRightRailTab] = useState<'interviews' | 'activity'>('interviews');
 
   // Dynamic greeting
   const [greeting, setGreeting] = useState("Welcome back");
@@ -596,7 +598,7 @@ export default function Dashboard() {
       </BlurFade>
 
       {/* ========================================================================= */}
-      {/* 0.5 UNIFIED HAIRLINE KPI LEDGER (VERCEL / MERCURY DATA-FIRST PATTERN)     */}
+      {/* 0.5 UNIFIED HAIRLINE KPI LEDGER WITH INLINE SPARKLINES (MERCURY / STRIPE) */}
       {/* ========================================================================= */}
       <BlurFade delay={0.07} className="relative z-10 mb-7">
         <div className="hf-card hf-glow-frame hf-border-beam hf-specular-sweep overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[var(--hf-border)]">
@@ -612,6 +614,8 @@ export default function Dashboard() {
               ? `${stats.missingKeywords.length} keyword gaps`
               : 'Upload resume to score',
             tone: stats.latestResumeScore >= 80 ? 'text-[var(--hf-success)]' : 'text-[var(--hf-text-muted)]',
+            spark: stats.latestResumeScore > 0 ? [Math.max(40, stats.latestResumeScore - 18), Math.max(45, stats.latestResumeScore - 12), Math.max(50, stats.latestResumeScore - 9), Math.max(55, stats.latestResumeScore - 4), stats.latestResumeScore] : [20, 24, 22, 28, 30],
+            sparkColor: stats.latestResumeScore >= 75 ? 'var(--hf-success)' : 'var(--hf-text-muted)',
             path: '/analyzer',
           },
           {
@@ -625,6 +629,8 @@ export default function Dashboard() {
               ? `${Math.round(((stats.interviews + stats.offers) / Math.max(1, stats.totalJobs)) * 100)}% interview rate`
               : 'No applications tracked',
             tone: stats.offers > 0 ? 'text-[var(--hf-success)]' : 'text-[var(--hf-text-muted)]',
+            spark: stats.totalJobs > 0 ? [1, Math.max(1, Math.round(stats.totalJobs * 0.4)), Math.max(2, Math.round(stats.totalJobs * 0.65)), Math.max(2, Math.round(stats.totalJobs * 0.85)), stats.totalJobs] : [2, 3, 2, 4, 3],
+            sparkColor: stats.totalJobs > 0 ? 'var(--hf-text)' : 'var(--hf-text-muted)',
             path: '/jobs',
           },
           {
@@ -634,6 +640,8 @@ export default function Dashboard() {
             emptyText: '0',
             delta: stats.upcomingEvents.length > 0 ? `${stats.upcomingEvents.length} scheduled` : 'Move roles to Interview',
             tone: stats.interviews > 0 ? 'text-[var(--hf-warning)]' : 'text-[var(--hf-text-muted)]',
+            spark: stats.interviews > 0 ? [0, 1, 1, Math.max(1, stats.interviews - 1), stats.interviews] : [1, 1, 2, 1, 2],
+            sparkColor: stats.interviews > 0 ? 'var(--hf-warning)' : 'var(--hf-text-muted)',
             path: '/jobs',
           },
           {
@@ -643,6 +651,8 @@ export default function Dashboard() {
             emptyText: '—',
             delta: `${stats.simulationsRun} mock drill${stats.simulationsRun === 1 ? '' : 's'} completed`,
             tone: stats.interviewReadiness >= 75 ? 'text-[var(--hf-success)]' : 'text-[var(--hf-text-muted)]',
+            spark: stats.interviewReadiness > 0 ? [Math.max(30, stats.interviewReadiness - 20), Math.max(40, stats.interviewReadiness - 12), Math.max(45, stats.interviewReadiness - 8), Math.max(50, stats.interviewReadiness - 3), stats.interviewReadiness] : [15, 22, 20, 26, 28],
+            sparkColor: stats.interviewReadiness >= 75 ? 'var(--hf-success)' : 'var(--hf-text-muted)',
             path: '/interview',
           },
         ].map((kpi) => (
@@ -650,7 +660,7 @@ export default function Dashboard() {
             key={kpi.label}
             type="button"
             onClick={() => navigate(kpi.path)}
-            className="relative p-5 sm:p-6 text-left hover:bg-[var(--hf-surface-secondary)]/60 active:bg-[var(--hf-surface-secondary)] transition-colors duration-150 group cursor-pointer flex flex-col justify-between gap-2"
+            className="relative p-5 sm:p-6 text-left hover:bg-[var(--hf-surface-secondary)]/60 active:bg-[var(--hf-surface-secondary)] transition-colors duration-150 group cursor-pointer flex flex-col justify-between gap-3"
           >
             <span
               className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-[var(--hf-success)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"
@@ -662,17 +672,20 @@ export default function Dashboard() {
               </span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
             </div>
-            <div>
-              <p className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-[var(--hf-text)] leading-none">
-                {kpi.value > 0 ? (
-                  <AnimatedCounter value={kpi.value} suffix={kpi.suffix} />
-                ) : (
-                  kpi.emptyText
-                )}
-              </p>
-              <p className={`text-[11px] font-medium mt-2 truncate ${kpi.tone}`}>
-                {kpi.delta}
-              </p>
+            <div className="flex items-end justify-between gap-2">
+              <div className="min-w-0">
+                <p className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-[var(--hf-text)] leading-none">
+                  {kpi.value > 0 ? (
+                    <AnimatedCounter value={kpi.value} suffix={kpi.suffix} />
+                  ) : (
+                    kpi.emptyText
+                  )}
+                </p>
+                <p className={`text-[11px] font-medium mt-2 truncate ${kpi.tone}`}>
+                  {kpi.delta}
+                </p>
+              </div>
+              <MiniSparkline data={kpi.spark} color={kpi.sparkColor} width={64} height={24} className="opacity-80 group-hover:opacity-100 transition-opacity" />
             </div>
           </button>
         ))}
@@ -717,169 +730,336 @@ export default function Dashboard() {
         hasResume={hasResume}
         hasTargetRole={hasTargetRole}
         hasScanDone={hasScanDone}
-        className="mb-8"
+        className="mb-7"
       />
 
       {/* ========================================================================= */}
-      {/* 1. PRIORITY #1: NEXT ACTION                                               */}
+      {/* ASYMMETRIC 12-COLUMN EXECUTIVE BENTO COCKPIT (8 COLS ANCHOR + 4 RAIL)     */}
       {/* ========================================================================= */}
-      <FadeInSection className="mb-8">
-        {!hasResume ? (
-          <div className="hf-card p-6 sm:p-8 relative overflow-hidden">
-            <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[var(--hf-cta)]/8 blur-3xl" aria-hidden="true" />
-            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-3.5 max-w-2xl">
-                <div className="flex items-center gap-2">
-                  <span className="hf-badge hf-badge-cta">
-                    <AlertCircle className="w-3.5 h-3.5" /> Recommended next step
-                  </span>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-start">
+        {/* LEFT 8 COLUMNS: MISSION + PIPELINE LEDGER + SKILL GAPS */}
+        <div className="lg:col-span-8 space-y-6">
+          {/* 1. Priority Next Action Mission Card */}
+          <FadeInSection>
+            {!hasResume ? (
+              <div className="hf-card hf-glow-frame p-6 sm:p-7 relative overflow-hidden">
+                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="space-y-3 max-w-xl">
+                    <span className="hf-badge hf-badge-teal">
+                      <Sparkles className="w-3.5 h-3.5" /> Recommended next step
+                    </span>
+                    <h2 className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[var(--hf-text)]">
+                      Upload and analyze your master resume
+                    </h2>
+                    <p className="text-xs sm:text-sm leading-relaxed text-[var(--hf-text-secondary)]">
+                      Calculate your 4-part ATS compatibility score, uncover missing keywords, and unlock personalized job matching.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1 text-xs">
+                      <span className="inline-flex items-center gap-2 font-semibold text-[var(--hf-text)]">
+                        <span className="w-5 h-5 rounded-full bg-[var(--hf-btn-primary-bg)] text-[var(--hf-btn-primary-text)] text-[11px] font-bold flex items-center justify-center">1</span>
+                        Score resume
+                      </span>
+                      <ChevronRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)]" />
+                      <span className="inline-flex items-center gap-2 text-[var(--hf-text-muted)]">
+                        <span className="w-5 h-5 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] text-[11px] font-semibold flex items-center justify-center">2</span>
+                        Match live jobs
+                      </span>
+                      <ChevronRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)]" />
+                      <span className="inline-flex items-center gap-2 text-[var(--hf-text-muted)]">
+                        <span className="w-5 h-5 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] text-[11px] font-semibold flex items-center justify-center">3</span>
+                        Practice drills
+                      </span>
+                    </div>
+                  </div>
+                  <div className="shrink-0 flex flex-col items-stretch md:items-end gap-2">
+                    <button 
+                      onClick={() => navigate('/analyzer')}
+                      className="group hf-btn-primary min-h-[44px] px-5 py-2.5 gap-2 rounded-lg"
+                    >
+                      <FileText className="w-4 h-4" />
+                      <span>Upload resume</span>
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                    <span className="text-[11px] text-[var(--hf-text-muted)] text-center md:text-right">PDF, DOCX &amp; images</span>
+                  </div>
                 </div>
-                <h2 className="font-serif-display text-2xl sm:text-3xl tracking-tight text-[var(--hf-text)]">
-                  Upload and analyze your master resume
-                </h2>
-                <p className="text-xs sm:text-sm leading-relaxed text-[var(--hf-text-secondary)]">
-                  To calculate ATS match scores, discover tailored roles, and practice focused interview questions, upload your resume or paste its text.
-                </p>
-                {/* Connected Inline Step Trail (No Nested Boxes) */}
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1 text-xs">
-                  <span className="inline-flex items-center gap-2 font-semibold text-[var(--hf-text)]">
-                    <span className="w-5 h-5 rounded-full bg-[var(--hf-cta)] text-white text-[11px] font-bold flex items-center justify-center">1</span>
-                    Score resume
-                  </span>
-                  <ChevronRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)]" />
-                  <span className="inline-flex items-center gap-2 text-[var(--hf-text-muted)]">
-                    <span className="w-5 h-5 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] text-[11px] font-semibold flex items-center justify-center">2</span>
-                    Discover target jobs
-                  </span>
-                  <ChevronRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)]" />
-                  <span className="inline-flex items-center gap-2 text-[var(--hf-text-muted)]">
-                    <span className="w-5 h-5 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] text-[11px] font-semibold flex items-center justify-center">3</span>
-                    Practice interview
-                  </span>
+              </div>
+            ) : !hasJobs ? (
+              <div className="hf-card hf-glow-frame p-6 sm:p-7">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="space-y-2 max-w-xl">
+                    <span className="hf-badge hf-badge-teal">
+                      <Search className="w-3.5 h-3.5" /> Next recommended step
+                    </span>
+                    <h2 className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[var(--hf-text)]">
+                      Discover matching jobs for your profile
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">
+                      Your resume is evaluated. Discover curated openings ranked against your skillset and start tracking your pipeline.
+                    </p>
+                  </div>
+                  <button 
+                    onClick={() => navigate('/finder')}
+                    className="group hf-btn-primary min-h-[44px] px-5 py-2.5 gap-2 rounded-lg shrink-0"
+                  >
+                    <Search className="w-4 h-4" />
+                    <span>Discover jobs</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  </button>
                 </div>
               </div>
-              <div className="shrink-0 flex flex-col items-stretch md:items-end gap-2">
-                <button 
-                  onClick={() => navigate('/analyzer')}
-                  className="hf-btn-primary min-h-[46px] px-6 py-3 gap-2 rounded-full"
-                >
-                  <FileText className="w-4 h-4" /> Upload resume
-                </button>
-                <span className="text-[11px] text-[var(--hf-text-muted)] text-center md:text-right">Supports PDF, DOCX &amp; images</span>
+            ) : stats.interviews > 0 ? (
+              <div className="hf-card hf-glow-frame p-6 sm:p-7">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="space-y-2 max-w-xl">
+                    <span className="hf-badge hf-badge-teal">
+                      <Mic className="w-3.5 h-3.5" /> Active interview preparation
+                    </span>
+                    <h2 className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[var(--hf-text)]">
+                      Prepare for your upcoming interview
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">
+                      You have {stats.interviews} application{stats.interviews === 1 ? '' : 's'} in the interview stage. Run mock technical and STAR drills to sharpen your answers.
+                    </p>
+                  </div>
+                  <button 
+                    onClick={() => navigate('/interview')}
+                    className="group hf-btn-primary min-h-[44px] px-5 py-2.5 gap-2 rounded-lg shrink-0"
+                  >
+                    <Mic className="w-4 h-4" />
+                    <span>Practice mock interview</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                </div>
               </div>
-            </div>
-          </div>
-        ) : !hasJobs ? (
-          <div className="hf-card p-6 sm:p-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-2 max-w-2xl">
-                <span className="hf-badge hf-badge-cta">
-                  <Search className="w-3.5 h-3.5" /> Next recommended step
-                </span>
-                <h2 className="font-serif-display text-2xl sm:text-3xl tracking-tight text-[var(--hf-text)]">
-                  Discover matching jobs for your profile
-                </h2>
-                <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">
-                  Your resume is evaluated. Discover curated positions matching your skillset and start tracking your pipeline.
-                </p>
+            ) : (
+              <div className="hf-card hf-glow-frame p-6 sm:p-7">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="space-y-2 max-w-xl">
+                    <span className="hf-badge hf-badge-teal">
+                      <CheckCircle2 className="w-3.5 h-3.5" /> Pipeline active
+                    </span>
+                    <h2 className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-[var(--hf-text)]">
+                      Keep application momentum high
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">
+                      Track new openings or run mock drills to stay interview-ready while applications are under review.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button 
+                      onClick={() => navigate('/jobs')}
+                      className="hf-btn-primary min-h-[42px] px-4 py-2 gap-2 rounded-lg text-xs sm:text-sm"
+                    >
+                      <Plus className="w-4 h-4" /> Track job
+                    </button>
+                    <button 
+                      onClick={() => navigate('/interview')}
+                      className="hf-btn-secondary min-h-[42px] px-4 py-2 gap-2 rounded-lg text-xs sm:text-sm"
+                    >
+                      <Mic className="w-4 h-4" /> Practice drill
+                    </button>
+                  </div>
+                </div>
               </div>
-              <button 
-                onClick={() => navigate('/finder')}
-                className="hf-btn-primary min-h-[46px] px-6 py-3 gap-2 rounded-full shrink-0"
-              >
-                <Search className="w-4 h-4" /> Discover jobs
-              </button>
-            </div>
-          </div>
-        ) : stats.interviews > 0 ? (
-          <div className="hf-card p-6 sm:p-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-2 max-w-2xl">
-                <span className="hf-badge hf-badge-cta">
-                  <Mic className="w-3.5 h-3.5" /> Active interview preparation
-                </span>
-                <h2 className="font-serif-display text-2xl sm:text-3xl tracking-tight text-[var(--hf-text)]">
-                  Prepare for your upcoming interview
-                </h2>
-                <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">
-                  You have {stats.interviews} application{stats.interviews === 1 ? '' : 's'} in the interview stage. Conduct mock behavioral and technical drills to refine your responses.
-                </p>
-              </div>
-              <button 
-                onClick={() => navigate('/interview')}
-                className="hf-btn-primary min-h-[46px] px-6 py-3 gap-2 rounded-full shrink-0"
-              >
-                <Mic className="w-4 h-4" /> Practice mock interview
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div className="hf-card p-6 sm:p-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-2 max-w-2xl">
-                <span className="hf-badge hf-badge-teal">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Pipeline active
-                </span>
-                <h2 className="font-serif-display text-2xl sm:text-3xl tracking-tight text-[var(--hf-text)]">
-                  Continue application momentum
-                </h2>
-                <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)]">
-                  Track new openings or run mock drills to keep your interview readiness high while applications are reviewed.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
+            )}
+          </FadeInSection>
+
+          {/* 2. Stripe/Linear Style Pipeline Ledger & Recent Applications Table */}
+          <FadeInSection delay={0.08}>
+            <SpotlightCard hoverLift={false} className="p-6 sm:p-7">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--hf-border)]">
+                <div>
+                  <span className="text-xs font-medium text-[var(--hf-text-muted)] block">Application pipeline</span>
+                  <h2 className="font-sans text-lg sm:text-xl font-semibold tracking-tight text-[var(--hf-text)] mt-0.5">
+                    Recent applications &amp; stage conversion
+                  </h2>
+                </div>
                 <button 
                   onClick={() => navigate('/jobs')}
-                  className="hf-btn-primary min-h-[44px] px-5 py-2.5 gap-2 rounded-full"
+                  className="hf-btn-secondary min-h-[36px] px-3.5 py-1.5 gap-1.5 rounded-lg text-xs self-start sm:self-center"
                 >
-                  <Plus className="w-4 h-4" /> Track job
-                </button>
-                <button 
-                  onClick={() => navigate('/interview')}
-                  className="hf-btn-secondary min-h-[44px] px-5 py-2.5 gap-2 rounded-full"
-                >
-                  <Mic className="w-4 h-4" /> Practice drill
+                  <span>Open tracker</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[var(--hf-text-secondary)]" />
                 </button>
               </div>
-            </div>
-          </div>
-        )}
-      </FadeInSection>
 
-      {/* ========================================================================= */}
-      {/* 2 & 3. RESUME READINESS & UPCOMING INTERVIEWS                              */}
-      {/* ========================================================================= */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        {/* 2. Current Resume Score */}
-        <FadeInSection delay={0.05}>
-          <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between">
-            <div>
-              <div className="flex justify-between items-center mb-5">
-                <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] rounded-xl flex items-center justify-center text-[var(--hf-cta)]">
-                  <FileText className="w-4 h-4 text-[var(--hf-cta)]" />
+              {/* Funnel Stage Progress Bar */}
+              <div className="py-5 border-b border-[var(--hf-border)] space-y-2.5">
+                <div className="flex items-center justify-between text-xs text-[var(--hf-text-secondary)]">
+                  <span className="font-medium">Stage distribution</span>
+                  <span className="font-mono text-[11px] font-semibold text-[var(--hf-text)] tabular-nums">
+                    {stats.totalJobs > 0 ? `${Math.round(((stats.interviews + stats.offers) / Math.max(1, stats.totalJobs)) * 100)}% interview rate` : '0 tracked'}
+                  </span>
                 </div>
-                <span className="hf-badge hf-badge-cta">
-                  Resume ATS match
-                </span>
+                <div className="w-full h-2 rounded-full bg-[var(--hf-surface-secondary)] overflow-hidden flex gap-0.5">
+                  {stats.totalJobs > 0 ? (
+                    <>
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${Math.max(8, ((stats.totalJobs - stats.interviews - stats.offers) / Math.max(1, stats.totalJobs)) * 100)}%` }}
+                        transition={{ duration: 0.7 }}
+                        className="h-full rounded-full bg-[var(--hf-text)]"
+                        title="Applied"
+                      />
+                      {stats.interviews > 0 && (
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${(stats.interviews / Math.max(1, stats.totalJobs)) * 100}%` }}
+                          transition={{ duration: 0.7, delay: 0.1 }}
+                          className="h-full rounded-full bg-[var(--hf-warning)]"
+                          title="Interviewing"
+                        />
+                      )}
+                      {stats.offers > 0 && (
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${(stats.offers / Math.max(1, stats.totalJobs)) * 100}%` }}
+                          transition={{ duration: 0.7, delay: 0.2 }}
+                          className="h-full rounded-full bg-[var(--hf-success)]"
+                          title="Offers"
+                        />
+                      )}
+                    </>
+                  ) : (
+                    <div className="h-full w-1/4 rounded-full bg-[var(--hf-border-hover)]/40" />
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center gap-4 pt-0.5 text-[11px] text-[var(--hf-text-secondary)]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[var(--hf-text)]" />
+                    Applied ({Math.max(0, stats.totalJobs - stats.interviews - stats.offers)})
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[var(--hf-warning)]" />
+                    Interview ({stats.interviews})
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[var(--hf-success)]" />
+                    Offer ({stats.offers})
+                  </span>
+                </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-4 border-b border-[var(--hf-border)]">
-                <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--hf-text-muted)] mb-1">
-                    Resume compatibility
-                  </h3>
-                  <p className="text-base font-semibold text-[var(--hf-text)]">
+              {/* Stripe/Linear Hairline Recent Applications Rows */}
+              {rawJobsList.length > 0 ? (
+                <div className="divide-y divide-[var(--hf-border)] pt-2">
+                  {rawJobsList.slice(0, 4).map((job: any, idx: number) => {
+                    const statusTone =
+                      job.status === 'Offer'
+                        ? 'status-pill status-offer'
+                        : job.status === 'Interview'
+                        ? 'status-pill status-interview'
+                        : job.status === 'Rejected'
+                        ? 'status-pill status-rejected'
+                        : 'status-pill status-applied';
+                    return (
+                      <div
+                        key={job.id || idx}
+                        onClick={() => navigate('/jobs')}
+                        className="py-3 flex items-center justify-between gap-4 hover:bg-[var(--hf-surface-secondary)]/45 -mx-3 px-3 rounded-lg transition-colors cursor-pointer group"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-8 h-8 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-xs font-semibold text-[var(--hf-text)] shrink-0">
+                            {(job.company || 'C')[0].toUpperCase()}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs sm:text-sm font-semibold text-[var(--hf-text)] truncate">
+                              {job.role || 'Target Role'}
+                            </p>
+                            <p className="text-[11px] text-[var(--hf-text-muted)] truncate">
+                              {job.company || 'Company'}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2.5 shrink-0">
+                          <span className={statusTone}>{job.status || 'Applied'}</span>
+                          <ChevronRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)] opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="py-7 text-center space-y-2">
+                  <p className="text-xs font-semibold text-[var(--hf-text)]">No applications tracked yet</p>
+                  <p className="text-xs text-[var(--hf-text-secondary)] max-w-sm mx-auto">
+                    Add your first target role or save matched openings from Job Finder to track conversion here.
+                  </p>
+                </div>
+              )}
+            </SpotlightCard>
+          </FadeInSection>
+
+          {/* 3. Skill Gaps & Learning Focus Strip */}
+          <FadeInSection delay={0.12}>
+            <SpotlightCard className="p-6 sm:p-7">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-text)]">
+                    <GraduationCap className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-[var(--hf-text)]">Skill gaps from latest audit</h3>
+                    <p className="text-[11px] text-[var(--hf-text-muted)]">High-leverage keywords to strengthen role fit</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => navigate('/learning')}
+                  className="hf-btn-secondary min-h-[34px] px-3.5 py-1.5 text-xs rounded-lg gap-1.5 self-start sm:self-center"
+                >
+                  <span>Learning roadmap</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              {stats.missingKeywords && stats.missingKeywords.length > 0 ? (
+                <div className="flex flex-wrap gap-2">
+                  {stats.missingKeywords.slice(0, 10).map((skill, idx) => (
+                    <motion.span 
+                      key={idx}
+                      initial={{ opacity: 0, scale: 0.94 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: idx * 0.03 }}
+                      className="px-3 py-1 rounded-full text-xs font-medium bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] text-[var(--hf-text)]"
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed">
+                  No skill gaps identified yet. Run a resume audit against a target job description to surface priority skills here.
+                </p>
+              )}
+            </SpotlightCard>
+          </FadeInSection>
+        </div>
+
+        {/* RIGHT 4 COLUMNS: LIVE TELEMETRY RAIL (ATS RING + TABBED INTERVIEWS / 7-DAY PULSE) */}
+        <div className="lg:col-span-4 space-y-6">
+          {/* ATS Readiness Anchor Card */}
+          <FadeInSection delay={0.06}>
+            <SpotlightCard className="p-6 flex flex-col justify-between gap-5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-[var(--hf-text)]">ATS Compatibility</span>
+                <span className="hf-badge hf-badge-teal">4-pillar audit</span>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 py-2 border-y border-[var(--hf-border)]">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[var(--hf-text)]">
                     {stats.latestResumeScore >= 80
                       ? 'Strong ATS alignment'
                       : stats.latestResumeScore >= 60
                       ? 'Competitive baseline'
                       : stats.latestResumeScore > 0
-                      ? 'Needs keyword & metric refinement'
+                      ? 'Needs metric polish'
                       : 'Not evaluated yet'}
                   </p>
                   {latestTargetRole && (
-                    <p className="text-xs text-[var(--hf-text-secondary)] mt-1">
-                      Target: <strong className="text-[var(--hf-text)] font-semibold">{latestTargetRole}</strong>
+                    <p className="text-xs text-[var(--hf-text-secondary)] mt-1 truncate">
+                      {latestTargetRole}
                     </p>
                   )}
                   {latestAnalysisDate && (
@@ -888,336 +1068,128 @@ export default function Dashboard() {
                     </p>
                   )}
                 </div>
-
-                <AnimatedCircularGauge
-                  score={stats.latestResumeScore}
-                  size={80}
-                  strokeWidth={6}
-                />
+                <AnimatedCircularGauge score={stats.latestResumeScore} size={74} strokeWidth={6} />
               </div>
 
-              <p className="text-xs leading-relaxed text-[var(--hf-text-secondary)]">
-                {stats.latestResumeScore > 0 ? (
-                  stats.missingKeywords.length > 0 ? (
-                    `Identified skill gaps: ${stats.missingKeywords.slice(0, 3).join(', ')}. Optimize in the Resume Analyzer.`
-                  ) : (
-                    "Your resume aligns cleanly with target technical job listings."
-                  )
-                ) : (
-                  "Upload your master resume to calculate 4-category ATS scoring and identified keyword gaps."
-                )}
-              </p>
-            </div>
-
-            <div className="pt-5 border-t border-[var(--hf-border)] mt-5">
               <button 
                 onClick={() => navigate('/analyzer')}
-                className="hf-btn-secondary min-h-[42px] w-full py-2.5 px-4 text-xs sm:text-sm font-semibold gap-2"
+                className="hf-btn-secondary min-h-[40px] w-full py-2 px-4 text-xs font-semibold rounded-lg gap-1.5"
               >
-                <span>Audit in resume analyzer</span>
-                <ArrowRight className="w-4 h-4 text-[var(--hf-text-secondary)]" />
+                <span>Open resume analyzer</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[var(--hf-text-secondary)]" />
               </button>
-            </div>
-          </SpotlightCard>
-        </FadeInSection>
+            </SpotlightCard>
+          </FadeInSection>
 
-        {/* 3. Upcoming Interviews — Clean Hairline Rows */}
-        <FadeInSection delay={0.1}>
-          <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between">
-            <div>
-              <div className="flex justify-between items-center mb-4 pb-3.5 border-b border-[var(--hf-border)]">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] rounded-xl flex items-center justify-center text-[var(--hf-cta)]">
-                    <Calendar className="w-4 h-4 text-[var(--hf-cta)]" />
-                  </div>
-                  <h3 className="text-sm font-semibold text-[var(--hf-text)]">Upcoming interviews</h3>
-                </div>
-                <span className="hf-badge">
-                  {stats.upcomingEvents.length} scheduled
-                </span>
-              </div>
-
-              <div>
-                {stats.upcomingEvents.length > 0 ? (
-                  <div className="divide-y divide-[var(--hf-border)]">
-                    {stats.upcomingEvents.map((event, idx) => (
-                      <div 
-                        key={idx} 
-                        className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          {event.hasRealDate && event.month && event.day ? (
-                            <div className="bg-[var(--hf-surface-secondary)] px-2.5 py-1.5 rounded-lg border border-[var(--hf-border)] text-center shrink-0 min-w-[44px]">
-                              <span className="text-[10px] font-semibold text-[var(--hf-cta)] uppercase block leading-none">{event.month}</span>
-                              <span className="text-sm font-bold text-[var(--hf-text)] tabular-nums leading-none mt-1 block">{event.day}</span>
-                            </div>
-                          ) : (
-                            <div className="bg-[var(--hf-surface-secondary)] p-2.5 rounded-xl text-[var(--hf-cta)] shrink-0">
-                              <Briefcase className="w-4 h-4 text-[var(--hf-cta)]" />
-                            </div>
-                          )}
-                          <div className="min-w-0">
-                            <h4 className="font-semibold text-[var(--hf-text)] text-xs sm:text-sm truncate">{event.title}</h4>
-                            <p className="text-[11px] text-[var(--hf-text-secondary)] mt-0.5 truncate">
-                              {event.hasRealDate && event.formattedDate ? `Scheduled for ${event.formattedDate}` : 'In interview stage'}
-                            </p>
-                          </div>
-                        </div>
-
-                        <button 
-                          onClick={() => navigate('/interview')}
-                          className="hf-btn-primary min-h-[36px] px-3.5 py-1.5 text-xs rounded-full shrink-0"
-                        >
-                          Prep round
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="py-8 text-center space-y-1.5">
-                    <p className="text-xs font-semibold text-[var(--hf-text)]">No upcoming interviews scheduled</p>
-                    <p className="text-xs text-[var(--hf-text-secondary)] max-w-sm mx-auto leading-relaxed">
-                      Move any application in your Job Tracker to the &ldquo;Interview&rdquo; stage to surface prep shortcuts here.
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="pt-5 border-t border-[var(--hf-border)] mt-5">
-              <button 
-                onClick={() => navigate('/interview')}
-                className="hf-btn-secondary min-h-[42px] w-full py-2.5 px-4 text-xs sm:text-sm font-semibold gap-2"
-              >
-                <span>Practice in interview lab</span>
-                <ArrowRight className="w-4 h-4 text-[var(--hf-text-secondary)]" />
-              </button>
-            </div>
-          </SpotlightCard>
-        </FadeInSection>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* 4. APPLICATION PROGRESS — OPEN HAIRLINE STAT LEDGER (NO NESTED BOXES)     */}
-      {/* ========================================================================= */}
-      <FadeInSection delay={0.12} className="mb-8">
-        <SpotlightCard hoverLift={false} className="p-6 sm:p-7">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[var(--hf-border)]">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <Briefcase className="w-4 h-4 text-[var(--hf-cta)]" />
-                <span className="text-xs font-semibold text-[var(--hf-cta)]">Application progress</span>
-              </div>
-              <h2 className="font-serif-display text-2xl tracking-tight text-[var(--hf-text)]">
-                Job pipeline summary
-              </h2>
-            </div>
-            <button 
-              onClick={() => navigate('/jobs')}
-              className="hf-btn-secondary min-h-[40px] px-4 py-2 gap-2 rounded-full text-xs self-start sm:self-center"
-            >
-              <span>Manage job tracker</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[var(--hf-text-secondary)]" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 divide-x divide-[var(--hf-border)]">
-            <div className="pr-4 sm:pr-6">
-              <p className="text-xs font-medium text-[var(--hf-text-muted)]">Total tracked</p>
-              <p className="font-sans text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-[var(--hf-text)] mt-1">
-                <AnimatedCounter value={stats.totalJobs} />
-              </p>
-              <p className="text-[11px] text-[var(--hf-text-secondary)] mt-1">Active pipeline</p>
-            </div>
-            <div className="pl-4 sm:px-6">
-              <p className="text-xs font-medium text-[var(--hf-text-muted)]">Interviews</p>
-              <p className="font-sans text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-[var(--hf-cta)] mt-1">
-                <AnimatedCounter value={stats.interviews} />
-              </p>
-              <p className="text-[11px] text-[var(--hf-text-secondary)] mt-1">In interview stage</p>
-            </div>
-            <div className="pr-4 sm:px-6 md:border-l border-l-0 border-[var(--hf-border)]">
-              <p className="text-xs font-medium text-[var(--hf-text-muted)]">Offers</p>
-              <p 
-                className="font-sans text-2xl sm:text-3xl font-bold tracking-tight tabular-nums mt-1"
-                style={{ color: stats.offers > 0 ? 'var(--hf-success)' : 'var(--hf-text)' }}
-              >
-                <AnimatedCounter value={stats.offers} />
-              </p>
-              <p className="text-[11px] text-[var(--hf-text-secondary)] mt-1">Offers received</p>
-            </div>
-            <div className="pl-4 sm:pl-6">
-              <p className="text-xs font-medium text-[var(--hf-text-muted)]">Avg. practice score</p>
-              <p className="font-sans text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-[var(--hf-text)] mt-1">
-                {stats.simulationsRun > 0 ? <AnimatedCounter value={stats.interviewReadiness} suffix="%" /> : '—'}
-              </p>
-              <p className="text-[11px] text-[var(--hf-text-secondary)] mt-1">
-                {stats.simulationsRun} drill{stats.simulationsRun === 1 ? '' : 's'} completed
-              </p>
-            </div>
-          </div>
-
-          {/* Visual Multi-Stage Funnel Progress Bar */}
-          {stats.totalJobs > 0 && (
-            <div className="mt-6 pt-5 border-t border-[var(--hf-border)] space-y-2">
-              <div className="flex items-center justify-between text-xs text-[var(--hf-text-secondary)]">
-                <span className="font-medium">Pipeline stage distribution</span>
-                <span className="font-mono text-[11px]">
-                  {Math.round(((stats.interviews + stats.offers) / Math.max(1, stats.totalJobs)) * 100)}% interview conversion
-                </span>
-              </div>
-              <div className="w-full h-2 rounded-full bg-[var(--hf-surface-secondary)] overflow-hidden flex gap-0.5">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${Math.max(8, ((stats.totalJobs - stats.interviews - stats.offers) / Math.max(1, stats.totalJobs)) * 100)}%` }}
-                  transition={{ duration: 0.7 }}
-                  className="h-full rounded-full bg-[var(--hf-text)]"
-                  title="Applied"
-                />
-                {stats.interviews > 0 && (
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${(stats.interviews / Math.max(1, stats.totalJobs)) * 100}%` }}
-                    transition={{ duration: 0.7, delay: 0.1 }}
-                    className="h-full rounded-full bg-[var(--hf-cta)]"
-                    title="Interviewing"
-                  />
-                )}
-                {stats.offers > 0 && (
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${(stats.offers / Math.max(1, stats.totalJobs)) * 100}%` }}
-                    transition={{ duration: 0.7, delay: 0.2 }}
-                    className="h-full rounded-full bg-[var(--hf-success)]"
-                    title="Offers"
-                  />
-                )}
-              </div>
-              <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] text-[var(--hf-text-secondary)]">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[var(--hf-text)]" />
-                  Applied ({Math.max(0, stats.totalJobs - stats.interviews - stats.offers)})
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[var(--hf-cta)]" />
-                  Interview ({stats.interviews})
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[var(--hf-success)]" />
-                  Offer ({stats.offers})
-                </span>
-              </div>
-            </div>
-          )}
-        </SpotlightCard>
-      </FadeInSection>
-
-      {/* ========================================================================= */}
-      {/* 5 & 6. SKILL GAPS & LAST 7 DAYS                                           */}
-      {/* ========================================================================= */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        {/* 5. Skill Gaps from latest analysis */}
-        <FadeInSection delay={0.14}>
-          <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between">
-            <div>
-              <div className="flex justify-between items-center mb-4">
-                <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] rounded-xl flex items-center justify-center text-[var(--hf-cta)]">
-                  <GraduationCap className="w-4 h-4 text-[var(--hf-cta)]" />
-                </div>
-                <span className="hf-badge hf-badge-cta">
-                  Learning focus
-                </span>
-              </div>
-
-              <h3 className="text-sm font-semibold text-[var(--hf-text)] mb-1">
-                Skill gaps from your latest analysis
-              </h3>
-              <p className="text-xs text-[var(--hf-text-secondary)] mb-4">
-                Identified competencies recommended to strengthen your target role readiness.
-              </p>
-
-              {stats.missingKeywords && stats.missingKeywords.length > 0 ? (
-                <div className="flex flex-wrap gap-2">
-                  {stats.missingKeywords.slice(0, 8).map((skill, idx) => (
-                    <motion.span 
-                      key={idx}
-                      initial={{ opacity: 0, scale: 0.92 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: idx * 0.04 }}
-                      className="px-3 py-1 rounded-full text-xs font-medium bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] text-[var(--hf-text)]"
+          {/* Progressive Disclosure Tabbed Rail: Upcoming Interviews | 7-Day Activity */}
+          <FadeInSection delay={0.12}>
+            <SpotlightCard className="p-6 flex flex-col justify-between gap-5">
+              <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)]">
+                {([
+                  { id: 'interviews', label: `Interviews (${stats.upcomingEvents.length})` },
+                  { id: 'activity', label: '7-Day Pulse' },
+                ] as const).map((tab) => {
+                  const isActive = rightRailTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setRightRailTab(tab.id)}
+                      className={`relative py-1.5 px-2.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                        isActive ? 'text-[var(--hf-text)] font-semibold' : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]'
+                      }`}
                     >
-                      {skill}
-                    </motion.span>
-                  ))}
-                </div>
-              ) : (
-                <p className="py-4 text-xs text-[var(--hf-text-secondary)] leading-relaxed border-t border-[var(--hf-border)]">
-                  No skill gaps identified yet. Run a resume analysis against a target job to generate focused learning recommendations.
-                </p>
-              )}
-            </div>
+                      {isActive && (
+                        <motion.span
+                          layoutId="dashboard-rail-tab"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-md bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs -z-0"
+                        />
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
-            <div className="pt-5 border-t border-[var(--hf-border)] mt-5">
+              <AnimatePresence mode="wait" initial={false}>
+                {rightRailTab === 'interviews' ? (
+                  <motion.div
+                    key="rail-interviews"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    {stats.upcomingEvents.length > 0 ? (
+                      <div className="divide-y divide-[var(--hf-border)]">
+                        {stats.upcomingEvents.slice(0, 4).map((event, idx) => (
+                          <div key={idx} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <h4 className="font-semibold text-[var(--hf-text)] text-xs truncate">{event.company}</h4>
+                              <p className="text-[11px] text-[var(--hf-text-secondary)] truncate">{event.role}</p>
+                            </div>
+                            <button
+                              onClick={() => navigate('/interview')}
+                              className="hf-btn-secondary min-h-[30px] px-2.5 py-1 text-[11px] rounded-md shrink-0"
+                            >
+                              Prep
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="py-6 text-center space-y-1.5">
+                        <p className="text-xs font-semibold text-[var(--hf-text)]">No interviews scheduled</p>
+                        <p className="text-[11px] text-[var(--hf-text-secondary)] leading-relaxed">
+                          Move any tracked role to &ldquo;Interview&rdquo; to surface prep shortcuts here.
+                        </p>
+                      </div>
+                    )}
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="rail-activity"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16 }}
+                    className="space-y-3"
+                  >
+                    <div className="flex items-baseline gap-2 pb-2 border-b border-[var(--hf-border)]">
+                      <span className="font-sans text-2xl font-bold tracking-tight tabular-nums text-[var(--hf-text)]">
+                        <AnimatedCounter value={stats.weeklyMilestoneCount} />
+                      </span>
+                      <span className="text-xs text-[var(--hf-text-secondary)]">actions this week</span>
+                    </div>
+                    <div className="divide-y divide-[var(--hf-border)] text-xs">
+                      <div className="py-2 flex items-center justify-between">
+                        <span className="text-[var(--hf-text-secondary)]">Applications tracked</span>
+                        <span className="font-mono font-semibold tabular-nums text-[var(--hf-text)]">{stats.weeklyJobsCount}</span>
+                      </div>
+                      <div className="py-2 flex items-center justify-between">
+                        <span className="text-[var(--hf-text-secondary)]">Resumes evaluated</span>
+                        <span className="font-mono font-semibold tabular-nums text-[var(--hf-text)]">{stats.weeklyResumesCount}</span>
+                      </div>
+                      <div className="py-2 flex items-center justify-between">
+                        <span className="text-[var(--hf-text-secondary)]">Mock interview drills</span>
+                        <span className="font-mono font-semibold tabular-nums text-[var(--hf-text)]">{stats.weeklySimulationsCount}</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
               <button 
-                onClick={() => navigate('/learning')}
-                className="hf-btn-secondary min-h-[42px] w-full py-2.5 px-4 gap-2"
+                onClick={() => navigate(rightRailTab === 'interviews' ? '/interview' : '/jobs')}
+                className="hf-btn-secondary min-h-[40px] w-full py-2 px-4 text-xs font-semibold rounded-lg gap-1.5"
               >
-                <span>View learning roadmap</span>
-                <ArrowRight className="w-4 h-4 text-[var(--hf-text-secondary)]" />
+                <span>{rightRailTab === 'interviews' ? 'Open interview lab' : 'Review full pipeline'}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[var(--hf-text-secondary)]" />
               </button>
-            </div>
-          </SpotlightCard>
-        </FadeInSection>
-
-        {/* 6. Last 7 Days — Clean Hairline Rows */}
-        <FadeInSection delay={0.18}>
-          <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between">
-            <div>
-              <div className="flex justify-between items-center mb-4">
-                <div className="w-9 h-9 bg-[var(--hf-surface-secondary)] rounded-xl flex items-center justify-center text-[var(--hf-cta)]">
-                  <Activity className="w-4 h-4 text-[var(--hf-cta)]" />
-                </div>
-                <span className="hf-badge">
-                  7-day activity
-                </span>
-              </div>
-
-              <div className="flex items-baseline gap-2 mb-4 pb-3 border-b border-[var(--hf-border)]">
-                <span className="font-sans text-3xl font-bold tracking-tight tabular-nums text-[var(--hf-text)]">
-                  <AnimatedCounter value={stats.weeklyMilestoneCount} />
-                </span>
-                <span className="text-xs font-medium text-[var(--hf-text-secondary)]">
-                  actions completed this week
-                </span>
-              </div>
-
-              <div className="divide-y divide-[var(--hf-border)] text-xs">
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-[var(--hf-text-secondary)]">Applications tracked</span>
-                  <span className="font-mono font-semibold tabular-nums text-[var(--hf-text)]">{stats.weeklyJobsCount}</span>
-                </div>
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-[var(--hf-text-secondary)]">Resumes evaluated</span>
-                  <span className="font-mono font-semibold tabular-nums text-[var(--hf-text)]">{stats.weeklyResumesCount}</span>
-                </div>
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-[var(--hf-text-secondary)]">Mock interview drills</span>
-                  <span className="font-mono font-semibold tabular-nums text-[var(--hf-text)]">{stats.weeklySimulationsCount}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-5 border-t border-[var(--hf-border)] mt-5">
-              <button 
-                onClick={() => navigate('/jobs')}
-                className="hf-btn-secondary min-h-[42px] w-full py-2.5 px-4 gap-2"
-              >
-                <span>Review pipeline activity</span>
-                <ArrowRight className="w-4 h-4 text-[var(--hf-text-secondary)]" />
-              </button>
-            </div>
-          </SpotlightCard>
-        </FadeInSection>
+            </SpotlightCard>
+          </FadeInSection>
+        </div>
       </div>
 
       {/* ========================================================================= */}

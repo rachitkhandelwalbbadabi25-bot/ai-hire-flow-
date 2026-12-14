@@ -470,3 +470,56 @@ export function HeroCursorSpotlight({ className = '' }: { className?: string }) 
     />
   );
 }
+
+/**
+ * 10. MiniSparkline — Mercury / Stripe inline animated SVG trend curve
+ */
+export function MiniSparkline({
+  data,
+  color = 'var(--hf-success)',
+  width = 76,
+  height = 26,
+  className = '',
+}: {
+  data: number[];
+  color?: string;
+  width?: number;
+  height?: number;
+  className?: string;
+}) {
+  const safe = data.length >= 2 ? data : [0, 0];
+  const min = Math.min(...safe);
+  const max = Math.max(...safe);
+  const range = Math.max(1, max - min);
+  const pad = 3;
+
+  const points = safe.map((v, i) => {
+    const x = pad + (i / (safe.length - 1)) * (width - pad * 2);
+    const y = height - pad - ((v - min) / range) * (height - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+
+  const d = `M ${points.join(' L ')}`;
+
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      fill="none"
+      className={cn('shrink-0 overflow-visible', className)}
+      aria-hidden="true"
+    >
+      <motion.path
+        d={d}
+        stroke={color}
+        strokeWidth={1.75}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={{ pathLength: 0, opacity: 0.4 }}
+        animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      />
+    </svg>
+  );
+}

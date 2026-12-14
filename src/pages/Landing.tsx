@@ -137,6 +137,7 @@ export default function Landing() {
   const [activeHeroTab, setActiveHeroTab] = useState<HeroTabId>('audit');
   const [isHeroPaused, setIsHeroPaused] = useState(false);
   const [heroXyzApplied, setHeroXyzApplied] = useState(false);
+  const [bentoBulletMode, setBentoBulletMode] = useState<'before' | 'after'>('after');
   const [selectedRole, setSelectedRole] = useState<RoleBenchmarkId>('frontend');
 
   useEffect(() => {
@@ -796,14 +797,32 @@ export default function Landing() {
               </SpotlightCard>
             </FadeInSection>
 
-            {/* Flagship 2: Resume Editor */}
+            {/* Flagship 2: Resume Editor — Interactive Before / After Toggle Bento */}
             <FadeInSection delay={0.08} className="lg:col-span-5">
               <SpotlightCard className="p-6 sm:p-8 h-full flex flex-col justify-between space-y-6">
                 <div className="space-y-3">
-                  <span className="hf-badge">
-                    <FileEdit className="w-3.5 h-3.5 text-[var(--hf-cta)]" /> Single-Column Builder
-                  </span>
-                  <h3 className="font-serif-display text-2xl sm:text-[1.65rem] text-[var(--hf-text)] leading-tight">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="hf-badge">
+                      <FileEdit className="w-3.5 h-3.5 text-[var(--hf-text)]" /> Single-Column Builder
+                    </span>
+                    <div className="inline-flex items-center p-0.5 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)]">
+                      {(['before', 'after'] as const).map((mode) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          onClick={() => setBentoBulletMode(mode)}
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                            bentoBulletMode === mode
+                              ? 'bg-[var(--hf-surface)] text-[var(--hf-text)] font-semibold shadow-2xs'
+                              : 'text-[var(--hf-text-muted)] hover:text-[var(--hf-text)]'
+                          }`}
+                        >
+                          {mode === 'before' ? 'Before' : 'After XYZ'}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <h3 className="font-sans text-2xl font-semibold tracking-tight text-[var(--hf-text)] leading-tight">
                     Resume Editor
                   </h3>
                   <p className="text-sm text-[var(--hf-text-secondary)] leading-relaxed">
@@ -811,18 +830,45 @@ export default function Landing() {
                   </p>
                 </div>
 
-                <div className="border-l-2 border-[var(--hf-success)] pl-4 py-1 space-y-1.5">
-                  <span className="text-[11px] font-semibold text-[var(--hf-success)] block">
-                    Inline XYZ rewrite
-                  </span>
-                  <p className="text-xs sm:text-sm text-[var(--hf-text)] leading-relaxed">
-                    &ldquo;Reduced p95 API latency <strong className="text-[var(--hf-cta)]">38%</strong> using Redis read-through caching across 90k daily requests.&rdquo;
-                  </p>
-                </div>
+                <AnimatePresence mode="wait" initial={false}>
+                  {bentoBulletMode === 'after' ? (
+                    <motion.div
+                      key="bento-after"
+                      initial={{ opacity: 0, y: 5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -5 }}
+                      transition={{ duration: 0.16 }}
+                      className="border-l-2 border-[var(--hf-success)] pl-4 py-1 space-y-1.5"
+                    >
+                      <span className="text-[11px] font-semibold text-[var(--hf-success)] block">
+                        XYZ Impact Rewrite · +17 ATS pts
+                      </span>
+                      <p className="text-xs sm:text-sm text-[var(--hf-text)] leading-relaxed">
+                        &ldquo;Reduced p95 API latency <strong className="text-[var(--hf-success)]">38%</strong> using Redis read-through caching across 90k daily requests.&rdquo;
+                      </p>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="bento-before"
+                      initial={{ opacity: 0, y: 5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -5 }}
+                      transition={{ duration: 0.16 }}
+                      className="border-l-2 border-[var(--hf-error)]/60 pl-4 py-1 space-y-1.5"
+                    >
+                      <span className="text-[11px] font-semibold text-[var(--hf-error)] block">
+                        Original weak bullet
+                      </span>
+                      <p className="text-xs sm:text-sm text-[var(--hf-text-muted)] line-through leading-relaxed">
+                        &ldquo;Worked on backend APIs and helped optimize database performance for the app.&rdquo;
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
                 <Link
                   to="/resume-editor"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--hf-text)] hover:text-[var(--hf-cta)] transition-colors group"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--hf-text)] hover:text-[var(--hf-success)] transition-colors group"
                 >
                   <span>Explore Resume Editor</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -831,81 +877,146 @@ export default function Landing() {
             </FadeInSection>
           </div>
 
-          {/* Bottom Seamless Hairline Workflow Strip (Zero Separate Floating Boxes) */}
-          <FadeInSection delay={0.12}>
-            <div className="rounded-2xl border border-[var(--hf-border)] bg-[var(--hf-surface)] shadow-[var(--hf-shadow-ink)] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--hf-border)]">
-              {[
-                {
-                  icon: Briefcase,
-                  tag: 'Live Discovery',
-                  title: 'Job Finder',
-                  desc: 'Search verified tech roles ranked directly against your saved skills and experience.',
-                  meta: '92% match scoring',
-                  path: '/job-finder'
-                },
-                {
-                  icon: Target,
-                  tag: 'Kanban & Ledger',
-                  title: 'Application Tracker',
-                  desc: 'Organize every role across Applied, Interview, and Offer stages in board or table view.',
-                  meta: 'Stage conversion view',
-                  path: '/job-tracker'
-                },
-                {
-                  icon: Compass,
-                  tag: 'Skill Gap Plan',
-                  title: 'Career Advisor',
-                  desc: 'Convert missing resume keywords into a focused learning roadmap and proof-of-work projects.',
-                  meta: 'Targeted milestones',
-                  path: '/career-advisor'
-                },
-                {
-                  icon: Mic,
-                  tag: 'Mock Drills',
-                  title: 'Interview Lab',
-                  desc: 'Rehearse role-specific technical and behavioral questions with 100-point STAR feedback.',
-                  meta: 'STAR rubric scoring',
-                  path: '/interview-lab'
-                }
-              ].map((tool) => {
-                const Icon = tool.icon;
-                return (
-                  <Link
-                    key={tool.path}
-                    to={tool.path}
-                    className="group p-6 sm:p-7 flex flex-col justify-between gap-6 hover:bg-[var(--hf-surface-secondary)]/45 transition-colors"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="w-9 h-9 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-text)] group-hover:border-[var(--hf-border-hover)] transition-colors">
-                          <Icon className="w-4 h-4" />
-                        </div>
-                        <ArrowUpRight className="w-4 h-4 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-cta)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                      </div>
-                      <div>
-                        <span className="text-[11px] font-medium text-[var(--hf-cta)] block mb-0.5">
-                          {tool.tag}
-                        </span>
-                        <h3 className="font-sans text-lg font-semibold text-[var(--hf-text)] tracking-tight">
-                          {tool.title}
-                        </h3>
-                      </div>
-                      <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed">
-                        {tool.desc}
-                      </p>
+          {/* Bottom Interactive Living Bento Grid (4 Modules with Live Micro-Visuals) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {/* 1. Job Finder */}
+            <FadeInSection delay={0.06}>
+              <SpotlightCard onClick={() => navigate('/job-finder')} className="p-6 h-full flex flex-col justify-between gap-5 group">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="w-9 h-9 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-text)]">
+                      <Briefcase className="w-4 h-4" />
                     </div>
+                    <ArrowUpRight className="w-4 h-4 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
+                  <div>
+                    <h3 className="font-sans text-base font-semibold text-[var(--hf-text)]">Job Finder</h3>
+                    <p className="text-xs text-[var(--hf-text-secondary)] mt-1 leading-relaxed">
+                      Live roles ranked semantically against your verified resume skills.
+                    </p>
+                  </div>
+                </div>
+                <div className="p-3 rounded-xl bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-border)] space-y-2 text-[11px]">
+                  {[
+                    { role: 'Frontend Lead', pct: 94 },
+                    { role: 'Staff UI Eng', pct: 91 },
+                  ].map((r) => (
+                    <div key={r.role} className="space-y-1">
+                      <div className="flex justify-between">
+                        <span className="text-[var(--hf-text)] font-medium">{r.role}</span>
+                        <span className="font-mono font-semibold text-[var(--hf-success)]">{r.pct}%</span>
+                      </div>
+                      <div className="h-1 rounded-full bg-[var(--hf-surface)] overflow-hidden">
+                        <div className="h-full rounded-full bg-[var(--hf-success)]" style={{ width: `${r.pct}%` }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </SpotlightCard>
+            </FadeInSection>
 
-                    <div className="pt-3 border-t border-[var(--hf-border)]/70 flex items-center justify-between text-xs">
-                      <span className="font-mono text-[11px] text-[var(--hf-text-muted)]">{tool.meta}</span>
-                      <span className="font-semibold text-[var(--hf-text)] group-hover:text-[var(--hf-cta)] transition-colors">
-                        Open
-                      </span>
+            {/* 2. Application Tracker */}
+            <FadeInSection delay={0.1}>
+              <SpotlightCard onClick={() => navigate('/job-tracker')} className="p-6 h-full flex flex-col justify-between gap-5 group">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="w-9 h-9 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-text)]">
+                      <Target className="w-4 h-4" />
                     </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </FadeInSection>
+                    <ArrowUpRight className="w-4 h-4 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
+                  <div>
+                    <h3 className="font-sans text-base font-semibold text-[var(--hf-text)]">Application Tracker</h3>
+                    <p className="text-xs text-[var(--hf-text-secondary)] mt-1 leading-relaxed">
+                      Visual Kanban pipeline and stage conversion metrics in one place.
+                    </p>
+                  </div>
+                </div>
+                <div className="p-3 rounded-xl bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-border)] grid grid-cols-3 gap-1.5 text-center">
+                  <div className="p-1.5 rounded-lg bg-[var(--hf-surface)] border border-[var(--hf-border)]">
+                    <span className="block font-mono text-xs font-bold text-[var(--hf-text)]">12</span>
+                    <span className="block text-[10px] text-[var(--hf-text-muted)]">Applied</span>
+                  </div>
+                  <div className="p-1.5 rounded-lg bg-[var(--hf-surface)] border border-[var(--hf-border)]">
+                    <span className="block font-mono text-xs font-bold text-[var(--hf-warning)]">4</span>
+                    <span className="block text-[10px] text-[var(--hf-text-muted)]">Interview</span>
+                  </div>
+                  <div className="p-1.5 rounded-lg bg-[var(--hf-surface)] border border-[var(--hf-border)]">
+                    <span className="block font-mono text-xs font-bold text-[var(--hf-success)]">2</span>
+                    <span className="block text-[10px] text-[var(--hf-text-muted)]">Offer</span>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </FadeInSection>
+
+            {/* 3. Career Advisor */}
+            <FadeInSection delay={0.14}>
+              <SpotlightCard onClick={() => navigate('/career-advisor')} className="p-6 h-full flex flex-col justify-between gap-5 group">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="w-9 h-9 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-text)]">
+                      <Compass className="w-4 h-4" />
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
+                  <div>
+                    <h3 className="font-sans text-base font-semibold text-[var(--hf-text)]">Career Advisor</h3>
+                    <p className="text-xs text-[var(--hf-text-secondary)] mt-1 leading-relaxed">
+                      Convert missing ATS keywords into a focused learning roadmap.
+                    </p>
+                  </div>
+                </div>
+                <div className="p-3 rounded-xl bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-border)] space-y-1.5 text-[11px]">
+                  <div className="flex items-center gap-2 text-[var(--hf-text)]">
+                    <Check className="w-3.5 h-3.5 text-[var(--hf-success)] shrink-0" />
+                    <span className="truncate">System Design Patterns</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-[var(--hf-text-secondary)]">
+                    <span className="w-3.5 h-3.5 rounded-full border border-[var(--hf-border-hover)] shrink-0" />
+                    <span className="truncate">Core Web Vitals Audit</span>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </FadeInSection>
+
+            {/* 4. Interview Lab — Animated Audio Waveform Micro-Visual */}
+            <FadeInSection delay={0.18}>
+              <SpotlightCard onClick={() => navigate('/interview-lab')} className="p-6 h-full flex flex-col justify-between gap-5 group">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="w-9 h-9 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-text)]">
+                      <Mic className="w-4 h-4" />
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
+                  <div>
+                    <h3 className="font-sans text-base font-semibold text-[var(--hf-text)]">Interview Lab</h3>
+                    <p className="text-xs text-[var(--hf-text-secondary)] mt-1 leading-relaxed">
+                      Role-specific technical &amp; STAR mock drills with 100-point scoring.
+                    </p>
+                  </div>
+                </div>
+                <div className="p-3 rounded-xl bg-[var(--hf-surface-secondary)]/70 border border-[var(--hf-border)] flex items-center justify-between gap-3">
+                  <div className="flex items-end gap-1 h-7">
+                    {[12, 22, 16, 26, 18, 24, 14, 20].map((h, i) => (
+                      <motion.span
+                        key={i}
+                        className="w-1 rounded-full bg-[var(--hf-success)]"
+                        animate={{ height: [Math.max(6, h * 0.45), h, Math.max(6, h * 0.5)] }}
+                        transition={{
+                          repeat: Infinity,
+                          duration: 1.2 + (i % 3) * 0.25,
+                          delay: i * 0.08,
+                          ease: 'easeInOut',
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <span className="font-mono text-[11px] font-semibold text-[var(--hf-success)]">STAR · 88/100</span>
+                </div>
+              </SpotlightCard>
+            </FadeInSection>
+          </div>
         </div>
       </section>
 

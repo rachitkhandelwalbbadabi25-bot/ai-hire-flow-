@@ -516,130 +516,93 @@ export default function Dashboard() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       {/* ========================================================================= */}
-      {/* 0. EXECUTIVE COMMAND HERO BANNER                                          */}
+      {/* 0. QUIET CHROME EXECUTIVE HEADER (LINEAR / MERCURY STYLE)                 */}
       {/* ========================================================================= */}
-      <motion.section
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="hf-command-hero p-6 sm:p-8 mb-7 mt-1"
-      >
-        <div
-          className="pointer-events-none absolute inset-0 hf-dot-canvas opacity-25 hf-radial-mask"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-3.5 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.07] border border-white/[0.12] text-[11px] font-semibold text-indigo-200 backdrop-blur-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-                </span>
-                Career Command Center
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-[11px] font-semibold text-indigo-200">
-                <Crown className="w-3 h-3 text-indigo-300" />
-                {planBadgeLabel}
-              </span>
-              {creditWallet && (
+      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end mb-7 gap-5 pt-2 pb-6 border-b border-[var(--hf-border)]">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--hf-text-muted)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              Workspace Overview
+            </span>
+            <span className="text-[var(--hf-border-hover)]">·</span>
+            <span className="text-xs font-medium text-[var(--hf-text-secondary)]">
+              {planBadgeLabel}
+            </span>
+            {creditWallet && (
+              <>
+                <span className="text-[var(--hf-border-hover)]">·</span>
                 <button
                   type="button"
                   onClick={() => navigate('/credits')}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] text-[11px] font-mono font-semibold text-cyan-200 transition-colors cursor-pointer"
+                  className="text-xs font-mono font-semibold text-[var(--hf-text)] hover:text-[var(--hf-success)] transition-colors cursor-pointer tabular-nums"
                 >
-                  <Sparkles className="w-3 h-3 text-cyan-300" />
                   {creditWallet.balance.toLocaleString()} CR
                 </button>
-              )}
-            </div>
-
-            <div>
-              <h1 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-white leading-tight">
-                {greeting}, <em className="hf-gradient-text font-normal">{user?.displayName?.split(' ')[0] || 'Explorer'}</em>
-              </h1>
-              <p className="text-xs sm:text-sm mt-1.5 text-slate-300/90 leading-relaxed max-w-xl">
-                {latestTargetRole
-                  ? `Focused on ${latestTargetRole} — track ATS alignment, live opportunities, and interview readiness in real time.`
-                  : 'Your AI career command center for ATS resume audits, matched job discovery, and mock interview drills.'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              {!hasResume ? (
-                <button
-                  onClick={() => navigate('/analyzer')}
-                  className="hf-btn-primary min-h-[42px] px-5 py-2 gap-2 rounded-full text-xs sm:text-sm"
-                >
-                  <FileText className="w-4 h-4" /> Upload &amp; scan resume
-                </button>
-              ) : !hasJobs ? (
-                <button
-                  onClick={() => navigate('/finder')}
-                  className="hf-btn-primary min-h-[42px] px-5 py-2 gap-2 rounded-full text-xs sm:text-sm"
-                >
-                  <Search className="w-4 h-4" /> Find matched jobs
-                </button>
-              ) : (
-                <button
-                  onClick={() => navigate('/jobs')}
-                  className="hf-btn-primary min-h-[42px] px-5 py-2 gap-2 rounded-full text-xs sm:text-sm"
-                >
-                  <Plus className="w-4 h-4" /> Add application
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => navigate('/interview')}
-                className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.14] backdrop-blur-md transition-all cursor-pointer"
-              >
-                <Mic className="w-3.5 h-3.5 text-cyan-300" />
-                <span>Practice interview</span>
-              </button>
-            </div>
+              </>
+            )}
           </div>
-
-          {/* Right Executive Telemetry Pill */}
-          <div className="shrink-0 flex items-center gap-4 p-4 rounded-2xl bg-white/[0.05] border border-white/[0.11] backdrop-blur-xl self-start lg:self-center">
-            <AnimatedCircularGauge
-              score={stats.latestResumeScore}
-              size={72}
-              strokeWidth={6}
-            />
-            <div className="space-y-1 pr-1">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-300 block">
-                ATS Readiness
-              </span>
-              <p className="text-sm font-semibold text-white">
-                {stats.latestResumeScore >= 80
-                  ? 'Strong match'
-                  : stats.latestResumeScore >= 60
-                  ? 'Good baseline'
-                  : stats.latestResumeScore > 0
-                  ? 'Needs polish'
-                  : 'Ready to scan'}
-              </p>
-              <p className="text-[11px] text-slate-400">
-                {stats.resumesAnalyzed > 0 ? `${stats.resumesAnalyzed} audit${stats.resumesAnalyzed === 1 ? '' : 's'} logged` : 'Upload PDF to score'}
-              </p>
-            </div>
-          </div>
+          <h1 className="font-sans font-semibold text-2xl sm:text-3xl tracking-[-0.03em] text-[var(--hf-text)]">
+            {greeting}, {user?.displayName?.split(' ')[0] || 'Explorer'}
+          </h1>
+          <p className="text-xs sm:text-sm max-w-xl text-[var(--hf-text-secondary)]">
+            {latestTargetRole
+              ? `Targeting ${latestTargetRole} — resume diagnostics, active applications, and interview readiness.`
+              : 'Resume diagnostics, active applications, and interview readiness in one focused workspace.'}
+          </p>
         </div>
-      </motion.section>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => navigate('/interview')}
+            className="hf-btn-secondary min-h-[40px] px-4 py-2 gap-2 rounded-lg text-xs sm:text-sm"
+          >
+            <Mic className="w-4 h-4 text-[var(--hf-text-secondary)]" />
+            <span>Practice interview</span>
+          </button>
+
+          {!hasResume ? (
+            <button
+              onClick={() => navigate('/analyzer')}
+              className="hf-btn-primary min-h-[40px] px-4 py-2 gap-2 rounded-lg text-xs sm:text-sm"
+            >
+              <FileText className="w-4 h-4" /> Upload resume
+            </button>
+          ) : !hasJobs ? (
+            <button
+              onClick={() => navigate('/finder')}
+              className="hf-btn-primary min-h-[40px] px-4 py-2 gap-2 rounded-lg text-xs sm:text-sm"
+            >
+              <Search className="w-4 h-4" /> Find jobs
+            </button>
+          ) : (
+            <button
+              onClick={() => navigate('/jobs')}
+              className="hf-btn-primary min-h-[40px] px-4 py-2 gap-2 rounded-lg text-xs sm:text-sm"
+            >
+              <Plus className="w-4 h-4" /> Add application
+            </button>
+          )}
+        </div>
+      </div>
 
       {/* ========================================================================= */}
-      {/* 0.5 EXECUTIVE KPI BENTO STRIP                                             */}
+      {/* 0.5 UNIFIED HAIRLINE KPI LEDGER (VERCEL / MERCURY DATA-FIRST PATTERN)     */}
       {/* ========================================================================= */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
+      <div className="hf-card overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[var(--hf-border)] mb-7">
         {[
           {
             label: 'ATS Resume Score',
             value: stats.latestResumeScore,
             suffix: stats.latestResumeScore > 0 ? '/100' : '',
-            emptyText: 'Not scanned',
-            meta: stats.missingKeywords.length > 0 ? `${stats.missingKeywords.length} gaps found` : '4-pillar rubric',
-            icon: FileText,
-            iconBg: 'from-indigo-500/20 to-violet-500/10 border-indigo-500/25 text-indigo-500 dark:text-indigo-400',
+            emptyText: '—',
+            delta: stats.latestResumeScore >= 80
+              ? 'Strong ATS alignment'
+              : stats.missingKeywords.length > 0
+              ? `${stats.missingKeywords.length} keyword gaps`
+              : 'Upload resume to score',
+            tone: stats.latestResumeScore >= 80 ? 'text-[var(--hf-success)]' : 'text-[var(--hf-text-muted)]',
             path: '/analyzer',
           },
           {
@@ -647,9 +610,12 @@ export default function Dashboard() {
             value: stats.totalJobs,
             suffix: '',
             emptyText: '0',
-            meta: stats.offers > 0 ? `${stats.offers} offer${stats.offers === 1 ? '' : 's'} received` : 'Active pipeline',
-            icon: Briefcase,
-            iconBg: 'from-violet-500/20 to-fuchsia-500/10 border-violet-500/25 text-violet-500 dark:text-violet-400',
+            delta: stats.offers > 0
+              ? `${stats.offers} offer${stats.offers === 1 ? '' : 's'} received`
+              : stats.totalJobs > 0
+              ? `${Math.round(((stats.interviews + stats.offers) / Math.max(1, stats.totalJobs)) * 100)}% interview rate`
+              : 'No applications tracked',
+            tone: stats.offers > 0 ? 'text-[var(--hf-success)]' : 'text-[var(--hf-text-muted)]',
             path: '/jobs',
           },
           {
@@ -657,9 +623,8 @@ export default function Dashboard() {
             value: stats.interviews,
             suffix: '',
             emptyText: '0',
-            meta: stats.upcomingEvents.length > 0 ? 'Prep ready' : 'Move jobs to stage',
-            icon: Calendar,
-            iconBg: 'from-cyan-500/20 to-sky-500/10 border-cyan-500/25 text-cyan-600 dark:text-cyan-400',
+            delta: stats.upcomingEvents.length > 0 ? `${stats.upcomingEvents.length} scheduled` : 'Move roles to Interview',
+            tone: stats.interviews > 0 ? 'text-[var(--hf-warning)]' : 'text-[var(--hf-text-muted)]',
             path: '/jobs',
           },
           {
@@ -667,43 +632,37 @@ export default function Dashboard() {
             value: stats.interviewReadiness,
             suffix: stats.simulationsRun > 0 ? '%' : '',
             emptyText: '—',
-            meta: `${stats.simulationsRun} mock drill${stats.simulationsRun === 1 ? '' : 's'}`,
-            icon: Mic,
-            iconBg: 'from-emerald-500/20 to-teal-500/10 border-emerald-500/25 text-emerald-600 dark:text-emerald-400',
+            delta: `${stats.simulationsRun} mock drill${stats.simulationsRun === 1 ? '' : 's'} completed`,
+            tone: stats.interviewReadiness >= 75 ? 'text-[var(--hf-success)]' : 'text-[var(--hf-text-muted)]',
             path: '/interview',
           },
-        ].map((kpi) => {
-          const Icon = kpi.icon;
-          return (
-            <SpotlightCard
-              key={kpi.label}
-              onClick={() => navigate(kpi.path)}
-              className="p-4 sm:p-5 flex flex-col justify-between gap-3 group"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-[var(--hf-text-secondary)] truncate">
-                  {kpi.label}
-                </span>
-                <div className={`w-8 h-8 rounded-xl bg-gradient-to-br border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform ${kpi.iconBg}`}>
-                  <Icon className="w-4 h-4" />
-                </div>
-              </div>
-              <div>
-                <p className="font-sans text-2xl sm:text-[1.75rem] font-bold tracking-tight tabular-nums text-[var(--hf-text)] leading-none">
-                  {kpi.value > 0 ? (
-                    <AnimatedCounter value={kpi.value} suffix={kpi.suffix} />
-                  ) : (
-                    kpi.emptyText
-                  )}
-                </p>
-                <p className="text-[11px] text-[var(--hf-text-muted)] mt-1.5 flex items-center justify-between">
-                  <span className="truncate">{kpi.meta}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-[var(--hf-cta)] transition-opacity shrink-0" />
-                </p>
-              </div>
-            </SpotlightCard>
-          );
-        })}
+        ].map((kpi) => (
+          <button
+            key={kpi.label}
+            type="button"
+            onClick={() => navigate(kpi.path)}
+            className="p-5 sm:p-6 text-left hover:bg-[var(--hf-surface-secondary)]/55 transition-colors group cursor-pointer flex flex-col justify-between gap-2"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[var(--hf-text-secondary)] truncate">
+                {kpi.label}
+              </span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+            </div>
+            <div>
+              <p className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-[var(--hf-text)] leading-none">
+                {kpi.value > 0 ? (
+                  <AnimatedCounter value={kpi.value} suffix={kpi.suffix} />
+                ) : (
+                  kpi.emptyText
+                )}
+              </p>
+              <p className={`text-[11px] font-medium mt-2 truncate ${kpi.tone}`}>
+                {kpi.delta}
+              </p>
+            </div>
+          </button>
+        ))}
       </div>
 
       {/* Quick Launch Command Strip */}
@@ -723,7 +682,7 @@ export default function Dashboard() {
               className="hf-card hf-card-interactive p-3.5 text-left flex items-center justify-between gap-2.5 group cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500/15 via-violet-500/10 to-cyan-500/10 border border-indigo-500/20 flex items-center justify-center text-[var(--hf-cta)] shrink-0 group-hover:scale-105 group-hover:shadow-[0_0_18px_-4px_rgba(99,102,241,0.45)] transition-all">
+                <div className="w-8 h-8 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-text)] shrink-0 group-hover:border-[var(--hf-border-hover)] transition-colors">
                   <Icon className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -731,7 +690,7 @@ export default function Dashboard() {
                   <span className="text-[11px] text-[var(--hf-text-muted)] block truncate">{item.sub}</span>
                 </div>
               </div>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-cta)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 hidden sm:block" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-text)] transition-colors shrink-0 hidden sm:block" />
             </button>
           );
         })}
@@ -1247,7 +1206,7 @@ export default function Dashboard() {
       {/* ========================================================================= */}
       {/* 7. AI CAREER ADVISOR — SEAMLESS SPLIT SURFACE                             */}
       {/* ========================================================================= */}
-      <FadeInSection delay={0.1} className="hf-glow-frame hf-card overflow-hidden">
+      <FadeInSection delay={0.1} className="hf-card overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--hf-border)]">
           {/* Left info column */}
           <div className="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-6">

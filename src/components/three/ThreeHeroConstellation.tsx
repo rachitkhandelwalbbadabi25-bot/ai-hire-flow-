@@ -63,24 +63,24 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     const isDark = theme === 'dark';
     const m = materialsRef.current;
     if (m.coreMat) {
-      m.coreMat.color.set(isDark ? '#818cf8' : '#4f46e5');
-      m.coreMat.opacity = isDark ? 0.3 : 0.2;
+      m.coreMat.color.set(isDark ? '#e4e4e7' : '#27272a');
+      m.coreMat.opacity = isDark ? 0.16 : 0.12;
     }
     if (m.innerMat) {
-      m.innerMat.color.set(isDark ? '#22d3ee' : '#06b6d4');
-      m.innerMat.opacity = isDark ? 0.26 : 0.16;
+      m.innerMat.color.set(isDark ? '#34d399' : '#059669');
+      m.innerMat.opacity = isDark ? 0.16 : 0.11;
     }
     if (m.ring1Mat) {
-      m.ring1Mat.color.set(isDark ? '#a855f7' : '#7c3aed');
-      m.ring1Mat.opacity = isDark ? 0.28 : 0.18;
+      m.ring1Mat.color.set(isDark ? '#a1a1aa' : '#52525b');
+      m.ring1Mat.opacity = isDark ? 0.16 : 0.11;
     }
     if (m.ring2Mat) {
       m.ring2Mat.color.set(isDark ? '#34d399' : '#059669');
-      m.ring2Mat.opacity = isDark ? 0.22 : 0.14;
+      m.ring2Mat.opacity = isDark ? 0.14 : 0.1;
     }
     if (m.nodeUniforms) {
-      m.nodeUniforms.uColor.value.set(isDark ? '#c7d2fe' : '#4f46e5');
-      m.nodeUniforms.uOpacity.value = isDark ? 0.95 : 0.78;
+      m.nodeUniforms.uColor.value.set(isDark ? '#fafafa' : '#18181b');
+      m.nodeUniforms.uOpacity.value = isDark ? 0.72 : 0.55;
     }
   }, [theme]);
 
@@ -125,7 +125,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     // 1. Faceted Icosahedral Wireframe Core
     const coreGeo = new THREE.IcosahedronGeometry(2.35, 1);
     const coreMat = new THREE.MeshBasicMaterial({
-      color: isDark ? '#818cf8' : '#4f46e5',
+      color: isDark ? '#e4e4e7' : '#27272a',
       wireframe: true,
       transparent: true,
       opacity: isDark ? 0.24 : 0.16,
@@ -136,7 +136,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     // 2. Inner Counter-Rotating Octahedral Core
     const innerGeo = new THREE.OctahedronGeometry(1.32, 0);
     const innerMat = new THREE.MeshBasicMaterial({
-      color: isDark ? '#22d3ee' : '#06b6d4',
+      color: isDark ? '#34d399' : '#059669',
       wireframe: true,
       transparent: true,
       opacity: isDark ? 0.2 : 0.13,
@@ -147,7 +147,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     // 3. Tilted Orbital Rings
     const ring1Geo = new THREE.TorusGeometry(3.35, 0.015, 8, 72);
     const ring1Mat = new THREE.MeshBasicMaterial({
-      color: isDark ? '#a855f7' : '#7c3aed',
+      color: isDark ? '#a1a1aa' : '#52525b',
       transparent: true,
       opacity: isDark ? 0.22 : 0.14,
     });
@@ -158,7 +158,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
 
     const ring2Geo = new THREE.TorusGeometry(4.0, 0.012, 8, 72);
     const ring2Mat = new THREE.MeshBasicMaterial({
-      color: isDark ? '#22d3ee' : '#06b6d4',
+      color: isDark ? '#34d399' : '#059669',
       transparent: true,
       opacity: isDark ? 0.18 : 0.12,
     });
@@ -188,7 +188,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     const nodeUniforms = {
       uTime: { value: 0 },
       uPixelRatio: { value: pr },
-      uColor: { value: new THREE.Color(isDark ? '#c7d2fe' : '#4f46e5') },
+      uColor: { value: new THREE.Color(isDark ? '#fafafa' : '#18181b') },
       uOpacity: { value: isDark ? 0.92 : 0.7 },
     };
 

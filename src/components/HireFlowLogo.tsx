@@ -26,20 +26,10 @@ export default function HireFlowLogo({
         style={style}
         aria-label="AI HireFlow Logo"
       >
-        <defs>
-          <linearGradient id="hf-logo-bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#0F172A" />
-            <stop offset="100%" stopColor="#1E1B4B" />
-          </linearGradient>
-          <linearGradient id="hf-logo-accent" x1="368" y1="52" x2="456" y2="80" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#818CF8" />
-            <stop offset="100%" stopColor="#22D3EE" />
-          </linearGradient>
-        </defs>
-        {/* Deep Midnight Indigo Monogram Tile */}
-        <rect width="512" height="512" rx="112" ry="112" fill="url(#hf-logo-bg)" />
-        {/* Luminous Indigo-Cyan Accent Tab */}
-        <rect x="368" y="52" width="88" height="28" rx="14" fill="url(#hf-logo-accent)" />
+        {/* Solid Obsidian Monogram Tile */}
+        <rect width="512" height="512" rx="112" ry="112" fill="#09090B" />
+        {/* Surgical Emerald Signal Tab */}
+        <rect x="368" y="52" width="88" height="28" rx="14" fill="#10B981" />
 
         {/* Brand Ligature Monogram in Warm Ivory */}
         <path

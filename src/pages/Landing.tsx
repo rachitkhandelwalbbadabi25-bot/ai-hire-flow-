@@ -328,19 +328,19 @@ export default function Landing() {
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 space-y-7 text-left"
             >
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[var(--hf-surface)]/85 backdrop-blur-md border border-[var(--hf-border)] rounded-full shadow-[var(--hf-shadow-ink-sm)]">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[var(--hf-surface)] border border-[var(--hf-border)] rounded-full">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--hf-cta)] opacity-55" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--hf-cta)]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-50" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
                 <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
                   Resume Scoring · Live Jobs · Interview Prep
                 </span>
               </div>
 
-              <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[3.75rem] tracking-tight text-[var(--hf-text)] leading-[1.05]">
-                Know why your resume gets skipped—and{' '}
-                <em className="hf-gradient-text font-normal text-[1.09em]">fix it in minutes.</em>
+              <h1 className="font-sans font-semibold text-4xl sm:text-5xl lg:text-[3.75rem] tracking-[-0.035em] text-[var(--hf-text)] leading-[1.05]">
+                Know why your resume gets skipped—{' '}
+                <span className="text-[var(--hf-text-secondary)]">and fix it in minutes.</span>
               </h1>
 
               <p className="text-base sm:text-[17px] text-[var(--hf-text-secondary)] leading-relaxed max-w-xl">
@@ -399,37 +399,32 @@ export default function Landing() {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.45, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
               onMouseEnter={() => setIsHeroPaused(true)}
               onMouseLeave={() => setIsHeroPaused(false)}
               className="lg:col-span-6 w-full relative"
             >
-              {/* Luminous Ambient Product Halo */}
-              <div
-                className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-indigo-500/20 via-violet-500/15 to-cyan-500/20 blur-2xl opacity-75 dark:opacity-90"
-                aria-hidden="true"
-              />
-              <div className="hf-glow-frame relative overflow-hidden rounded-2xl bg-[var(--hf-surface)]/95 backdrop-blur-xl border border-[var(--hf-border)] shadow-[var(--hf-shadow-ink-lg)]">
+              <div className="hf-glow-frame relative overflow-hidden rounded-2xl bg-[var(--hf-surface)]">
                 {/* Auto-Cycle Hairline Progress Indicator */}
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent overflow-hidden z-20" aria-hidden="true">
+                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-transparent overflow-hidden z-20" aria-hidden="true">
                   {!isHeroPaused && (
                     <motion.div
                       key={activeHeroTab}
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: 6.5, ease: 'linear' }}
-                      className="h-full w-full origin-left bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400"
+                      className="h-full w-full origin-left bg-[var(--hf-text)]/60"
                     />
                   )}
                 </div>
 
                 {/* Integrated Window Chrome + Segmented Pill Tabs */}
-                <div className="px-4 sm:px-6 py-3.5 bg-[var(--hf-surface-secondary)]/65 border-b border-[var(--hf-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="px-4 sm:px-6 py-3.5 bg-[var(--hf-surface-secondary)]/60 border-b border-[var(--hf-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center justify-between sm:justify-start gap-3">
                     <div className="flex items-center gap-1.5" aria-hidden="true">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
                     </div>
                     <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
                       Senior Frontend · Audit
@@ -726,8 +721,9 @@ export default function Landing() {
               <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
                 Connected workflow
               </span>
-              <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-[var(--hf-text)] leading-[1.12]">
-                One continuous flow, from first draft to <em className="hf-gradient-text">final offer.</em>
+              <h2 className="font-sans font-semibold text-3xl sm:text-4xl lg:text-[2.6rem] tracking-[-0.032em] text-[var(--hf-text)] leading-[1.12]">
+                One continuous flow,{' '}
+                <span className="text-[var(--hf-text-secondary)]">from first draft to final offer.</span>
               </h2>
             </div>
             <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] max-w-md leading-relaxed">
@@ -870,7 +866,7 @@ export default function Landing() {
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/15 via-violet-500/10 to-cyan-500/10 border border-indigo-500/20 flex items-center justify-center text-[var(--hf-cta)] group-hover:scale-105 group-hover:shadow-[0_0_20px_-4px_rgba(99,102,241,0.45)] transition-all">
+                        <div className="w-9 h-9 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-text)] group-hover:border-[var(--hf-border-hover)] transition-colors">
                           <Icon className="w-4 h-4" />
                         </div>
                         <ArrowUpRight className="w-4 h-4 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-cta)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
@@ -912,8 +908,9 @@ export default function Landing() {
               <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
                 Transparent scoring
               </span>
-              <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
-                See how your score is calculated—and <em className="hf-gradient-text">how to raise it.</em>
+              <h2 className="font-sans font-semibold text-3xl sm:text-4xl tracking-[-0.032em] text-[var(--hf-text)]">
+                See how your score is calculated—{' '}
+                <span className="text-[var(--hf-text-secondary)]">and how to raise it.</span>
               </h2>
               <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] mt-2 leading-relaxed">
                 Select a role track to inspect how each weighted pillar works and how vague bullets are sharpened.
@@ -1135,8 +1132,9 @@ export default function Landing() {
             <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-2">
               Pricing
             </span>
-            <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
-              Simple pricing that <em className="hf-gradient-text">starts free.</em>
+            <h2 className="font-sans font-semibold text-3xl sm:text-4xl tracking-[-0.032em] text-[var(--hf-text)]">
+              Simple pricing{' '}
+              <span className="text-[var(--hf-text-secondary)]">that starts free.</span>
             </h2>
             <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] mt-2 leading-relaxed">
               Every account starts with 150 daily renewing free credits. Upgrade only when you want higher volume.
@@ -1179,13 +1177,9 @@ export default function Landing() {
             </FadeInSection>
 
             {/* Pro Plan — Featured Elevation */}
-            <FadeInSection delay={0.1} className="relative">
-              <div
-                className="pointer-events-none absolute -inset-2 rounded-3xl bg-gradient-to-b from-indigo-500/20 via-violet-500/12 to-cyan-500/15 blur-xl opacity-80"
-                aria-hidden="true"
-              />
-              <div className="hf-glow-frame relative overflow-hidden p-7 rounded-2xl bg-[var(--hf-surface)] shadow-[var(--hf-shadow-ink-lg)] h-full flex flex-col justify-between space-y-6 transition-transform duration-200 hover:-translate-y-1">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400" aria-hidden="true" />
+            <FadeInSection delay={0.1}>
+              <div className="hf-glow-frame relative overflow-hidden p-7 rounded-2xl bg-[var(--hf-surface)] h-full flex flex-col justify-between space-y-6 transition-transform duration-150 hover:-translate-y-0.5">
+                <div className="absolute top-0 inset-x-0 h-[2px] bg-[var(--hf-text)]" aria-hidden="true" />
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="font-sans text-xl font-bold text-[var(--hf-text)]">{SUBSCRIPTION_PLANS.pro.name}</h3>
@@ -1319,8 +1313,9 @@ export default function Landing() {
           <span className="hf-badge">
             Free to start · 150 credits daily
           </span>
-          <h2 className="font-serif-display text-3xl sm:text-5xl tracking-tight text-[var(--hf-text)] leading-[1.1]">
-            Ready to tighten your <em className="hf-gradient-text">resume?</em>
+          <h2 className="font-sans font-semibold text-3xl sm:text-5xl tracking-[-0.035em] text-[var(--hf-text)] leading-[1.08]">
+            Ready to tighten your{' '}
+            <span className="text-[var(--hf-text-secondary)]">resume?</span>
           </h2>
           <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] leading-relaxed max-w-lg mx-auto">
             Upload your resume to see your 4-part ATS breakdown, rewrite weak bullet points, and match with live roles.

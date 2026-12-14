@@ -514,7 +514,8 @@ export default function Dashboard() {
   const latestAnalysisDate = latestResume?.createdAt ? formatDate(latestResume.createdAt) : null;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div className="hf-dark-horizon" aria-hidden="true" />
       {/* ========================================================================= */}
       {/* 0. QUIET CHROME EXECUTIVE HEADER (LINEAR / MERCURY STYLE)                 */}
       {/* ========================================================================= */}
@@ -590,7 +591,7 @@ export default function Dashboard() {
       {/* ========================================================================= */}
       {/* 0.5 UNIFIED HAIRLINE KPI LEDGER (VERCEL / MERCURY DATA-FIRST PATTERN)     */}
       {/* ========================================================================= */}
-      <div className="hf-card overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[var(--hf-border)] mb-7">
+      <div className="hf-card hf-glow-frame hf-specular-sweep overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[var(--hf-border)] mb-7">
         {[
           {
             label: 'ATS Resume Score',
@@ -641,7 +642,7 @@ export default function Dashboard() {
             key={kpi.label}
             type="button"
             onClick={() => navigate(kpi.path)}
-            className="p-5 sm:p-6 text-left hover:bg-[var(--hf-surface-secondary)]/55 transition-colors group cursor-pointer flex flex-col justify-between gap-2"
+            className="p-5 sm:p-6 text-left hover:bg-[var(--hf-surface-secondary)]/60 active:bg-[var(--hf-surface-secondary)] transition-colors duration-150 group cursor-pointer flex flex-col justify-between gap-2"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-[var(--hf-text-secondary)] truncate">
@@ -679,7 +680,7 @@ export default function Dashboard() {
               key={item.path}
               type="button"
               onClick={() => navigate(item.path)}
-              className="hf-card hf-card-interactive p-3.5 text-left flex items-center justify-between gap-2.5 group cursor-pointer"
+              className="hf-card hf-card-interactive p-3.5 text-left flex items-center justify-between gap-2.5 group cursor-pointer active:scale-[0.99]"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-text)] shrink-0 group-hover:border-[var(--hf-border-hover)] transition-colors">

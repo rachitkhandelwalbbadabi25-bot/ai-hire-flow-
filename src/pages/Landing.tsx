@@ -314,6 +314,7 @@ export default function Landing() {
           className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask"
           aria-hidden="true"
         />
+        <div className="hf-dark-horizon" aria-hidden="true" />
         <div className="hf-ambient-orb" aria-hidden="true" />
         <Suspense fallback={null}>
           <ThreeHeroConstellation className="hidden sm:block absolute -top-6 right-[-4%] w-[62%] h-[620px] opacity-85" />
@@ -404,7 +405,7 @@ export default function Landing() {
               onMouseLeave={() => setIsHeroPaused(false)}
               className="lg:col-span-6 w-full relative"
             >
-              <div className="hf-glow-frame relative overflow-hidden rounded-2xl bg-[var(--hf-surface)]">
+              <div className="hf-glow-frame hf-specular-sweep relative overflow-hidden rounded-2xl bg-[var(--hf-surface)]">
                 {/* Auto-Cycle Hairline Progress Indicator */}
                 <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-transparent overflow-hidden z-20" aria-hidden="true">
                   {!isHeroPaused && (
@@ -1178,7 +1179,7 @@ export default function Landing() {
 
             {/* Pro Plan — Featured Elevation */}
             <FadeInSection delay={0.1}>
-              <div className="hf-glow-frame relative overflow-hidden p-7 rounded-2xl bg-[var(--hf-surface)] h-full flex flex-col justify-between space-y-6 transition-transform duration-150 hover:-translate-y-0.5">
+              <div className="hf-glow-frame hf-specular-sweep relative overflow-hidden p-7 rounded-2xl bg-[var(--hf-surface)] h-full flex flex-col justify-between space-y-6 transition-transform duration-150 hover:-translate-y-0.5">
                 <div className="absolute top-0 inset-x-0 h-[2px] bg-[var(--hf-text)]" aria-hidden="true" />
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -1308,6 +1309,7 @@ export default function Landing() {
           className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask"
           aria-hidden="true"
         />
+        <div className="hf-dark-horizon" aria-hidden="true" />
         <div className="hf-ambient-orb" aria-hidden="true" />
         <FadeInSection className="relative z-10 max-w-2xl mx-auto space-y-6">
           <span className="hf-badge">

@@ -34,19 +34,19 @@ export function SpotlightCard({
 
     if (glowRef.current) {
       glowRef.current.style.opacity = '1';
-      glowRef.current.style.background = `radial-gradient(460px circle at ${x}px ${y}px, var(--hf-spotlight), transparent 55%)`;
+      glowRef.current.style.background = `radial-gradient(500px circle at ${x}px ${y}px, var(--hf-spotlight), transparent 58%)`;
     }
     if (borderGlowRef.current) {
-      borderGlowRef.current.style.opacity = '0.85';
-      borderGlowRef.current.style.background = `radial-gradient(240px circle at ${x}px ${y}px, rgba(var(--accent-rgb), 0.16), transparent 65%)`;
+      borderGlowRef.current.style.opacity = '1';
+      borderGlowRef.current.style.background = `radial-gradient(260px circle at ${x}px ${y}px, rgba(var(--accent-rgb), 0.24), transparent 66%)`;
     }
     if (hoverLift) {
       if (tilt) {
         const nx = (x / Math.max(1, rect.width) - 0.5) * 2;
         const ny = (y / Math.max(1, rect.height) - 0.5) * 2;
-        el.style.transform = `perspective(1100px) rotateX(${(-ny * 0.8).toFixed(2)}deg) rotateY(${(nx * 0.8).toFixed(2)}deg) translateY(-1.5px)`;
+        el.style.transform = `perspective(1100px) rotateX(${(-ny * 0.8).toFixed(2)}deg) rotateY(${(nx * 0.8).toFixed(2)}deg) translateY(-2px)`;
       } else {
-        el.style.transform = 'translateY(-1.5px)';
+        el.style.transform = 'translateY(-2px)';
       }
     }
   };

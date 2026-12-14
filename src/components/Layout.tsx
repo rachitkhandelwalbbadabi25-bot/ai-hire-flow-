@@ -61,7 +61,7 @@ export default function Layout({ user, children }: LayoutProps) {
   const showAppSidebar = !isPublicRoute;
 
   return (
-    <div className="relative min-h-screen flex flex-col overflow-x-clip bg-transparent selection:bg-[var(--hf-cta)] selection:text-white text-[var(--hf-text)] transition-colors duration-150">
+    <div className="hf-noise-overlay relative min-h-screen flex flex-col overflow-x-clip bg-transparent selection:bg-[var(--hf-cta)] selection:text-[var(--hf-btn-primary-text)] text-[var(--hf-text)] transition-colors duration-150">
       <Suspense fallback={null}>
         <ThreeAmbientBackground />
       </Suspense>

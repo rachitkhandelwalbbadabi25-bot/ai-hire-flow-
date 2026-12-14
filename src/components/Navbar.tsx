@@ -419,10 +419,10 @@ export default function Navbar({ user }: NavbarProps) {
                       onMouseEnter={() => prefetchRoute(item.path)}
                       onFocus={() => prefetchRoute(item.path)}
                       className={cn(
-                        "relative flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors z-10",
+                        "relative flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all duration-150 z-10",
                         isActive
                           ? "text-[var(--hf-text)] font-semibold"
-                          : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)]/65"
+                          : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)]/70 hover:translate-x-[2px]"
                       )}
                     >
                       {isActive && (

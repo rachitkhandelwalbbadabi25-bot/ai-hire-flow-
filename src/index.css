@@ -105,20 +105,20 @@
 
 .dark {
   color-scheme: dark;
-  --background: #09090B;
-  --surface: #111114;
-  --surface-light: #18181B;
+  --background: #07080A;
+  --surface: #0E1014;
+  --surface-light: #15181F;
   --ink: #FAFAFA;
   --ink-dim: #A1A1AA;
   --ink-muted: #71717A;
   --border: rgba(255, 255, 255, 0.085);
   --accent-rgb: 255, 255, 255;
 
-  /* Dark Mode — Linear / Vercel True Obsidian Monochrome + Crisp Specular 1px Hairlines */
-  --hf-bg: #09090B;
-  --hf-surface: #111114;
-  --hf-surface-secondary: #18181B;
-  --hf-surface-elevated: #1E1E22;
+  /* Dark Mode — Linear / Resend / Raycast Precision Instrument Architecture */
+  --hf-bg: #07080A;
+  --hf-surface: #0E1014;
+  --hf-surface-secondary: #15181F;
+  --hf-surface-elevated: #1B1F28;
   --hf-text: #FAFAFA;
   --hf-text-secondary: #A1A1AA;
   --hf-text-muted: #71717A;
@@ -128,9 +128,9 @@
   --hf-accent: #FAFAFA;
   --hf-primary: #FAFAFA;
   --hf-btn-primary-bg: #FAFAFA;
-  --hf-btn-primary-text: #09090B;
-  --hf-navy: #09090B;
-  --hf-dark-panel: #111114;
+  --hf-btn-primary-text: #07080A;
+  --hf-navy: #07080A;
+  --hf-dark-panel: #0E1014;
   --hf-ai-teal: #34D399;
   --hf-teal: #34D399;
   --hf-mint: rgba(52, 211, 153, 0.11);
@@ -138,19 +138,19 @@
   --hf-warning: #FBBF24;
   --hf-error: #FB7185;
   --hf-error-bg: rgba(251, 113, 133, 0.10);
-  --hf-border: rgba(255, 255, 255, 0.085);
-  --hf-border-hover: rgba(255, 255, 255, 0.18);
-  --hf-ink-border: rgba(255, 255, 255, 0.11);
-  --hf-shadow-color: rgba(0, 0, 0, 0.5);
-  --hf-shadow-ink: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --hf-shadow-ink-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --hf-shadow-ink-lg: 0 8px 30px -10px rgba(0, 0, 0, 0.75);
-  --hf-shadow-accent: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --hf-card-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --hf-ambient-glow: rgba(255, 255, 255, 0.045);
-  --hf-ambient-secondary: rgba(52, 211, 153, 0.04);
+  --hf-border: rgba(255, 255, 255, 0.08);
+  --hf-border-hover: rgba(255, 255, 255, 0.2);
+  --hf-ink-border: rgba(255, 255, 255, 0.12);
+  --hf-shadow-color: rgba(0, 0, 0, 0.6);
+  --hf-shadow-ink: 0 1px 2px rgba(0, 0, 0, 0.55), 0 12px 32px -16px rgba(0, 0, 0, 0.85);
+  --hf-shadow-ink-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --hf-shadow-ink-lg: 0 10px 36px -10px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --hf-shadow-accent: 0 1px 2px rgba(0, 0, 0, 0.55), 0 6px 20px -6px rgba(255, 255, 255, 0.14);
+  --hf-card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 0 rgba(255, 255, 255, 0.02);
+  --hf-ambient-glow: rgba(255, 255, 255, 0.065);
+  --hf-ambient-secondary: rgba(52, 211, 153, 0.055);
   --hf-grid-line: rgba(255, 255, 255, 0.036);
-  --hf-spotlight: rgba(255, 255, 255, 0.045);
+  --hf-spotlight: rgba(255, 255, 255, 0.065);
 }
 
 @layer base {
@@ -285,11 +285,15 @@
     box-shadow: var(--hf-card-bevel), var(--hf-shadow-ink-lg);
   }
 
+  .dark .hf-card {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0) 48%);
+  }
+
   .dark .hf-card-interactive:hover {
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.2);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.09),
-      0 18px 40px -14px rgba(0, 0, 0, 0.85);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+      0 18px 44px -16px rgba(0, 0, 0, 0.92);
   }
 
   .hf-card-secondary {
@@ -361,12 +365,20 @@
     border-color: var(--hf-border-hover);
     transform: translateY(-1px);
   }
+  .dark .hf-btn-secondary {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
   .dark .hf-btn-secondary:hover {
     background-color: var(--hf-surface-elevated);
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 14px -4px rgba(0, 0, 0, 0.65);
   }
   .hf-btn-secondary:active {
     transform: translateY(0.5px) scale(0.99);
+  }
+  .dark .hf-btn-secondary:active {
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65);
   }
 
   /* Clean Pill Badges (No Boxy Rectangles) */
@@ -473,11 +485,106 @@
     font-style: normal;
   }
 
-  /* Precision 1px Machined Frame (Zero Neon Glows) */
+  /* Precision 1px Machined Frame + Specular Top-Edge Lighting & Animated Silver Beam */
   .hf-glow-frame {
     position: relative;
     border: 1px solid var(--hf-border-hover);
     box-shadow: var(--hf-card-bevel), var(--hf-shadow-ink-lg);
+  }
+  .dark .hf-glow-frame {
+    border-color: rgba(255, 255, 255, 0.12);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 35%);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
+      0 24px 64px -18px rgba(0, 0, 0, 0.92);
+  }
+  .dark .hf-glow-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0.06) 38%,
+      rgba(255, 255, 255, 0.015) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Slow Orbiting Silver Specular Sheen (Resend / Linear Hero Window Beam) */
+  .hf-specular-sweep {
+    position: relative;
+  }
+  .dark .hf-specular-sweep::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 20;
+    animation: hf-beam-drift 7s ease-in-out infinite;
+  }
+
+  /* Subtle Tactile Noise Grain Overlay (Strips flat vector look in Dark Mode) */
+  .hf-noise-overlay {
+    position: relative;
+  }
+  .dark .hf-noise-overlay::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.026;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Fading Gradient Hairline Divider (Linear / Resend style) */
+  .hf-divider-fade {
+    height: 1px;
+    width: 100%;
+    border: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--hf-border-hover) 50%,
+      transparent 100%
+    );
+  }
+
+  /* Overhead Dark Studio Horizon Spotlight (Subtle Silver-Emerald OLED Atmospheric Light) */
+  .hf-dark-horizon {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1000px, 100vw);
+    height: 360px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .dark .hf-dark-horizon {
+    opacity: 1;
+    background:
+      radial-gradient(ellipse 65% 55% at 50% 15%, rgba(255, 255, 255, 0.085) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 45% at 62% 28%, rgba(52, 211, 153, 0.06) 0%, transparent 72%);
+    filter: blur(42px);
   }
 
   /* Quiet Chrome Surface Strip */
@@ -537,6 +644,17 @@
   }
   50% {
     background-position: 100% 50%;
+  }
+}
+
+@keyframes hf-beam-drift {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateX(-14%);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(14%);
   }
 }
 

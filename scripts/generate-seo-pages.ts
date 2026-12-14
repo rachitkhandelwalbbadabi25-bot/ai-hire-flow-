@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
+import { SEO_GUIDES, SEOGuideConfig } from '../src/data/seoGuides.ts';
 
 const SITE_URL = 'https://www.aihireflow.in';
 const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
@@ -276,6 +277,8 @@ function buildNavHeaderHtml(): string {
           <a href="/job-tracker" style="color:#4B4944;text-decoration:none;">Job Tracker</a>
           <a href="/interview-lab" style="color:#4B4944;text-decoration:none;">Interview Lab</a>
           <a href="/career-advisor" style="color:#4B4944;text-decoration:none;">Career Roadmap</a>
+          <a href="/campus-placement-prep" style="color:#4B4944;text-decoration:none;">Campus Prep</a>
+          <a href="/guides" style="color:#4B4944;text-decoration:none;">ATS Guides</a>
         </nav>
       </header>`;
 }
@@ -568,6 +571,168 @@ function generateHtmlForLegalPage(templateHtml: string, config: LegalPageConfig)
   });
 }
 
+function generateHtmlForGuidesHub(templateHtml: string): string {
+  const canonicalUrl = `${SITE_URL}/guides`;
+  const title = 'ATS Resume, Campus Placement & Interview Guides — AI HireFlow';
+  const description = 'Free ATS resume checklists, Google XYZ bullet examples, STAR interview frameworks, fresher campus placement prep, and cold outreach guides by AI HireFlow.';
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonicalUrl}#collection`,
+        name: title,
+        url: canonicalUrl,
+        description
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Career Guides', item: canonicalUrl }
+        ]
+      }
+    ]
+  };
+
+  const semanticRoot = `
+    <div style="min-height:100vh;background:#F7F4ED;color:#141413;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">
+      ${buildNavHeaderHtml()}
+      <main style="max-width:1040px;margin:0 auto;padding:48px 24px;">
+        <h1 style="font-size:40px;font-weight:800;margin:0 0 14px;">Practical ATS Resume &amp; Interview Guides for 2026</h1>
+        <p style="font-size:16px;line-height:1.65;color:#4B4944;max-width:740px;margin:0 0 32px;">${escapeHtml(description)}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+          ${SEO_GUIDES.map(g => `
+            <article style="background:#FFFDF8;border:1.5px solid #141413;padding:20px;border-radius:4px;">
+              <h2 style="margin:0 0 8px;font-size:18px;"><a href="${g.slug}" style="color:#141413;text-decoration:none;">${escapeHtml(g.h1)}</a></h2>
+              <p style="margin:0;font-size:14px;color:#4B4944;line-height:1.55;">${escapeHtml(g.metaDescription)}</p>
+            </article>
+          `).join('')}
+        </div>
+      </main>
+      ${buildFooterHtml()}
+    </div>
+  `.trim();
+
+  return applyHeadMeta(templateHtml, {
+    title,
+    description,
+    canonicalUrl,
+    ogImageAlt: 'AI HireFlow Career & ATS Resume Guides',
+    jsonLd,
+    rootHtml: semanticRoot
+  });
+}
+
+function generateHtmlForGuidePage(templateHtml: string, guide: SEOGuideConfig, today: string): string {
+  const canonicalUrl = `${SITE_URL}${guide.slug}`;
+  const isGuideArticle = guide.slug.startsWith('/guides/');
+  const breadcrumbs = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+    ...(isGuideArticle ? [{ '@type': 'ListItem', position: 2, name: 'Career Guides', item: `${SITE_URL}/guides` }] : []),
+    { '@type': 'ListItem', position: isGuideArticle ? 3 : 2, name: guide.shortName, item: canonicalUrl }
+  ];
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'AI HireFlow',
+        url: `${SITE_URL}/`,
+        logo: { '@type': 'ImageObject', url: `${SITE_URL}/favicon.png`, width: 192, height: 192 }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: breadcrumbs
+      },
+      isGuideArticle
+        ? {
+            '@type': 'Article',
+            '@id': `${canonicalUrl}#article`,
+            headline: guide.h1,
+            description: guide.metaDescription,
+            url: canonicalUrl,
+            image: OG_IMAGE_URL,
+            author: { '@id': `${SITE_URL}/#organization` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+            datePublished: '2026-12-01',
+            dateModified: today
+          }
+        : {
+            '@type': 'SoftwareApplication',
+            '@id': `${canonicalUrl}#software`,
+            name: `AI HireFlow — ${guide.shortName}`,
+            url: canonicalUrl,
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'Web',
+            screenshot: OG_IMAGE_URL,
+            description: guide.metaDescription,
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR',
+              description: 'Free to start with 150 daily renewing AI credits.'
+            }
+          },
+      {
+        '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
+        mainEntity: guide.faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: { '@type': 'Answer', text: faq.a }
+        }))
+      }
+    ]
+  };
+
+  const semanticRoot = `
+    <div style="min-height:100vh;background:#F7F4ED;color:#141413;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">
+      ${buildNavHeaderHtml()}
+      <main style="max-width:860px;margin:0 auto;padding:48px 24px;">
+        <nav aria-label="Breadcrumb" style="font-size:12px;color:#6B6860;margin-bottom:16px;">
+          <a href="/" style="color:#6B6860;">Home</a> ${isGuideArticle ? '&rsaquo; <a href="/guides" style="color:#6B6860;">Guides</a> ' : ''}&rsaquo; <span style="color:#141413;font-weight:600;">${escapeHtml(guide.shortName)}</span>
+        </nav>
+        <h1 style="font-size:38px;line-height:1.12;font-weight:800;margin:0 0 14px;">${escapeHtml(guide.h1)}</h1>
+        <p style="font-size:17px;line-height:1.65;color:#4B4944;margin:0 0 32px;">${escapeHtml(guide.lead)}</p>
+        ${guide.sections.map(sec => `
+          <section style="margin-bottom:32px;">
+            <h2 style="font-size:24px;font-weight:700;margin:0 0 12px;">${escapeHtml(sec.heading)}</h2>
+            ${sec.paragraphs.map(p => `<p style="font-size:15px;line-height:1.7;color:#4B4944;margin:0 0 12px;">${escapeHtml(p)}</p>`).join('')}
+            ${sec.bullets ? `<ul style="padding-left:20px;margin:0 0 12px;color:#141413;font-size:14px;line-height:1.65;">${sec.bullets.map(b => `<li style="margin-bottom:6px;">${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+            ${sec.example ? `<div style="background:#FFFDF8;border:1.5px solid #141413;padding:16px;border-radius:4px;margin-top:12px;"><strong>${escapeHtml(sec.example.label)}</strong><p style="margin:8px 0 4px;font-size:13px;color:#B91C1C;">Before: ${escapeHtml(sec.example.before)}</p><p style="margin:0;font-size:13px;color:#15803D;">After: ${escapeHtml(sec.example.after)}</p></div>` : ''}
+          </section>
+        `).join('')}
+        <section aria-label="Frequently Asked Questions" style="margin-top:36px;">
+          <h2 style="font-size:24px;font-weight:700;margin:0 0 14px;">Frequently Asked Questions</h2>
+          <dl style="display:grid;gap:12px;">
+            ${guide.faqs.map(faq => `
+              <div style="background:#FFFDF8;border:1px solid #DDD6C8;padding:16px;border-radius:4px;">
+                <dt style="font-weight:700;margin-bottom:6px;">${escapeHtml(faq.q)}</dt>
+                <dd style="margin:0;font-size:14px;color:#4B4944;line-height:1.6;">${escapeHtml(faq.a)}</dd>
+              </div>
+            `).join('')}
+          </dl>
+        </section>
+      </main>
+      ${buildFooterHtml()}
+    </div>
+  `.trim();
+
+  return applyHeadMeta(templateHtml, {
+    title: guide.title,
+    description: guide.metaDescription,
+    canonicalUrl,
+    ogImageAlt: `${guide.shortName} — AI HireFlow`,
+    jsonLd,
+    rootHtml: semanticRoot
+  });
+}
+
 function buildSitemapXml(today: string): string {
   const entries = [
     {
@@ -583,6 +748,20 @@ function buildSitemapXml(today: string): string {
       changefreq: p.changefreq,
       priority: p.priority,
       imageTitle: p.title
+    })),
+    {
+      loc: `${SITE_URL}/guides`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.90',
+      imageTitle: 'ATS Resume, Campus Placement & Interview Guides — AI HireFlow'
+    },
+    ...SEO_GUIDES.map(g => ({
+      loc: `${SITE_URL}${g.slug}`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: g.slug.startsWith('/guides/') ? '0.85' : '0.92',
+      imageTitle: g.title
     })),
     ...legalPages.map(p => ({
       loc: `${SITE_URL}${p.path}`,
@@ -614,6 +793,10 @@ ${urlsXml}
 
 function writeRouteFiles(distDir: string, slug: string, html: string) {
   const flatFile = path.join(distDir, `${slug}.html`);
+  const flatParent = path.dirname(flatFile);
+  if (!fs.existsSync(flatParent)) {
+    fs.mkdirSync(flatParent, { recursive: true });
+  }
   fs.writeFileSync(flatFile, html, 'utf-8');
 
   const subDir = path.join(distDir, slug);
@@ -658,6 +841,16 @@ export function generateAllSeoPages() {
     }
   }
 
+  // 2b. Generate Guides Hub + all High-Intent Role & Career Guide SEO pages
+  const today = new Date().toISOString().slice(0, 10);
+  writeRouteFiles(distDir, 'guides', generateHtmlForGuidesHub(rawTemplateHtml));
+  console.log('✓ Generated SEO hub /guides');
+  for (const guide of SEO_GUIDES) {
+    const slug = guide.slug.replace(/^\//, '');
+    writeRouteFiles(distDir, slug, generateHtmlForGuidePage(rawTemplateHtml, guide, today));
+    console.log(`✓ Generated SEO guide /${slug}`);
+  }
+
   // 3. Generate all 4 Public Legal & Support pages with dedicated canonicals & metadata
   for (const legal of legalPages) {
     const slug = legal.path.replace(/^\//, '');
@@ -680,13 +873,12 @@ export function generateAllSeoPages() {
   console.log(`✓ Generated noindex SPA fallbacks for ${privateAppRoutes.length} private workspace routes.`);
 
   // 5. Generate fresh sitemap.xml with today's lastmod and image sitemap entries
-  const today = new Date().toISOString().slice(0, 10);
   const sitemapXml = buildSitemapXml(today);
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   if (fs.existsSync(publicDir)) {
     fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   }
-  console.log(`✓ Updated sitemap.xml (lastmod=${today}, ${1 + featurePages.length + legalPages.length} canonical URLs).`);
+  console.log(`✓ Updated sitemap.xml (lastmod=${today}, ${1 + featurePages.length + 1 + SEO_GUIDES.length + legalPages.length} canonical URLs).`);
 }
 
 // Cross-platform direct-execution check (works on Windows, macOS, and Linux/Vercel)

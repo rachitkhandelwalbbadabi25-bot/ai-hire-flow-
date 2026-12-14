@@ -6,6 +6,8 @@ export const loadJobFinderSEO = () => import('../pages/JobFinderSEO');
 export const loadJobTrackerSEO = () => import('../pages/JobTrackerSEO');
 export const loadCareerAdvisorSEO = () => import('../pages/CareerAdvisorSEO');
 export const loadInterviewLabSEO = () => import('../pages/InterviewLabSEO');
+export const loadGuidesHub = () => import('../pages/GuidesHub');
+export const loadSEOGuidePage = () => import('../pages/SEOGuidePage');
 export const loadPrivacyPolicy = () => import('../pages/PrivacyPolicy');
 export const loadTermsAndConditions = () => import('../pages/TermsAndConditions');
 export const loadRefundPolicy = () => import('../pages/RefundPolicy');
@@ -36,6 +38,14 @@ const ROUTE_PREFETCHERS: Record<string, () => Promise<unknown>> = {
   '/career-roadmap': loadCareerAdvisorSEO,
   '/interview-lab': loadInterviewLabSEO,
   '/ai-interview-preparation': loadInterviewLabSEO,
+  '/guides': loadGuidesHub,
+  '/campus-placement-prep': loadSEOGuidePage,
+  '/outreach-hub': loadSEOGuidePage,
+  '/ats-resume-checker-freshers': loadSEOGuidePage,
+  '/software-engineer-resume-checker': loadSEOGuidePage,
+  '/guides/how-to-beat-ats-2026': loadSEOGuidePage,
+  '/guides/xyz-resume-bullet-examples': loadSEOGuidePage,
+  '/guides/star-method-interview-guide': loadSEOGuidePage,
   '/dashboard': loadDashboard,
   '/analyzer': loadResumeAnalyzer,
   '/editor': loadResumeEditor,

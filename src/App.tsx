@@ -17,6 +17,8 @@ import {
   loadJobTrackerSEO,
   loadCareerAdvisorSEO,
   loadInterviewLabSEO,
+  loadGuidesHub,
+  loadSEOGuidePage,
   loadPrivacyPolicy,
   loadTermsAndConditions,
   loadRefundPolicy,
@@ -42,6 +44,8 @@ const JobFinderSEO = lazy(loadJobFinderSEO);
 const JobTrackerSEO = lazy(loadJobTrackerSEO);
 const CareerAdvisorSEO = lazy(loadCareerAdvisorSEO);
 const InterviewLabSEO = lazy(loadInterviewLabSEO);
+const GuidesHub = lazy(loadGuidesHub);
+const SEOGuidePage = lazy(loadSEOGuidePage);
 const PrivacyPolicy = lazy(loadPrivacyPolicy);
 const TermsAndConditions = lazy(loadTermsAndConditions);
 const RefundPolicy = lazy(loadRefundPolicy);
@@ -135,6 +139,16 @@ function AppRoutes() {
             <Route path="/job-tracker" element={<JobTrackerSEO />} />
             <Route path="/career-advisor" element={<CareerAdvisorSEO />} />
             <Route path="/interview-lab" element={<InterviewLabSEO />} />
+
+            {/* High-Intent SEO Guides, Role Pages & Additional Public Tool Landings */}
+            <Route path="/guides" element={<GuidesHub />} />
+            <Route path="/campus-placement-prep" element={<SEOGuidePage slug="/campus-placement-prep" />} />
+            <Route path="/outreach-hub" element={<SEOGuidePage slug="/outreach-hub" />} />
+            <Route path="/ats-resume-checker-freshers" element={<SEOGuidePage slug="/ats-resume-checker-freshers" />} />
+            <Route path="/software-engineer-resume-checker" element={<SEOGuidePage slug="/software-engineer-resume-checker" />} />
+            <Route path="/guides/how-to-beat-ats-2026" element={<SEOGuidePage slug="/guides/how-to-beat-ats-2026" />} />
+            <Route path="/guides/xyz-resume-bullet-examples" element={<SEOGuidePage slug="/guides/xyz-resume-bullet-examples" />} />
+            <Route path="/guides/star-method-interview-guide" element={<SEOGuidePage slug="/guides/star-method-interview-guide" />} />
 
             {/* Backward-Compatible Public Aliases (Also crawlable & accessible without login) */}
             <Route path="/ats-resume-checker" element={<ResumeAnalyzerSEO />} />

@@ -23,6 +23,14 @@ export const PUBLIC_SEO_ROUTES = [
   '/job-tracker',
   '/career-advisor',
   '/interview-lab',
+  '/guides',
+  '/campus-placement-prep',
+  '/outreach-hub',
+  '/ats-resume-checker-freshers',
+  '/software-engineer-resume-checker',
+  '/guides/how-to-beat-ats-2026',
+  '/guides/xyz-resume-bullet-examples',
+  '/guides/star-method-interview-guide',
   '/ats-resume-checker',
   '/resume-builder',
   '/ai-interview-preparation',
@@ -113,7 +121,7 @@ export default function Layout({ user, children }: LayoutProps) {
               {/* Preparation Column */}
               <div className="md:col-span-2 space-y-3">
                 <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-text)]">
-                  Preparation
+                  Prep &amp; Guides
                 </h3>
                 <ul className="space-y-2.5 text-sm text-[var(--hf-text-secondary)]">
                   <li>
@@ -123,10 +131,13 @@ export default function Layout({ user, children }: LayoutProps) {
                     <Link to="/career-advisor" className="hover:text-[var(--hf-cta)] transition-colors">Career Path</Link>
                   </li>
                   <li>
-                    <a href="/#pricing" className="hover:text-[var(--hf-cta)] transition-colors">Pricing</a>
+                    <Link to="/campus-placement-prep" className="hover:text-[var(--hf-cta)] transition-colors">Campus Prep</Link>
                   </li>
                   <li>
-                    <a href="/#faq" className="hover:text-[var(--hf-cta)] transition-colors">FAQ</a>
+                    <Link to="/outreach-hub" className="hover:text-[var(--hf-cta)] transition-colors">Outreach Hub</Link>
+                  </li>
+                  <li>
+                    <Link to="/guides" className="hover:text-[var(--hf-cta)] transition-colors">ATS &amp; Career Guides</Link>
                   </li>
                 </ul>
               </div>

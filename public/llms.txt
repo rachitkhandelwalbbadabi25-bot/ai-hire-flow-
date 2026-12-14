@@ -14,6 +14,11 @@
 - [AI Job Tracker & Application Pipeline](https://www.aihireflow.in/job-tracker): Visual Kanban application board (Applied, Interview, Offer, Rejected).
 - [AI Career Advisor & Skill Gap Roadmaps](https://www.aihireflow.in/career-advisor): Personalized skill-gap analysis and milestone learning roadmaps.
 - [AI Interview Lab & Mock Interview Simulator](https://www.aihireflow.in/interview-lab): Role-specific technical & STAR behavioral mock interviews with 100-point scoring.
+- [AI Campus Placement Prep (India)](https://www.aihireflow.in/campus-placement-prep): Company-specific placement rounds, aptitude drills, and startup architecture challenges for students & freshers.
+- [AI Recruiter Cold Email & Referral Outreach Hub](https://www.aihireflow.in/outreach-hub): Resume-grounded referral pitches and hiring manager cold emails.
+- [Free ATS Resume Checker for Freshers & Students](https://www.aihireflow.in/ats-resume-checker-freshers): Fresher ATS checklist, project bullet upgrades, and free resume audit.
+- [ATS Resume Checker for Software Engineers & SDEs](https://www.aihireflow.in/software-engineer-resume-checker): Engineering stack evidence verification and XYZ metric scoring.
+- [ATS Resume & Interview Guides Hub](https://www.aihireflow.in/guides): Practical 2026 playbooks on beating ATS filters, Google XYZ resume bullets, and STAR interview answers.
 
 ## Interactive Workspace Routes (Open for Guest Exploration & AI Browser Agents)
 

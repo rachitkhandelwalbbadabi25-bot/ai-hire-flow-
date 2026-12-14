@@ -28,9 +28,16 @@ export const PUBLIC_SEO_ROUTES = [
   '/outreach-hub',
   '/ats-resume-checker-freshers',
   '/software-engineer-resume-checker',
+  '/data-analyst-resume-checker',
+  '/product-manager-resume-checker',
+  '/resume-vs-job-description-matcher',
+  '/tcs-infosys-wipro-placement-prep',
+  '/ai-hireflow-vs-jobscan-resume-worded',
   '/guides/how-to-beat-ats-2026',
   '/guides/xyz-resume-bullet-examples',
   '/guides/star-method-interview-guide',
+  '/guides/fresher-resume-format-india-2026',
+  '/guides/cold-email-recruiter-templates-india',
   '/ats-resume-checker',
   '/resume-builder',
   '/ai-interview-preparation',
@@ -162,6 +169,22 @@ export default function Layout({ user, children }: LayoutProps) {
                   </li>
                 </ul>
               </div>
+            </div>
+
+            {/* Popular Role Checkers & 2026 SEO Guides Internal Link Strip */}
+            <div className="py-6 border-b border-[var(--hf-border)] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--hf-text-secondary)]">
+              <span className="font-sans font-semibold uppercase tracking-wider text-[11px] text-[var(--hf-text)]">
+                Popular Checkers &amp; Guides:
+              </span>
+              <Link to="/resume-vs-job-description-matcher" className="hover:text-[var(--hf-cta)] transition-colors">Resume vs JD Matcher</Link>
+              <Link to="/ats-resume-checker-freshers" className="hover:text-[var(--hf-cta)] transition-colors">Fresher ATS Checker</Link>
+              <Link to="/software-engineer-resume-checker" className="hover:text-[var(--hf-cta)] transition-colors">SDE Resume Checker</Link>
+              <Link to="/data-analyst-resume-checker" className="hover:text-[var(--hf-cta)] transition-colors">Data Analyst Checker</Link>
+              <Link to="/product-manager-resume-checker" className="hover:text-[var(--hf-cta)] transition-colors">PM Resume Checker</Link>
+              <Link to="/tcs-infosys-wipro-placement-prep" className="hover:text-[var(--hf-cta)] transition-colors">TCS/Infosys/Wipro Prep</Link>
+              <Link to="/guides/fresher-resume-format-india-2026" className="hover:text-[var(--hf-cta)] transition-colors">Fresher Resume Format 2026</Link>
+              <Link to="/guides/cold-email-recruiter-templates-india" className="hover:text-[var(--hf-cta)] transition-colors">Recruiter Cold Emails</Link>
+              <Link to="/ai-hireflow-vs-jobscan-resume-worded" className="hover:text-[var(--hf-cta)] transition-colors">vs Jobscan &amp; Resume Worded</Link>
             </div>
 
             <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--hf-text-muted)]">

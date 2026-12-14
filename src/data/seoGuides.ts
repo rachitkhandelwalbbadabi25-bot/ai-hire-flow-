@@ -12,9 +12,10 @@ export interface GuideSection {
 export interface SEOGuideConfig {
   slug: string; // e.g. '/ats-resume-checker-freshers' or '/guides/how-to-beat-ats-2026'
   shortName: string;
-  category: 'Tool Landing' | 'Resume Guide' | 'Interview Guide' | 'Campus & Outreach';
+  category: 'Tool Landing' | 'Resume Guide' | 'Interview Guide' | 'Campus & Outreach' | 'Comparison';
   title: string;
   metaDescription: string;
+  keywords?: string[];
   h1: string;
   lead: string;
   readTime: string;
@@ -397,6 +398,395 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
       }
     ],
     relatedSlugs: ['/campus-placement-prep', '/software-engineer-resume-checker', '/guides/xyz-resume-bullet-examples']
+  },
+  {
+    slug: '/data-analyst-resume-checker',
+    shortName: 'Data Analyst Resume Checker',
+    category: 'Tool Landing',
+    title: 'Free Data Analyst & Data Science ATS Resume Checker — AI HireFlow',
+    metaDescription: 'Check your Data Analyst, Business Analyst, or Data Scientist resume against ATS filters free. Audit SQL, Python, Power BI, Tableau & quantified business impact.',
+    keywords: [
+      'data analyst resume checker',
+      'free ats resume checker data analyst',
+      'data science resume ats score',
+      'sql python power bi resume keywords',
+      'business analyst resume checker india'
+    ],
+    h1: 'Free Data Analyst & Data Science ATS Resume Checker',
+    lead: 'Data Analyst and Data Science roles receive hundreds of applications within hours. Audit your SQL, Python, Power BI, Tableau, Excel, and experimentation keywords against real job descriptions in seconds.',
+    readTime: 'Interactive Tool',
+    primaryCta: { label: 'Scan Data Analyst Resume Free', to: '/analyzer?targetRole=Data%20Analyst' },
+    secondaryCta: { label: 'Build Clean ATS Resume', to: '/editor' },
+    sections: [
+      {
+        heading: 'What Recruiters & ATS Parsers Look For in Data Analyst Resumes',
+        paragraphs: [
+          'Generic statements like "analyzed data and created dashboards" fail both ATS keyword filters and hiring manager screens. Recruiters scan for specific tooling paired with business decisions unlocked.',
+          'AI HireFlow checks your Data Analyst resume against target job descriptions across four transparent pillars: Technical Stack Match (40%), Business & Analytical Impact (30%), Role Seniority (15%), and Single-Column ATS Readability (15%).'
+        ],
+        bullets: [
+          'Core Query & BI Stack: SQL (CTEs, window functions, PostgreSQL/BigQuery), Excel (Pivot Tables, VBA), Power BI (DAX, Power Query), Tableau, Looker.',
+          'Programming & Statistics: Python (Pandas, NumPy, Scikit-learn), R, A/B testing, cohort analysis, funnel diagnostics, forecasting.',
+          'Business Outcomes: Revenue leakage caught, churn reduction %, reporting hours automated, SLA or conversion lift.'
+        ]
+      },
+      {
+        heading: 'Before & After: Data Analyst Resume Bullet Upgrade',
+        paragraphs: [
+          'Turn passive dashboard tasks into decision-driving analytics bullets:'
+        ],
+        example: {
+          label: 'Data Analyst Bullet Transformation',
+          before: 'Created Power BI dashboards and wrote SQL queries for the sales team every week.',
+          after: 'Automated weekly regional sales & churn reporting using PostgreSQL window functions and Power BI (DAX), cutting manual Excel effort by 9 hrs/week and identifying ₹42L in at-risk renewals.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Which keywords matter most on a fresher Data Analyst resume in India?',
+        a: 'Highlight SQL, Excel, Power BI or Tableau, Python (Pandas/NumPy), data cleaning, EDA, KPI dashboards, and 2–3 end-to-end portfolio projects using real public or business datasets with clear findings.'
+      },
+      {
+        q: 'Can I check my Data Analyst resume against a specific Naukri or LinkedIn JD?',
+        a: 'Yes. Paste the exact job description into AI HireFlow Resume Analyzer to see matched analytics keywords, missing skills, and tailored bullet rewrites grounded in your actual work.'
+      }
+    ],
+    relatedSlugs: ['/resume-vs-job-description-matcher', '/software-engineer-resume-checker', '/guides/xyz-resume-bullet-examples']
+  },
+  {
+    slug: '/product-manager-resume-checker',
+    shortName: 'Product Manager Resume Checker',
+    category: 'Tool Landing',
+    title: 'Free Product Manager (PM & APM) ATS Resume Checker — AI HireFlow',
+    metaDescription: 'Audit your Product Manager, APM, or Growth PM resume free. Check PRD, funnel metrics, A/B testing, roadmap ownership & ATS score with AI HireFlow.',
+    keywords: [
+      'product manager resume checker',
+      'apm resume ats checker india',
+      'pm resume bullet rewriter',
+      'product management ats keywords',
+      'free product manager resume review'
+    ],
+    h1: 'Free Product Manager & APM ATS Resume Checker',
+    lead: 'Product hiring managers reject resumes that read like project coordinator checklists. Verify that your PM or APM resume proves customer discovery, prioritization trade-offs, cross-functional shipping, and measurable business lift.',
+    readTime: 'Interactive Tool',
+    primaryCta: { label: 'Check PM Resume Free', to: '/analyzer?targetRole=Product%20Manager' },
+    secondaryCta: { label: 'Practice PM Mock Interview', to: '/interview' },
+    sections: [
+      {
+        heading: 'High-Signal Product Manager Keywords & Metrics ATS Systems Expect',
+        paragraphs: [
+          'Whether you are applying for Associate Product Manager (APM) cohorts or Senior PM roles, recruiters look for outcome ownership rather than feature factories.',
+          'AI HireFlow scores your resume against your target PM job description and flags missing product signals like activation lift, retention cohorts, ARR impact, funnel conversion, and experimentation rigor.'
+        ],
+        bullets: [
+          'Discovery & Strategy: User research, PRDs, JTBD, competitive teardowns, roadmap prioritization (RICE/ICE), GTM launch.',
+          'Analytics & Growth: SQL, Mixpanel, Amplitude, GA4, A/B experimentation, Day-7/Day-30 retention, CAC/LTV, PLG onboarding.',
+          'Execution Scope: Engineering pods led, design/data alignment, sprint velocity, and post-launch metric ownership.'
+        ]
+      },
+      {
+        heading: 'Before & After: Product Manager Bullet Rewrite',
+        paragraphs: [
+          'Shift from shipping features to moving a north-star business metric:'
+        ],
+        example: {
+          label: 'PM Onboarding Impact Bullet',
+          before: 'Managed the onboarding roadmap and worked with engineers and designers to improve user signup.',
+          after: 'Spearheaded self-serve onboarding redesign across 3 engineering pods using Mixpanel funnel drop-off analysis, lifting Day-7 activation by 28% and adding ₹1.2Cr in annualized self-serve ARR.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'How can an APM or fresher show product impact without prior PM titles?',
+        a: 'Highlight product teardowns, campus/startup side projects, growth experiments, internships where you owned a user metric, or engineering/analytics work where you shaped feature scope based on user feedback.'
+      },
+      {
+        q: 'Does AI HireFlow also help with Product Manager interviews?',
+        a: 'Yes. Use AI Interview Lab to practice product sense, root-cause analysis (RCA), metrics/guesstimates, and behavioral STAR rounds with 100-point rubric feedback.'
+      }
+    ],
+    relatedSlugs: ['/guides/xyz-resume-bullet-examples', '/guides/star-method-interview-guide', '/resume-vs-job-description-matcher']
+  },
+  {
+    slug: '/resume-vs-job-description-matcher',
+    shortName: 'Resume vs JD Matcher',
+    category: 'Tool Landing',
+    title: 'Free Resume to Job Description Matcher & Keyword Scanner — AI HireFlow',
+    metaDescription: 'Compare your resume against any job description free. Find missing ATS keywords, check your match percentage, and get evidence-based bullet rewrites in seconds.',
+    keywords: [
+      'resume vs job description matcher',
+      'check resume against job description free',
+      'resume keyword scanner free',
+      'ats keyword match checker',
+      'tailor resume to job description ai'
+    ],
+    h1: 'Free Resume to Job Description Matcher & ATS Keyword Scanner',
+    lead: 'Sending the exact same resume to every role is the fastest way to get filtered out. Compare your resume side-by-side against any job description to uncover missing hard skills, phrasing gaps, and instant tailoring edits.',
+    readTime: 'Interactive Tool',
+    primaryCta: { label: 'Match Resume to JD Free', to: '/analyzer' },
+    secondaryCta: { label: 'Find Matched Live Jobs', to: '/finder' },
+    sections: [
+      {
+        heading: 'How Our Resume-to-JD Keyword Scanner Works',
+        paragraphs: [
+          'Unlike basic word-counting tools that reward spammy keyword stuffing, AI HireFlow separates explicit skills (directly proven in your bullets), inferred skills, and genuine missing requirements.',
+          'You get a transparent 4-part score plus copy-ready bullet suggestions that integrate relevant keywords naturally without inventing fake experience.'
+        ],
+        bullets: [
+          'Upload PDF/DOCX or Paste Resume Text: Instant client-side extraction with zero formatting guesswork.',
+          'Paste Any Job Description: Works with LinkedIn, Naukri, Internshala, Wellfound, Workday, Greenhouse, and Lever postings.',
+          'Actionable Gap Report: See matched keywords, missing priority terms, seniority fit, and section-level fixes.'
+        ]
+      },
+      {
+        heading: 'Smart Tailoring vs. Keyword Stuffing',
+        paragraphs: [
+          'Never hide white text or paste a wall of buzzwords at the bottom of your resume. Modern ATS systems and human recruiters immediately flag keyword stuffing. Instead, weave verified skills directly into 2–3 high-impact bullets and your Skills section.'
+        ],
+        example: {
+          label: 'Natural JD Keyword Alignment',
+          before: 'Built backend APIs for an e-commerce app.',
+          after: 'Built RESTful backend APIs in Node.js and TypeScript with PostgreSQL indexing and Redis caching, cutting checkout p95 latency by 38%.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'What is a good resume-to-job-description match score?',
+        a: 'Aim for 75% to 88% on roles where you genuinely hold the core skills. You do not need 100% — recruiters expect some learn-on-the-job growth, and chasing 100% often leads to unnatural keyword stuffing.'
+      },
+      {
+        q: 'Is the Resume vs JD Matcher really free?',
+        a: 'Yes. Every AI HireFlow account receives 150 free AI credits that refresh daily — no credit card required.'
+      }
+    ],
+    relatedSlugs: ['/guides/how-to-beat-ats-2026', '/ats-resume-checker-freshers', '/ai-hireflow-vs-jobscan-resume-worded']
+  },
+  {
+    slug: '/tcs-infosys-wipro-placement-prep',
+    shortName: 'TCS, Infosys & Wipro Prep',
+    category: 'Campus & Outreach',
+    title: 'TCS NQT, Infosys, Wipro & Accenture Placement Prep 2026 — AI HireFlow',
+    metaDescription: 'Free 2026 placement prep for TCS NQT (Ninja/Digital/Prime), Infosys SP/DSE, Wipro Elite, Cognizant & Accenture. Practice aptitude, coding, ATS resume & HR rounds.',
+    keywords: [
+      'tcs nqt preparation 2026',
+      'infosys placement preparation',
+      'wipro elite placement prep',
+      'accenture campus placement aptitude',
+      'indian engineering campus placement prep free'
+    ],
+    h1: 'TCS NQT, Infosys, Wipro & Accenture Placement Prep (2026)',
+    lead: 'Preparing for mass recruiters and product-tier campus drives in India? Master the exact online assessment syllabus, timed aptitude drills, DSA/CS fundamentals, fresher ATS resume rules, and HR interview rounds in one free workspace.',
+    readTime: 'Interactive Tool',
+    primaryCta: { label: 'Start Company Placement Prep', to: '/campus' },
+    secondaryCta: { label: 'Check Fresher ATS Resume', to: '/analyzer?targetRole=Software%20Engineer%20Fresher' },
+    sections: [
+      {
+        heading: '2026 Hiring Pattern Across Top Indian Campus Recruiters',
+        paragraphs: [
+          'Most Indian IT and product campus drives filter 70–85% of applicants in the first two stages: Resume Shortlisting and Online Aptitude + Coding Assessments.',
+          'AI HireFlow Campus Prep generates company-specific preparation plans so you focus on the exact weightage and question style tested by each employer.'
+        ],
+        bullets: [
+          'TCS NQT (Ninja, Digital, Prime): Numerical Ability, Verbal, Reasoning, plus 2 timed coding questions (arrays, strings, DP/greedy for Digital & Prime).',
+          'Infosys (System Engineer, DSE, SP): Logical Reasoning, Mathematical Ability, Verbal, Pseudocode, Puzzle Solving, and competitive coding for SP/DSE.',
+          'Wipro Elite / Cognizant GenC / Accenture: Cognitive & Technical Assessment, SQL/DBMS/OS/OOPs fundamentals, communication round, and project-based Technical + HR interview.'
+        ]
+      },
+      {
+        heading: 'How to Stand Out in Technical + HR Campus Interviews',
+        paragraphs: [
+          'Interviewers for fresher roles spend 60% of the call drilling into the 2–3 projects on your resume. Be ready to explain your database schema, API flow, toughest bug, and why you chose your stack.'
+        ],
+        example: {
+          label: 'Campus Project Explanation Upgrade',
+          before: 'I made a library management system in Java for my 5th semester project.',
+          after: 'I designed a Spring Boot + MySQL library management system with role-based JWT auth, automated overdue fine triggers, and indexed ISBN search returning results in under 40ms across 25,000 test records.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can I practice Quantitative Aptitude and Logical Reasoning for TCS NQT & Infosys free?',
+        a: 'Yes. Open AI HireFlow Campus Prep to run interactive timed aptitude drills covering percentages, profit & loss, time & work, syllogisms, number series, and core CS MCQs with step-by-step explanations.'
+      },
+      {
+        q: 'What resume format works best for TCS, Infosys, Wipro, and off-campus drives?',
+        a: 'Use a clean 1-page single-column ATS resume with Education (CGPA/percentage), Technical Skills, 2–3 quantified projects, Internships/Certifications, and Achievements — no photos, no skill bars, and no multi-column Canva templates.'
+      }
+    ],
+    relatedSlugs: ['/campus-placement-prep', '/guides/fresher-resume-format-india-2026', '/ats-resume-checker-freshers']
+  },
+  {
+    slug: '/guides/fresher-resume-format-india-2026',
+    shortName: 'Fresher Resume Format India 2026',
+    category: 'Resume Guide',
+    title: 'Best ATS Fresher Resume Format India 2026 (B.Tech, BCA, MCA, MBA)',
+    metaDescription: 'Complete 2026 guide to the best ATS-friendly fresher resume format in India with no work experience. Section order, project bullet examples & free single-column PDF builder.',
+    keywords: [
+      'fresher resume format india 2026',
+      'ats resume format for freshers',
+      'btech fresher resume template free',
+      'resume format for freshers with no experience',
+      'single column ats resume india'
+    ],
+    h1: 'Best ATS Fresher Resume Format in India (2026 Guide)',
+    lead: 'Applying for your first job or internship with zero full-time experience? Here is the exact 1-page single-column resume structure that passes Indian campus shortlists, Naukri/LinkedIn ATS parsers, and startup engineering screens.',
+    readTime: '6 min read',
+    primaryCta: { label: 'Build Fresher ATS Resume Free', to: '/editor' },
+    secondaryCta: { label: 'Check Fresher ATS Score', to: '/analyzer?targetRole=Fresher' },
+    sections: [
+      {
+        heading: 'The Ideal 1-Page Section Order for Indian Freshers',
+        paragraphs: [
+          'When you have 0–1 years of experience, recruiters care most about your technical skills, real hands-on projects, and internships — not a 5-line "Career Objective" copied from the internet.'
+        ],
+        bullets: [
+          '1. Clean Header: Full Name, Phone, Email, City/State, LinkedIn, GitHub/Portfolio link (no passport photo, DOB, father’s name, or marital status).',
+          '2. Education: Degree, College, Graduation Year, and CGPA/Percentage (keep 10th/12th concise if required for campus drives).',
+          '3. Technical Skills (Categorized): Languages, Frameworks, Databases, Cloud/Tools — never use star ratings or percentage bars.',
+          '4. Internships or Hands-On Projects (Top Priority): 2–3 strong projects with tech stack, live/GitHub link, and 2–3 quantified XYZ bullets each.',
+          '5. Achievements & Certifications: Hackathons, LeetCode/CodeChef ratings, open-source PRs, or verified cloud certifications.'
+        ]
+      },
+      {
+        heading: '5 Fresher Resume Mistakes That Trigger Instant Rejection',
+        paragraphs: [
+          'Fix these five common mistakes before applying on Naukri, LinkedIn, Internshala, or college placement portals:'
+        ],
+        bullets: [
+          'Using two-column Canva or graphic templates with icons and progress bars (breaks ATS parsing).',
+          'Writing a generic Career Objective ("Seeking a challenging position in a reputed organization...").',
+          'Listing 25 buzzwords in Skills without proving them inside any Project or Internship bullet.',
+          'Stretching a fresher resume to 2 pages with hobbies, declarations ("I hereby declare..."), and full street addresses.',
+          'Uploading a scanned image PDF where text cannot be highlighted or parsed.'
+        ],
+        example: {
+          label: 'Fresher Summary / Project Upgrade',
+          before: 'Career Objective: Looking for a challenging role in a growth-oriented company to utilize my skills.',
+          after: 'B.Tech CSE final-year student (8.7 CGPA) specializing in React, TypeScript, and Node.js; built 3 deployed full-stack apps and solved 450+ DSA problems.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Should Indian freshers include a photo or declaration at the bottom of their resume?',
+        a: 'No. Modern tech companies, startups, and MNCs in India prefer clean, bias-free single-column resumes without photos, full postal addresses, or "I hereby declare" signatures.'
+      },
+      {
+        q: 'Can I create and download a free ATS-friendly fresher resume PDF?',
+        a: 'Yes. AI HireFlow Resume Editor gives you a clean single-column ATS template with AI XYZ bullet rewriting and instant text-selectable vector PDF export.'
+      }
+    ],
+    relatedSlugs: ['/ats-resume-checker-freshers', '/tcs-infosys-wipro-placement-prep', '/guides/how-to-beat-ats-2026']
+  },
+  {
+    slug: '/guides/cold-email-recruiter-templates-india',
+    shortName: 'Recruiter Cold Email Templates',
+    category: 'Campus & Outreach',
+    title: 'Recruiter Cold Email & LinkedIn Referral Templates (2026) — AI HireFlow',
+    metaDescription: 'Copy-paste cold email templates for recruiters, hiring managers, and LinkedIn job referrals in 2026. Short, high-reply scripts + free AI outreach generator.',
+    keywords: [
+      'cold email to recruiter template india',
+      'linkedin referral message template',
+      'how to ask for job referral on linkedin',
+      'cold email for internship template',
+      'follow up email after job application'
+    ],
+    h1: 'Recruiter Cold Email & LinkedIn Referral Templates That Get Replies',
+    lead: 'Over 60% of high-growth startup and product interviews come from referrals or direct hiring-manager outreach rather than crowded job portals. Use these concise, under-90-word templates — or generate personalized messages from your resume in one click.',
+    readTime: '5 min read',
+    primaryCta: { label: 'Generate Personalized Outreach Free', to: '/outreach' },
+    secondaryCta: { label: 'Check ATS Resume Before Sending', to: '/analyzer' },
+    sections: [
+      {
+        heading: 'The 4-Line Formula for High-Reply Job Outreach',
+        paragraphs: [
+          'Recruiters and engineers read cold messages on their phones in under 10 seconds. Long life stories get archived immediately. Stick to four crisp lines:'
+        ],
+        bullets: [
+          'Line 1 (Context): Exact role title and Job ID (or team name) you are reaching out about.',
+          'Line 2 (Proof of Fit): One concrete achievement or project metric matching their tech stack.',
+          'Line 3 (Relevant Link): Direct link to your ATS PDF resume, GitHub, or live demo.',
+          'Line 4 (Low-Friction Ask): "Would you be open to a quick referral or pointing me to the right hiring manager?"'
+        ]
+      },
+      {
+        heading: 'Copy-Paste LinkedIn Referral & Cold Email Template',
+        paragraphs: [
+          'Notice how replacing generic begging with specific technical proof dramatically lifts reply rates:'
+        ],
+        example: {
+          label: 'Hiring Manager / Engineer Cold Pitch',
+          before: 'Hi Sir/Ma’am, I am a 2026 graduate looking for software developer roles. Please find my resume attached and let me know if there are any vacancies.',
+          after: 'Hi Rohan — saw your team is hiring a Backend Engineer (Node.js/PostgreSQL, Job #BE-118). I recently built a multi-tenant billing API handling 12k req/min with 99.95% uptime during my internship. Happy to share my 1-page resume if you think it’s a fit for a referral!'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'When should I follow up if a recruiter or referrer does not reply?',
+        a: 'Send one polite, 2-sentence bump 4–5 business days later in the same thread. If there is still no reply after 2 follow-ups, move on to another contact at the company.'
+      },
+      {
+        q: 'Can AI HireFlow write personalized cold emails using my resume automatically?',
+        a: 'Yes. AI HireFlow Outreach Hub reads your saved resume context and drafts tailored Peer Referral, Hiring Manager Direct Pitch, and Follow-Up messages with a built-in contact tracker.'
+      }
+    ],
+    relatedSlugs: ['/outreach-hub', '/campus-placement-prep', '/resume-vs-job-description-matcher']
+  },
+  {
+    slug: '/ai-hireflow-vs-jobscan-resume-worded',
+    shortName: 'AI HireFlow vs Jobscan & Resume Worded',
+    category: 'Comparison',
+    title: 'AI HireFlow vs Jobscan vs Resume Worded (2026 Free Alternative)',
+    metaDescription: 'Looking for a free Jobscan or Resume Worded alternative in 2026? Compare ATS scoring, daily free credits, single-column PDF builder, job matching & INR pricing.',
+    keywords: [
+      'free jobscan alternative',
+      'free resume worded alternative',
+      'teal alternative india',
+      'best free ats resume checker 2026',
+      'ai hireflow vs jobscan'
+    ],
+    h1: 'AI HireFlow vs Jobscan vs Resume Worded: Best Free ATS Alternative (2026)',
+    lead: 'Most popular ATS checkers lock detailed keyword reports behind $39–$49/month USD subscriptions after just 2–5 lifetime scans. Here is an honest side-by-side look at how AI HireFlow compares for global and Indian job seekers.',
+    readTime: '5 min read',
+    primaryCta: { label: 'Try AI HireFlow Free (150 Credits/Day)', to: '/analyzer' },
+    secondaryCta: { label: 'Explore All Career Tools', to: '/dashboard' },
+    sections: [
+      {
+        heading: 'Why Job Seekers Switch to AI HireFlow in 2026',
+        paragraphs: [
+          'Instead of paying separately for an ATS scanner, a resume builder, a job tracker spreadsheet, and a mock interview coach, AI HireFlow combines the full job-search workflow in one workspace with 150 renewing daily free AI credits.',
+          'Every ATS score is broken into four transparent categories — Technical Skills (40%), Quantified Impact (30%), Role Seniority (15%), and ATS Readability (15%) — so you always know WHY your score moved.'
+        ],
+        bullets: [
+          'Daily Renewing Free Tier: 150 free AI credits every single day (no credit card required), compared to strict 2–5 total free scan caps on legacy tools.',
+          'Evidence-Grounded XYZ Rewrites: Upgrades weak bullets using your real projects without hallucinating fake revenue numbers.',
+          'All-in-One Career Suite: Includes Single-Column ATS PDF Editor, Live Semantic Job Finder, Kanban Job Tracker, Campus Placement Prep, Recruiter Outreach Hub, and AI Mock Interview Lab.',
+          'Student & India-Friendly Pricing: Optional Pro plan starts at ₹299/month (~$3.50) via Razorpay instead of $49/month USD paywalls.'
+        ]
+      },
+      {
+        heading: 'When Another Tool Might Still Fit You',
+        paragraphs: [
+          'If you specifically want a LinkedIn Chrome extension exclusively for LinkedIn profile headline grading, Resume Worded has a dedicated LinkedIn review module. If you want an end-to-end free-to-start ATS checker, single-column resume builder, live job matcher, campus prep, and AI mock interview platform in one place, AI HireFlow is built for you.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Is AI HireFlow completely free to use as a Jobscan alternative?',
+        a: 'Yes. Every account receives 150 free AI credits that refresh daily, allowing you to scan resumes against job descriptions, rewrite bullets, build ATS PDFs, and practice mock interviews without adding a payment card.'
+      },
+      {
+        q: 'Does AI HireFlow support Workday, Greenhouse, Lever, and Taleo ATS formats?',
+        a: 'Yes. Our Resume Analyzer checks single-column hierarchy and standard headings tested against Workday, Greenhouse, Lever, iCIMS, and Taleo, and our Resume Editor exports clean text-selectable vector PDFs.'
+      }
+    ],
+    relatedSlugs: ['/resume-vs-job-description-matcher', '/guides/how-to-beat-ats-2026', '/ats-resume-checker-freshers']
   }
 ];
 

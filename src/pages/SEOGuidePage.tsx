@@ -50,7 +50,8 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
             author: { '@id': 'https://www.aihireflow.in/#organization' },
             publisher: { '@id': 'https://www.aihireflow.in/#organization' },
             datePublished: '2026-12-01',
-            dateModified: '2026-12-14'
+            dateModified: '2026-12-14',
+            ...(guide.keywords && guide.keywords.length > 0 ? { keywords: guide.keywords.join(', ') } : {})
           }
         : {
             '@type': 'SoftwareApplication',
@@ -61,6 +62,7 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
             operatingSystem: 'Web',
             screenshot: 'https://www.aihireflow.in/og-image.png',
             description: guide.metaDescription,
+            ...(guide.keywords && guide.keywords.length > 0 ? { keywords: guide.keywords.join(', ') } : {}),
             offers: {
               '@type': 'Offer',
               price: '0',
@@ -95,6 +97,7 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
       <SEOHead
         title={guide.title}
         description={guide.metaDescription}
+        keywords={guide.keywords}
         canonicalPath={guide.slug}
         ogType={isGuideArticle ? 'article' : 'website'}
         ogImageAlt={`${guide.shortName} — AI HireFlow`}

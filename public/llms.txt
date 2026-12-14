@@ -18,7 +18,12 @@
 - [AI Recruiter Cold Email & Referral Outreach Hub](https://www.aihireflow.in/outreach-hub): Resume-grounded referral pitches and hiring manager cold emails.
 - [Free ATS Resume Checker for Freshers & Students](https://www.aihireflow.in/ats-resume-checker-freshers): Fresher ATS checklist, project bullet upgrades, and free resume audit.
 - [ATS Resume Checker for Software Engineers & SDEs](https://www.aihireflow.in/software-engineer-resume-checker): Engineering stack evidence verification and XYZ metric scoring.
-- [ATS Resume & Interview Guides Hub](https://www.aihireflow.in/guides): Practical 2026 playbooks on beating ATS filters, Google XYZ resume bullets, and STAR interview answers.
+- [Free Data Analyst & Data Science ATS Resume Checker](https://www.aihireflow.in/data-analyst-resume-checker): SQL, Python, Power BI, Tableau & business impact ATS audit.
+- [Free Product Manager (PM & APM) ATS Resume Checker](https://www.aihireflow.in/product-manager-resume-checker): Funnel metrics, PRD ownership, A/B experimentation & APM resume audit.
+- [Free Resume to Job Description Matcher & Keyword Scanner](https://www.aihireflow.in/resume-vs-job-description-matcher): Side-by-side JD keyword gap analysis without keyword stuffing.
+- [TCS NQT, Infosys, Wipro & Accenture Placement Prep 2026](https://www.aihireflow.in/tcs-infosys-wipro-placement-prep): Indian campus drive syllabus, aptitude drills, and HR/Tech interview prep.
+- [AI HireFlow vs Jobscan vs Resume Worded (2026 Comparison)](https://www.aihireflow.in/ai-hireflow-vs-jobscan-resume-worded): Transparent comparison of free daily credits, ATS scoring, and INR pricing.
+- [ATS Resume & Interview Guides Hub](https://www.aihireflow.in/guides): Practical 2026 playbooks on beating ATS filters, fresher resume format India, recruiter cold email templates, Google XYZ bullets, and STAR interview answers.
 
 ## Interactive Workspace Routes (Open for Guest Exploration & AI Browser Agents)
 

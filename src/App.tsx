@@ -146,9 +146,16 @@ function AppRoutes() {
             <Route path="/outreach-hub" element={<SEOGuidePage slug="/outreach-hub" />} />
             <Route path="/ats-resume-checker-freshers" element={<SEOGuidePage slug="/ats-resume-checker-freshers" />} />
             <Route path="/software-engineer-resume-checker" element={<SEOGuidePage slug="/software-engineer-resume-checker" />} />
+            <Route path="/data-analyst-resume-checker" element={<SEOGuidePage slug="/data-analyst-resume-checker" />} />
+            <Route path="/product-manager-resume-checker" element={<SEOGuidePage slug="/product-manager-resume-checker" />} />
+            <Route path="/resume-vs-job-description-matcher" element={<SEOGuidePage slug="/resume-vs-job-description-matcher" />} />
+            <Route path="/tcs-infosys-wipro-placement-prep" element={<SEOGuidePage slug="/tcs-infosys-wipro-placement-prep" />} />
+            <Route path="/ai-hireflow-vs-jobscan-resume-worded" element={<SEOGuidePage slug="/ai-hireflow-vs-jobscan-resume-worded" />} />
             <Route path="/guides/how-to-beat-ats-2026" element={<SEOGuidePage slug="/guides/how-to-beat-ats-2026" />} />
             <Route path="/guides/xyz-resume-bullet-examples" element={<SEOGuidePage slug="/guides/xyz-resume-bullet-examples" />} />
             <Route path="/guides/star-method-interview-guide" element={<SEOGuidePage slug="/guides/star-method-interview-guide" />} />
+            <Route path="/guides/fresher-resume-format-india-2026" element={<SEOGuidePage slug="/guides/fresher-resume-format-india-2026" />} />
+            <Route path="/guides/cold-email-recruiter-templates-india" element={<SEOGuidePage slug="/guides/cold-email-recruiter-templates-india" />} />
 
             {/* Backward-Compatible Public Aliases (Also crawlable & accessible without login) */}
             <Route path="/ats-resume-checker" element={<ResumeAnalyzerSEO />} />

@@ -13,7 +13,17 @@ export default function GuidesHub() {
         '@id': 'https://www.aihireflow.in/guides#collection',
         name: 'ATS Resume, Campus Placement & Interview Prep Guides — AI HireFlow',
         url: 'https://www.aihireflow.in/guides',
-        description: 'Practical guides and free AI tools for beating ATS resume filters, writing XYZ bullet points, cracking Indian campus placements, and mastering STAR interviews.'
+        description: 'Practical guides and free AI tools for beating ATS resume filters, writing XYZ bullet points, cracking Indian campus placements, and mastering STAR interviews.',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: SEO_GUIDES.length,
+          itemListElement: SEO_GUIDES.map((g, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: g.h1,
+            url: `https://www.aihireflow.in${g.slug}`
+          }))
+        }
       },
       {
         '@type': 'BreadcrumbList',
@@ -30,6 +40,14 @@ export default function GuidesHub() {
       <SEOHead
         title="ATS Resume, Campus Placement & Interview Guides — AI HireFlow"
         description="Free ATS resume checklists, Google XYZ bullet examples, STAR interview frameworks, fresher campus placement prep, and cold outreach guides by AI HireFlow."
+        keywords={[
+          'ats resume guides 2026',
+          'fresher resume format india',
+          'xyz resume bullet examples',
+          'star method interview answers',
+          'campus placement preparation india',
+          'free jobscan alternative'
+        ]}
         canonicalPath="/guides"
         ogImageAlt="AI HireFlow Career & ATS Resume Guides"
         jsonLd={jsonLd}

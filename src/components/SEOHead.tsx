@@ -7,6 +7,7 @@ const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, 
 interface SEOHeadProps {
   title: string;
   description: string;
+  keywords?: string[];
   canonicalPath?: string;
   ogType?: string;
   ogImage?: string;
@@ -18,6 +19,7 @@ interface SEOHeadProps {
 export default function SEOHead({
   title,
   description,
+  keywords,
   canonicalPath = '',
   ogType = 'website',
   ogImage = DEFAULT_OG_IMAGE,
@@ -34,6 +36,7 @@ export default function SEOHead({
 
   const canonicalUrl = `https://www.aihireflow.in${cleanPath}`;
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : '';
+  const keywordsString = keywords && keywords.length > 0 ? keywords.join(', ') : '';
 
   useEffect(() => {
     // Scroll to top ONLY on actual route/canonical URL changes, never on local state re-renders
@@ -55,8 +58,11 @@ export default function SEOHead({
       tag.setAttribute('content', content);
     };
 
-    // 2. Meta Description & Robots
+    // 2. Meta Description, Keywords & Robots
     setMetaTag('name', 'description', description);
+    if (keywordsString) {
+      setMetaTag('name', 'keywords', keywordsString);
+    }
     setMetaTag('name', 'robots', robots);
 
     // 3. Canonical URL
@@ -75,6 +81,7 @@ export default function SEOHead({
     setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:site_name', 'AI HireFlow');
     setMetaTag('property', 'og:locale', 'en_US');
+    setMetaTag('property', 'og:locale:alternate', 'en_IN');
     setMetaTag('property', 'og:image', ogImage);
     setMetaTag('property', 'og:image:width', '1200');
     setMetaTag('property', 'og:image:height', '630');
@@ -111,7 +118,7 @@ export default function SEOHead({
       const script = document.getElementById('seo-jsonld');
       if (script) script.remove();
     };
-  }, [title, description, canonicalUrl, ogType, ogImage, ogImageAlt, robots, jsonLdString]);
+  }, [title, description, keywordsString, canonicalUrl, ogType, ogImage, ogImageAlt, robots, jsonLdString]);
 
   return null;
 }

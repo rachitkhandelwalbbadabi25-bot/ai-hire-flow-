@@ -319,6 +319,19 @@ function buildHomepageSemanticRoot(): string {
           </div>
         </section>
 
+        <section aria-label="Role Checkers and Career Guides" style="margin-bottom:48px;">
+          <h2 style="font-size:26px;font-weight:700;margin:0 0 18px;">Role-Specific ATS Checkers, Placement Prep &amp; 2026 Guides</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+            ${SEO_GUIDES.map(g => `
+              <article style="background:#FFFDF8;border:1px solid #DDD6C8;padding:16px;border-radius:4px;">
+                <h3 style="margin:0 0 6px;font-size:15px;"><a href="${g.slug}" style="color:#141413;text-decoration:none;">${escapeHtml(g.shortName)}</a></h3>
+                <p style="margin:0;font-size:13px;line-height:1.55;color:#4B4944;">${escapeHtml(g.metaDescription)}</p>
+              </article>
+            `).join('')}
+          </div>
+          <p style="margin-top:16px;font-size:14px;"><a href="/guides" style="color:#B45309;font-weight:700;">Browse all ATS &amp; career guides &rarr;</a></p>
+        </section>
+
         <section aria-label="Frequently Asked Questions">
           <h2 style="font-size:26px;font-weight:700;margin:0 0 18px;">Frequently Asked Questions</h2>
           <dl style="display:grid;gap:14px;">
@@ -347,6 +360,7 @@ function applyHeadMeta(
   opts: {
     title: string;
     description: string;
+    keywords?: string[];
     canonicalUrl: string;
     ogImageAlt: string;
     robots?: string;
@@ -361,6 +375,10 @@ function applyHeadMeta(
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
   html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${safeDesc}" />`);
+  if (opts.keywords && opts.keywords.length > 0) {
+    const safeKeywords = escapeHtml(opts.keywords.join(', '));
+    html = html.replace(/<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i, `<meta name="keywords" content="${safeKeywords}" />`);
+  }
   if (opts.robots) {
     html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, `<meta name="robots" content="${opts.robots}" />`);
   }
@@ -502,11 +520,15 @@ function generateHtmlForFeaturePage(templateHtml: string, config: SEOPageConfig)
         </section>
 
         <section aria-label="Explore Other Tools">
-          <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">Explore Other Tools in AI HireFlow</h2>
+          <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;">Explore Other Tools &amp; Career Guides in AI HireFlow</h2>
           <ul style="display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none;">
             ${featurePages.filter(p => p.path !== config.path).map(p => `
               <li><a href="${p.path}" style="color:#B45309;font-weight:600;">${escapeHtml(p.name)}</a></li>
             `).join('')}
+            <li><a href="/guides" style="color:#B45309;font-weight:600;">All 2026 ATS &amp; Career Guides</a></li>
+            <li><a href="/resume-vs-job-description-matcher" style="color:#B45309;font-weight:600;">Resume vs JD Matcher</a></li>
+            <li><a href="/campus-placement-prep" style="color:#B45309;font-weight:600;">Campus Placement Prep</a></li>
+            <li><a href="/ai-hireflow-vs-jobscan-resume-worded" style="color:#B45309;font-weight:600;">AI HireFlow vs Jobscan</a></li>
           </ul>
         </section>
       </main>
@@ -584,7 +606,17 @@ function generateHtmlForGuidesHub(templateHtml: string): string {
         '@id': `${canonicalUrl}#collection`,
         name: title,
         url: canonicalUrl,
-        description
+        description,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: SEO_GUIDES.length,
+          itemListElement: SEO_GUIDES.map((g, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: g.h1,
+            url: `${SITE_URL}${g.slug}`
+          }))
+        }
       },
       {
         '@type': 'BreadcrumbList',
@@ -660,7 +692,8 @@ function generateHtmlForGuidePage(templateHtml: string, guide: SEOGuideConfig, t
             author: { '@id': `${SITE_URL}/#organization` },
             publisher: { '@id': `${SITE_URL}/#organization` },
             datePublished: '2026-12-01',
-            dateModified: today
+            dateModified: today,
+            ...(guide.keywords && guide.keywords.length > 0 ? { keywords: guide.keywords.join(', ') } : {})
           }
         : {
             '@type': 'SoftwareApplication',
@@ -671,6 +704,7 @@ function generateHtmlForGuidePage(templateHtml: string, guide: SEOGuideConfig, t
             operatingSystem: 'Web',
             screenshot: OG_IMAGE_URL,
             description: guide.metaDescription,
+            ...(guide.keywords && guide.keywords.length > 0 ? { keywords: guide.keywords.join(', ') } : {}),
             offers: {
               '@type': 'Offer',
               price: '0',
@@ -726,6 +760,7 @@ function generateHtmlForGuidePage(templateHtml: string, guide: SEOGuideConfig, t
   return applyHeadMeta(templateHtml, {
     title: guide.title,
     description: guide.metaDescription,
+    keywords: guide.keywords,
     canonicalUrl,
     ogImageAlt: `${guide.shortName} — AI HireFlow`,
     jsonLd,

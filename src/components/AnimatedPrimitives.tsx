@@ -18,7 +18,7 @@ export function SpotlightCard({
   children,
   className = '',
   hoverLift = true,
-  tilt = false,
+  tilt = true,
   onClick
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
@@ -34,17 +34,17 @@ export function SpotlightCard({
 
     if (glowRef.current) {
       glowRef.current.style.opacity = '1';
-      glowRef.current.style.background = `radial-gradient(460px circle at ${x}px ${y}px, var(--hf-spotlight), transparent 52%)`;
+      glowRef.current.style.background = `radial-gradient(520px circle at ${x}px ${y}px, var(--hf-spotlight), transparent 55%)`;
     }
     if (borderGlowRef.current) {
-      borderGlowRef.current.style.opacity = '0.7';
-      borderGlowRef.current.style.background = `radial-gradient(250px circle at ${x}px ${y}px, rgba(var(--accent-rgb), 0.16), transparent 62%)`;
+      borderGlowRef.current.style.opacity = '1';
+      borderGlowRef.current.style.background = `radial-gradient(280px circle at ${x}px ${y}px, rgba(var(--accent-rgb), 0.38), transparent 65%)`;
     }
     if (hoverLift) {
       if (tilt) {
         const nx = (x / Math.max(1, rect.width) - 0.5) * 2;
         const ny = (y / Math.max(1, rect.height) - 0.5) * 2;
-        el.style.transform = `perspective(1000px) rotateX(${(-ny * 1.1).toFixed(2)}deg) rotateY(${(nx * 1.1).toFixed(2)}deg) translateY(-2px)`;
+        el.style.transform = `perspective(1100px) rotateX(${(-ny * 0.95).toFixed(2)}deg) rotateY(${(nx * 0.95).toFixed(2)}deg) translateY(-3px)`;
       } else {
         el.style.transform = 'translateY(-2px)';
       }
@@ -202,6 +202,7 @@ export function AnimatedCircularGauge({
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeDasharray={circumference}
+            style={{ filter: clampedScore > 0 ? 'drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.35))' : undefined }}
             initial={{ strokeDashoffset: circumference }}
             animate={{ strokeDashoffset: isInView ? offset : circumference }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}

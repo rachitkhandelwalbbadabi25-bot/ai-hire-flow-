@@ -55,100 +55,102 @@
 
 :root {
   color-scheme: light;
-  --background: #FAF9F6;
+  --background: #F8FAFC;
   --surface: #FFFFFF;
-  --surface-light: #F3F1EC;
-  --ink: #111318;
-  --ink-dim: #4A5060;
-  --ink-muted: #747B8C;
-  --border: #E6E3DC;
-  --accent-rgb: 194, 65, 12;
+  --surface-light: #F1F5F9;
+  --ink: #0F172A;
+  --ink-dim: #475569;
+  --ink-muted: #64748B;
+  --border: #E2E8F0;
+  --accent-rgb: 79, 70, 229;
 
-  /* Light Mode — Warm Alabaster Canvas, Pure Pearl Surfaces & Terracotta-Copper Accent */
-  --hf-bg: #FAF9F6;
+  /* Light Mode — Crisp Studio Porcelain, Pure Glass Surfaces & Royal Indigo-Violet Accent */
+  --hf-bg: #F8FAFC;
   --hf-surface: #FFFFFF;
-  --hf-surface-secondary: #F3F1EC;
+  --hf-surface-secondary: #F1F5F9;
   --hf-surface-elevated: #FFFFFF;
-  --hf-text: #111318;
-  --hf-text-secondary: #4A5060;
-  --hf-text-muted: #747B8C;
-  --hf-cta: #C2410C;
-  --hf-cta-hover: #9A3412;
-  --hf-accent: #C2410C;
-  --hf-primary: #111318;
-  --hf-btn-primary-bg: #111318;
+  --hf-text: #0F172A;
+  --hf-text-secondary: #475569;
+  --hf-text-muted: #64748B;
+  --hf-cta: #4F46E5;
+  --hf-cta-hover: #4338CA;
+  --hf-cta-secondary: #7C3AED;
+  --hf-accent: #4F46E5;
+  --hf-primary: #0F172A;
+  --hf-btn-primary-bg: #4F46E5;
   --hf-btn-primary-text: #FFFFFF;
-  --hf-navy: #111318;
-  --hf-dark-panel: #15171E;
+  --hf-navy: #0F172A;
+  --hf-dark-panel: #0B1020;
   --hf-ai-teal: #059669;
   --hf-teal: #059669;
-  --hf-mint: rgba(5, 150, 105, 0.1);
+  --hf-mint: rgba(5, 150, 105, 0.11);
   --hf-success: #059669;
   --hf-warning: #D97706;
-  --hf-error: #DC2626;
-  --hf-error-bg: rgba(220, 38, 38, 0.06);
-  --hf-border: #E6E3DC;
-  --hf-border-hover: #CFCAC0;
-  --hf-ink-border: #DFDCD4;
-  --hf-shadow-color: rgba(17, 19, 24, 0.06);
-  --hf-shadow-ink: 0 1px 2px rgba(17, 19, 24, 0.04), 0 8px 24px -12px rgba(17, 19, 24, 0.07);
-  --hf-shadow-ink-sm: 0 1px 2px rgba(17, 19, 24, 0.05);
-  --hf-shadow-ink-lg: 0 4px 12px -2px rgba(17, 19, 24, 0.06), 0 20px 44px -16px rgba(17, 19, 24, 0.11);
-  --hf-shadow-accent: 0 2px 8px -2px rgba(17, 19, 24, 0.18), 0 8px 20px -6px rgba(194, 65, 12, 0.22);
-  --hf-card-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --hf-ambient-glow: rgba(194, 65, 12, 0.08);
-  --hf-ambient-secondary: rgba(5, 150, 105, 0.05);
-  --hf-grid-line: rgba(17, 19, 24, 0.038);
-  --hf-spotlight: rgba(194, 65, 12, 0.06);
+  --hf-error: #E11D48;
+  --hf-error-bg: rgba(225, 29, 72, 0.08);
+  --hf-border: rgba(15, 23, 42, 0.085);
+  --hf-border-hover: rgba(79, 70, 229, 0.28);
+  --hf-ink-border: #CBD5E1;
+  --hf-shadow-color: rgba(15, 23, 42, 0.07);
+  --hf-shadow-ink: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -12px rgba(15, 23, 42, 0.09);
+  --hf-shadow-ink-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --hf-shadow-ink-lg: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 28px 60px -18px rgba(79, 70, 229, 0.16);
+  --hf-shadow-accent: 0 4px 14px -2px rgba(79, 70, 229, 0.38), 0 10px 26px -6px rgba(124, 58, 237, 0.34);
+  --hf-card-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --hf-ambient-glow: rgba(79, 70, 229, 0.14);
+  --hf-ambient-secondary: rgba(6, 182, 212, 0.10);
+  --hf-grid-line: rgba(15, 23, 42, 0.045);
+  --hf-spotlight: rgba(79, 70, 229, 0.085);
 }
 
 .dark {
   color-scheme: dark;
-  --background: #090A0D;
-  --surface: #111319;
-  --surface-light: #181B23;
-  --ink: #F4F5F7;
-  --ink-dim: #A0A7B8;
-  --ink-muted: #6C7385;
+  --background: #06070B;
+  --surface: #0E1118;
+  --surface-light: #151924;
+  --ink: #F8FAFC;
+  --ink-dim: #94A3B8;
+  --ink-muted: #64748B;
   --border: rgba(255, 255, 255, 0.085);
-  --accent-rgb: 245, 158, 11;
+  --accent-rgb: 129, 140, 248;
 
-  /* Dark Mode — Deep Obsidian Slate, Specular Hairlines & Luminous Amber Accent */
-  --hf-bg: #090A0D;
-  --hf-surface: #111319;
-  --hf-surface-secondary: #181B23;
-  --hf-surface-elevated: #1F232E;
-  --hf-text: #F4F5F7;
-  --hf-text-secondary: #A0A7B8;
-  --hf-text-muted: #6C7385;
-  --hf-cta: #F59E0B;
-  --hf-cta-hover: #FBBF24;
-  --hf-accent: #F59E0B;
-  --hf-primary: #F4F5F7;
-  --hf-btn-primary-bg: #F4F5F7;
-  --hf-btn-primary-text: #0A0B0E;
-  --hf-navy: #0A0B0E;
-  --hf-dark-panel: #12141A;
+  /* Dark Mode — Deep Obsidian Navy, Specular Glass & Electric Indigo-Violet Luminance */
+  --hf-bg: #06070B;
+  --hf-surface: #0E1118;
+  --hf-surface-secondary: #151924;
+  --hf-surface-elevated: #1C2232;
+  --hf-text: #F8FAFC;
+  --hf-text-secondary: #94A3B8;
+  --hf-text-muted: #64748B;
+  --hf-cta: #818CF8;
+  --hf-cta-hover: #A5B4FC;
+  --hf-cta-secondary: #C084FC;
+  --hf-accent: #818CF8;
+  --hf-primary: #F8FAFC;
+  --hf-btn-primary-bg: #6366F1;
+  --hf-btn-primary-text: #FFFFFF;
+  --hf-navy: #06070B;
+  --hf-dark-panel: #0E1118;
   --hf-ai-teal: #34D399;
-  --hf-teal: #34D399;
-  --hf-mint: rgba(52, 211, 153, 0.12);
+  --hf-teal: #22D3EE;
+  --hf-mint: rgba(52, 211, 153, 0.14);
   --hf-success: #34D399;
   --hf-warning: #FBBF24;
-  --hf-error: #F87171;
-  --hf-error-bg: rgba(248, 113, 113, 0.1);
+  --hf-error: #FB7185;
+  --hf-error-bg: rgba(251, 113, 133, 0.12);
   --hf-border: rgba(255, 255, 255, 0.085);
-  --hf-border-hover: rgba(255, 255, 255, 0.16);
-  --hf-ink-border: rgba(255, 255, 255, 0.1);
-  --hf-shadow-color: rgba(0, 0, 0, 0.45);
-  --hf-shadow-ink: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 32px -14px rgba(0, 0, 0, 0.72);
-  --hf-shadow-ink-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --hf-shadow-ink-lg: 0 8px 24px -6px rgba(0, 0, 0, 0.65), 0 28px 56px -18px rgba(0, 0, 0, 0.85);
-  --hf-shadow-accent: 0 4px 18px -4px rgba(245, 158, 11, 0.32);
-  --hf-card-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.055);
-  --hf-ambient-glow: rgba(245, 158, 11, 0.11);
-  --hf-ambient-secondary: rgba(52, 211, 153, 0.06);
-  --hf-grid-line: rgba(255, 255, 255, 0.032);
-  --hf-spotlight: rgba(245, 158, 11, 0.085);
+  --hf-border-hover: rgba(129, 140, 248, 0.35);
+  --hf-ink-border: rgba(255, 255, 255, 0.12);
+  --hf-shadow-color: rgba(0, 0, 0, 0.55);
+  --hf-shadow-ink: 0 2px 6px rgba(0, 0, 0, 0.45), 0 18px 40px -16px rgba(0, 0, 0, 0.78);
+  --hf-shadow-ink-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --hf-shadow-ink-lg: 0 12px 32px -8px rgba(0, 0, 0, 0.72), 0 32px 68px -18px rgba(99, 102, 241, 0.24);
+  --hf-shadow-accent: 0 4px 20px -4px rgba(99, 102, 241, 0.52), 0 10px 30px -8px rgba(139, 92, 246, 0.38);
+  --hf-card-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --hf-ambient-glow: rgba(99, 102, 241, 0.22);
+  --hf-ambient-secondary: rgba(6, 182, 212, 0.14);
+  --hf-grid-line: rgba(255, 255, 255, 0.038);
+  --hf-spotlight: rgba(129, 140, 248, 0.14);
 }
 
 @layer base {
@@ -297,7 +299,7 @@
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
-  /* Modern Tactile Primary Button — Pill/Rounded-LG with Subtle Specular Sheen */
+  /* Modern Tactile Primary Button — Luxury Indigo-Violet Gradient + Specular Sheen */
   .hf-btn-primary {
     position: relative;
     overflow: hidden;
@@ -309,37 +311,42 @@
     font-size: 0.875rem;
     letter-spacing: -0.01em;
     line-height: 1.25rem;
-    border-radius: 0.625rem;
+    border-radius: 0.75rem;
     padding: 0.625rem 1.25rem;
-    background-color: var(--hf-btn-primary-bg);
-    color: var(--hf-btn-primary-text);
-    border: 1px solid transparent;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), var(--hf-shadow-accent);
-    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease, background-color 0.18s ease;
+    background: linear-gradient(135deg, #4F46E5 0%, #6366F1 52%, #7C3AED 100%);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--hf-shadow-accent);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease, opacity 0.18s ease;
     cursor: pointer;
   }
   .hf-btn-primary::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
-    transform: translateX(-120%);
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.28) 50%, transparent 78%);
+    transform: translateX(-125%);
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     pointer-events: none;
   }
   .hf-btn-primary:hover::after {
-    transform: translateX(120%);
+    transform: translateX(125%);
   }
   .hf-btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 20px -4px rgba(17, 19, 24, 0.24);
+    transform: translateY(-1.5px);
+    filter: brightness(1.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 28px -4px rgba(79, 70, 229, 0.55);
+  }
+  .dark .hf-btn-primary {
+    background: linear-gradient(135deg, #6366F1 0%, #7C3AED 55%, #8B5CF6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
   }
   .dark .hf-btn-primary:hover {
-    background-color: #FFFFFF;
-    box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.35);
+    filter: brightness(1.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 32px -4px rgba(129, 140, 248, 0.58);
   }
   .hf-btn-primary:active {
-    transform: translateY(0.5px) scale(0.99);
+    transform: translateY(0.5px) scale(0.985);
   }
 
   /* Refined Secondary Button */
@@ -472,6 +479,57 @@
     box-shadow: 0 1px 0 var(--hf-border);
   }
 
+  /* Luxury Shimmer Gradient Text for Display Accents */
+  .hf-gradient-text {
+    background: linear-gradient(120deg, #4F46E5 0%, #7C3AED 45%, #06B6D4 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: hf-gradient-shift 7s ease infinite;
+  }
+  .dark .hf-gradient-text {
+    background: linear-gradient(120deg, #818CF8 0%, #C084FC 45%, #34D399 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Luminous Premium Glass Frame (Hero Mockup, Featured Cards, Command Banner) */
+  .hf-glow-frame {
+    position: relative;
+  }
+  .hf-glow-frame::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.55), rgba(168, 85, 247, 0.32), rgba(6, 182, 212, 0.45));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  /* Executive Dark Command Banner Surface */
+  .hf-command-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(ellipse 65% 85% at 88% -10%, rgba(99, 102, 241, 0.28) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 70% at 12% 110%, rgba(6, 182, 212, 0.18) 0%, transparent 60%),
+      linear-gradient(145deg, #0D111C 0%, #090C15 100%);
+    border: 1px solid rgba(129, 140, 248, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 20px 50px -18px rgba(15, 23, 42, 0.45);
+    color: #F8FAFC;
+  }
+
   /* Smooth Edge-Fade Mask for Marquee / Ticker Strips */
   .hf-marquee-mask {
     mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
@@ -510,6 +568,15 @@
 @keyframes hf-shimmer-sweep {
   100% {
     transform: translateX(100%);
+  }
+}
+
+@keyframes hf-gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
   }
 }
 

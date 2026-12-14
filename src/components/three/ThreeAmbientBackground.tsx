@@ -97,16 +97,16 @@ export default function ThreeAmbientBackground() {
       uniformsRef.current.uOpacity.value = isDark ? 0.72 : 0.45;
     }
     if (ribbonUniformsRef.current) {
-      ribbonUniformsRef.current.uColorA.value.set(isDark ? '#f59e0b' : '#c2410c');
-      ribbonUniformsRef.current.uColorB.value.set(isDark ? '#34d399' : '#059669');
-      ribbonUniformsRef.current.uOpacity.value = isDark ? 0.095 : 0.06;
+      ribbonUniformsRef.current.uColorA.value.set(isDark ? '#6366f1' : '#4f46e5');
+      ribbonUniformsRef.current.uColorB.value.set(isDark ? '#22d3ee' : '#7c3aed');
+      ribbonUniformsRef.current.uOpacity.value = isDark ? 0.13 : 0.08;
     }
     if (particleColorsAttrRef.current && particleSeedsRef.current) {
       const attr = particleColorsAttrRef.current;
       const seeds = particleSeedsRef.current;
-      const c1 = new THREE.Color(isDark ? '#f59e0b' : '#c2410c');
-      const c2 = new THREE.Color(isDark ? '#34d399' : '#059669');
-      const c3 = new THREE.Color(isDark ? '#818cf8' : '#4a5060');
+      const c1 = new THREE.Color(isDark ? '#818cf8' : '#4f46e5');
+      const c2 = new THREE.Color(isDark ? '#22d3ee' : '#06b6d4');
+      const c3 = new THREE.Color(isDark ? '#c084fc' : '#7c3aed');
 
       for (let i = 0; i < seeds.length; i++) {
         const s = seeds[i];
@@ -163,9 +163,9 @@ export default function ThreeAmbientBackground() {
     const seeds = new Float32Array(count);
 
     const isDark = themeRef.current === 'dark';
-    const c1 = new THREE.Color(isDark ? '#f59e0b' : '#c2410c');
-    const c2 = new THREE.Color(isDark ? '#34d399' : '#059669');
-    const c3 = new THREE.Color(isDark ? '#818cf8' : '#4a5060');
+    const c1 = new THREE.Color(isDark ? '#818cf8' : '#4f46e5');
+    const c2 = new THREE.Color(isDark ? '#22d3ee' : '#06b6d4');
+    const c3 = new THREE.Color(isDark ? '#c084fc' : '#7c3aed');
 
     for (let i = 0; i < count; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 26;
@@ -213,8 +213,8 @@ export default function ThreeAmbientBackground() {
     const waveGeo = new THREE.PlaneGeometry(32, 14, 32, 14);
     const ribbonUniforms = {
       uTime: { value: 0 },
-      uColorA: { value: new THREE.Color(isDark ? '#f59e0b' : '#c2410c') },
-      uColorB: { value: new THREE.Color(isDark ? '#34d399' : '#059669') },
+      uColorA: { value: new THREE.Color(isDark ? '#6366f1' : '#4f46e5') },
+      uColorB: { value: new THREE.Color(isDark ? '#22d3ee' : '#7c3aed') },
       uOpacity: { value: isDark ? 0.095 : 0.06 },
     };
     ribbonUniformsRef.current = ribbonUniforms;

@@ -338,9 +338,9 @@ export default function Landing() {
                 </span>
               </div>
 
-              <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[3.65rem] tracking-tight text-[var(--hf-text)] leading-[1.06]">
+              <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[3.75rem] tracking-tight text-[var(--hf-text)] leading-[1.05]">
                 Know why your resume gets skipped—and{' '}
-                <em className="text-[var(--hf-cta)] font-normal text-[1.08em]">fix it in minutes.</em>
+                <em className="hf-gradient-text font-normal text-[1.09em]">fix it in minutes.</em>
               </h1>
 
               <p className="text-base sm:text-[17px] text-[var(--hf-text-secondary)] leading-relaxed max-w-xl">
@@ -402,9 +402,14 @@ export default function Landing() {
               transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               onMouseEnter={() => setIsHeroPaused(true)}
               onMouseLeave={() => setIsHeroPaused(false)}
-              className="lg:col-span-6 w-full"
+              className="lg:col-span-6 w-full relative"
             >
-              <div className="relative overflow-hidden rounded-2xl bg-[var(--hf-surface)] border border-[var(--hf-border)] ring-1 ring-inset ring-black/[0.03] dark:ring-white/[0.04] shadow-[var(--hf-shadow-ink-lg)]">
+              {/* Luminous Ambient Product Halo */}
+              <div
+                className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-indigo-500/20 via-violet-500/15 to-cyan-500/20 blur-2xl opacity-75 dark:opacity-90"
+                aria-hidden="true"
+              />
+              <div className="hf-glow-frame relative overflow-hidden rounded-2xl bg-[var(--hf-surface)]/95 backdrop-blur-xl border border-[var(--hf-border)] shadow-[var(--hf-shadow-ink-lg)]">
                 {/* Auto-Cycle Hairline Progress Indicator */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent overflow-hidden z-20" aria-hidden="true">
                   {!isHeroPaused && (
@@ -413,18 +418,18 @@ export default function Landing() {
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: 6.5, ease: 'linear' }}
-                      className="h-full w-full origin-left bg-[var(--hf-cta)]"
+                      className="h-full w-full origin-left bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400"
                     />
                   )}
                 </div>
 
                 {/* Integrated Window Chrome + Segmented Pill Tabs */}
-                <div className="px-4 sm:px-6 py-3.5 bg-[var(--hf-surface-secondary)]/55 border-b border-[var(--hf-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="px-4 sm:px-6 py-3.5 bg-[var(--hf-surface-secondary)]/65 border-b border-[var(--hf-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center justify-between sm:justify-start gap-3">
                     <div className="flex items-center gap-1.5" aria-hidden="true">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
                     </div>
                     <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
                       Senior Frontend · Audit
@@ -511,8 +516,8 @@ export default function Landing() {
                               onClick={() => setHeroXyzApplied((v) => !v)}
                               className={`px-3.5 py-1.5 rounded-full font-sans text-xs font-semibold shrink-0 cursor-pointer transition-all flex items-center justify-center gap-1.5 ${
                                 heroXyzApplied
-                                  ? 'bg-[var(--hf-surface)] text-[var(--hf-text)] border border-[var(--hf-border)]'
-                                  : 'bg-[var(--hf-btn-primary-bg)] text-[var(--hf-btn-primary-text)] shadow-xs'
+                                  ? 'hf-btn-secondary py-1.5 px-3.5 text-xs rounded-full'
+                                  : 'hf-btn-primary py-1.5 px-4 text-xs rounded-full'
                               }`}
                             >
                               {heroXyzApplied ? (
@@ -722,7 +727,7 @@ export default function Landing() {
                 Connected workflow
               </span>
               <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight text-[var(--hf-text)] leading-[1.12]">
-                One continuous flow, from first draft to <em className="text-[var(--hf-cta)]">final offer.</em>
+                One continuous flow, from first draft to <em className="hf-gradient-text">final offer.</em>
               </h2>
             </div>
             <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] max-w-md leading-relaxed">
@@ -865,7 +870,7 @@ export default function Landing() {
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <div className="w-9 h-9 rounded-xl bg-[var(--hf-surface-secondary)] flex items-center justify-center text-[var(--hf-cta)] group-hover:scale-105 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/15 via-violet-500/10 to-cyan-500/10 border border-indigo-500/20 flex items-center justify-center text-[var(--hf-cta)] group-hover:scale-105 group-hover:shadow-[0_0_20px_-4px_rgba(99,102,241,0.45)] transition-all">
                           <Icon className="w-4 h-4" />
                         </div>
                         <ArrowUpRight className="w-4 h-4 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-cta)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
@@ -908,7 +913,7 @@ export default function Landing() {
                 Transparent scoring
               </span>
               <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
-                See how your score is calculated—and <em className="text-[var(--hf-cta)]">how to raise it.</em>
+                See how your score is calculated—and <em className="hf-gradient-text">how to raise it.</em>
               </h2>
               <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] mt-2 leading-relaxed">
                 Select a role track to inspect how each weighted pillar works and how vague bullets are sharpened.
@@ -1131,7 +1136,7 @@ export default function Landing() {
               Pricing
             </span>
             <h2 className="font-serif-display text-3xl sm:text-4xl tracking-tight text-[var(--hf-text)]">
-              Simple pricing that <em className="text-[var(--hf-cta)]">starts free.</em>
+              Simple pricing that <em className="hf-gradient-text">starts free.</em>
             </h2>
             <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] mt-2 leading-relaxed">
               Every account starts with 150 daily renewing free credits. Upgrade only when you want higher volume.
@@ -1174,9 +1179,13 @@ export default function Landing() {
             </FadeInSection>
 
             {/* Pro Plan — Featured Elevation */}
-            <FadeInSection delay={0.1}>
-              <div className="relative overflow-hidden p-7 rounded-2xl border border-[var(--hf-cta)]/45 ring-1 ring-[var(--hf-cta)]/20 bg-[var(--hf-surface)] shadow-[var(--hf-shadow-ink-lg)] h-full flex flex-col justify-between space-y-6 transition-transform duration-200 hover:-translate-y-0.5">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[var(--hf-cta)]/70 via-[var(--hf-cta)] to-[var(--hf-cta)]/70" aria-hidden="true" />
+            <FadeInSection delay={0.1} className="relative">
+              <div
+                className="pointer-events-none absolute -inset-2 rounded-3xl bg-gradient-to-b from-indigo-500/20 via-violet-500/12 to-cyan-500/15 blur-xl opacity-80"
+                aria-hidden="true"
+              />
+              <div className="hf-glow-frame relative overflow-hidden p-7 rounded-2xl bg-[var(--hf-surface)] shadow-[var(--hf-shadow-ink-lg)] h-full flex flex-col justify-between space-y-6 transition-transform duration-200 hover:-translate-y-1">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400" aria-hidden="true" />
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="font-sans text-xl font-bold text-[var(--hf-text)]">{SUBSCRIPTION_PLANS.pro.name}</h3>
@@ -1311,7 +1320,7 @@ export default function Landing() {
             Free to start · 150 credits daily
           </span>
           <h2 className="font-serif-display text-3xl sm:text-5xl tracking-tight text-[var(--hf-text)] leading-[1.1]">
-            Ready to tighten your <em className="text-[var(--hf-cta)]">resume?</em>
+            Ready to tighten your <em className="hf-gradient-text">resume?</em>
           </h2>
           <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] leading-relaxed max-w-lg mx-auto">
             Upload your resume to see your 4-part ATS breakdown, rewrite weak bullet points, and match with live roles.

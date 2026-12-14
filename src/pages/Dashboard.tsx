@@ -650,8 +650,12 @@ export default function Dashboard() {
             key={kpi.label}
             type="button"
             onClick={() => navigate(kpi.path)}
-            className="p-5 sm:p-6 text-left hover:bg-[var(--hf-surface-secondary)]/60 active:bg-[var(--hf-surface-secondary)] transition-colors duration-150 group cursor-pointer flex flex-col justify-between gap-2"
+            className="relative p-5 sm:p-6 text-left hover:bg-[var(--hf-surface-secondary)]/60 active:bg-[var(--hf-surface-secondary)] transition-colors duration-150 group cursor-pointer flex flex-col justify-between gap-2"
           >
+            <span
+              className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-[var(--hf-success)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"
+              aria-hidden="true"
+            />
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-[var(--hf-text-secondary)] truncate">
                 {kpi.label}

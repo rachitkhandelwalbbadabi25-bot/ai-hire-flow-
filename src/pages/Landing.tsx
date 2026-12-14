@@ -360,10 +360,10 @@ export default function Landing() {
                     type="button"
                     onClick={handleLaunch}
                     disabled={isLaunching}
-                    className="hf-btn-primary min-h-[48px] px-6 w-full sm:w-auto gap-2 rounded-full text-sm disabled:opacity-60"
+                    className="group hf-btn-primary min-h-[48px] px-6 w-full sm:w-auto gap-2 rounded-full text-sm disabled:opacity-60"
                   >
                     <span>{isLaunching ? 'Opening...' : 'Analyze my resume free'}</span>
-                    {!isLaunching && <ArrowRight className="w-4 h-4" />}
+                    {!isLaunching && <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />}
                   </button>
 
                   <a
@@ -1215,10 +1215,10 @@ export default function Landing() {
                 <button
                   type="button"
                   onClick={() => handlePlanAction('pro')}
-                  className="hf-btn-primary w-full min-h-[46px] rounded-xl gap-1.5"
+                  className="group hf-btn-primary w-full min-h-[46px] rounded-xl gap-1.5"
                 >
                   <span>Upgrade to Pro</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </button>
               </div>
             </FadeInSection>
@@ -1339,10 +1339,10 @@ export default function Landing() {
               type="button"
               onClick={handleLaunch}
               disabled={isLaunching}
-              className="hf-btn-primary min-h-[48px] px-7 w-full sm:w-auto gap-2 rounded-full disabled:opacity-60"
+              className="group hf-btn-primary min-h-[48px] px-7 w-full sm:w-auto gap-2 rounded-full disabled:opacity-60"
             >
               <span>{isLaunching ? 'Signing in...' : 'Analyze my resume free'}</span>
-              {!isLaunching && <ArrowRight className="w-4 h-4" />}
+              {!isLaunching && <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />}
             </button>
             <Link
               to="/resume-analyzer"

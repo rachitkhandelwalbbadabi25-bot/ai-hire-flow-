@@ -328,8 +328,11 @@ export default function Landing() {
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 space-y-7 text-left"
             >
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[var(--hf-surface)]/80 backdrop-blur-md border border-[var(--hf-border)] rounded-full shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-[var(--hf-cta)] inline-block" />
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[var(--hf-surface)]/85 backdrop-blur-md border border-[var(--hf-border)] rounded-full shadow-[var(--hf-shadow-ink-sm)]">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--hf-cta)] opacity-55" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--hf-cta)]" />
+                </span>
                 <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
                   Resume Scoring · Live Jobs · Interview Prep
                 </span>
@@ -401,7 +404,7 @@ export default function Landing() {
               onMouseLeave={() => setIsHeroPaused(false)}
               className="lg:col-span-6 w-full"
             >
-              <div className="relative overflow-hidden rounded-2xl bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-[var(--hf-shadow-ink-lg)]">
+              <div className="relative overflow-hidden rounded-2xl bg-[var(--hf-surface)] border border-[var(--hf-border)] ring-1 ring-inset ring-black/[0.03] dark:ring-white/[0.04] shadow-[var(--hf-shadow-ink-lg)]">
                 {/* Auto-Cycle Hairline Progress Indicator */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent overflow-hidden z-20" aria-hidden="true">
                   {!isHeroPaused && (
@@ -672,8 +675,20 @@ export default function Landing() {
 
                   {/* Preview Footer Note */}
                   <div className="pt-3.5 mt-4 border-t border-[var(--hf-border)] flex items-center justify-between text-[11px] text-[var(--hf-text-muted)]">
-                    <span>{isHeroPaused ? 'Paused while inspecting' : 'Interactive workflow · Hover to pause'}</span>
-                    <span className="font-mono font-medium text-[var(--hf-text-secondary)]">Score: {heroScore}/100</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className={`w-1.5 h-1.5 rounded-full ${isHeroPaused ? 'bg-[var(--hf-warning)]' : 'bg-[var(--hf-success)]'}`} />
+                      {isHeroPaused ? 'Paused while inspecting' : 'Interactive preview · Hover to pause'}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      {heroXyzApplied && (
+                        <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[var(--hf-mint)] text-[var(--hf-success)]">
+                          +17 pts
+                        </span>
+                      )}
+                      <span className="font-mono font-semibold text-[var(--hf-text-secondary)] tabular-nums">
+                        Score: {heroScore}/100
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -685,7 +700,7 @@ export default function Landing() {
       {/* ========================================================================= */}
       {/* SUBTLE EDITORIAL FEATURE RIBBON                                           */}
       {/* ========================================================================= */}
-      <div className="border-y border-[var(--hf-border)] bg-[var(--hf-surface)]/70 py-3 overflow-hidden select-none">
+      <div className="border-y border-[var(--hf-border)] bg-[var(--hf-surface)]/70 py-3.5 overflow-hidden select-none hf-marquee-mask">
         <div className="animate-marquee font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
           {[...tickerSpecs, ...tickerSpecs].map((item, idx) => (
             <span key={idx} className="inline-flex items-center gap-5 mx-5">
@@ -1126,7 +1141,7 @@ export default function Landing() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {/* Free Plan */}
             <FadeInSection delay={0.05}>
-              <div className="p-7 rounded-2xl border border-[var(--hf-border)] bg-[var(--hf-surface)]/75 h-full flex flex-col justify-between space-y-6">
+              <div className="hf-card hf-card-interactive p-7 bg-[var(--hf-surface)]/85 h-full flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="font-sans text-xl font-bold text-[var(--hf-text)]">{SUBSCRIPTION_PLANS.free.name}</h3>
@@ -1160,7 +1175,8 @@ export default function Landing() {
 
             {/* Pro Plan — Featured Elevation */}
             <FadeInSection delay={0.1}>
-              <div className="relative p-7 rounded-2xl border border-[var(--hf-cta)]/40 ring-1 ring-[var(--hf-cta)]/20 bg-[var(--hf-surface)] shadow-[var(--hf-shadow-ink-lg)] h-full flex flex-col justify-between space-y-6">
+              <div className="relative overflow-hidden p-7 rounded-2xl border border-[var(--hf-cta)]/45 ring-1 ring-[var(--hf-cta)]/20 bg-[var(--hf-surface)] shadow-[var(--hf-shadow-ink-lg)] h-full flex flex-col justify-between space-y-6 transition-transform duration-200 hover:-translate-y-0.5">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[var(--hf-cta)]/70 via-[var(--hf-cta)] to-[var(--hf-cta)]/70" aria-hidden="true" />
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="font-sans text-xl font-bold text-[var(--hf-text)]">{SUBSCRIPTION_PLANS.pro.name}</h3>
@@ -1195,7 +1211,7 @@ export default function Landing() {
 
             {/* Premium Plan */}
             <FadeInSection delay={0.15}>
-              <div className="p-7 rounded-2xl border border-[var(--hf-border)] bg-[var(--hf-surface)]/75 h-full flex flex-col justify-between space-y-6">
+              <div className="hf-card hf-card-interactive p-7 bg-[var(--hf-surface)]/85 h-full flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="font-sans text-xl font-bold text-[var(--hf-text)]">{SUBSCRIPTION_PLANS.premium.name}</h3>

@@ -48,8 +48,16 @@ export default function Navbar({ user }: NavbarProps) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isPublicMenuOpen, setIsPublicMenuOpen] = useState(false);
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const isPublicRoute = PUBLIC_SEO_ROUTES.includes(location.pathname);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleSignOut = () => signOut(auth);
 
@@ -115,6 +123,15 @@ export default function Navbar({ user }: NavbarProps) {
     }
   };
 
+  const currentModuleName = navGroups
+    .flatMap((g) => g.items)
+    .find(
+      (item) =>
+        location.pathname === item.path ||
+        (item.path === '/jobs' && location.pathname === '/tracker') ||
+        (item.path === '/learning' && location.pathname === '/roadmap')
+    )?.name;
+
   useEffect(() => {
     setIsDrawerOpen(false);
     setIsPublicMenuOpen(false);
@@ -124,7 +141,12 @@ export default function Navbar({ user }: NavbarProps) {
     <>
       <nav
         aria-label="Main Navigation"
-        className="fixed top-0 left-0 right-0 z-[100] bg-[var(--hf-bg)]/85 backdrop-blur-xl border-b border-[var(--hf-border)] transition-colors duration-200"
+        className={cn(
+          "fixed top-0 left-0 right-0 z-[100] transition-all duration-200",
+          isScrolled || !isPublicRoute
+            ? "bg-[var(--hf-bg)]/88 backdrop-blur-xl border-b border-[var(--hf-border)] shadow-[0_1px_12px_-4px_rgba(0,0,0,0.06)]"
+            : "bg-[var(--hf-bg)]/55 backdrop-blur-md border-b border-transparent"
+        )}
       >
         <div className={cn("mx-auto px-3 sm:px-6 lg:px-8", isPublicRoute ? "max-w-7xl" : "max-w-full")}>
           <div className="flex justify-between h-16 items-center gap-2 sm:gap-4">
@@ -152,11 +174,20 @@ export default function Navbar({ user }: NavbarProps) {
                 </button>
               )}
               <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2.5 group py-1 min-w-0" aria-label="AI HireFlow Home">
-                <HireFlowLogo className="w-7 h-7 shrink-0" />
+                <HireFlowLogo className="w-7 h-7 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" />
                 <span className="font-sans font-bold text-base sm:text-[17px] tracking-tight text-[var(--hf-text)] truncate">
                   AI HireFlow
                 </span>
               </Link>
+              {!isPublicRoute && currentModuleName && (
+                <div className="hidden md:flex items-center gap-2 pl-2 border-l border-[var(--hf-border)]">
+                  <span className="text-xs font-medium text-[var(--hf-text-muted)]">Workspace</span>
+                  <span className="text-[var(--hf-border-hover)] text-xs">/</span>
+                  <span className="text-xs font-semibold text-[var(--hf-text)] tracking-tight">
+                    {currentModuleName}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Center: Clean Public Navigation Pill Bar */}
@@ -397,9 +428,11 @@ export default function Navbar({ user }: NavbarProps) {
                       {isActive && (
                         <motion.span
                           layoutId="sidebar-active-pill"
-                          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                           className="absolute inset-0 rounded-lg bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs -z-10"
-                        />
+                        >
+                          <span className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-full bg-[var(--hf-cta)]" />
+                        </motion.span>
                       )}
                       <item.icon className={cn(
                         "w-4 h-4 shrink-0 transition-colors",
@@ -422,12 +455,20 @@ export default function Navbar({ user }: NavbarProps) {
                     to="/credits"
                     onMouseEnter={() => prefetchRoute('/credits')}
                     onFocus={() => prefetchRoute('/credits')}
-                    className="px-3 py-2 rounded-lg bg-[var(--hf-surface)] hover:bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-between text-xs transition-colors"
+                    className="block px-3 py-2.5 rounded-xl bg-[var(--hf-surface)] hover:bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] transition-colors space-y-1.5 group"
                   >
-                    <span className="text-[11px] font-medium text-[var(--hf-text-secondary)]">Available credits</span>
-                    <span className="font-mono font-semibold text-[var(--hf-cta)] tabular-nums">
-                      {creditWallet.balance.toLocaleString()} CR
-                    </span>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-[11px] font-medium text-[var(--hf-text-secondary)]">AI credits</span>
+                      <span className="font-mono font-semibold text-[var(--hf-cta)] tabular-nums">
+                        {creditWallet.balance.toLocaleString()} CR
+                      </span>
+                    </div>
+                    <div className="h-1 w-full rounded-full bg-[var(--hf-surface-secondary)] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[var(--hf-cta)] transition-all duration-500"
+                        style={{ width: `${Math.min(100, Math.max(6, Math.round((creditWallet.balance / Math.max(150, creditWallet.balance)) * 100)))}%` }}
+                      />
+                    </div>
                   </Link>
                 )}
                 <Link

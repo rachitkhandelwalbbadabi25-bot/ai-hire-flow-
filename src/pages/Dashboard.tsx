@@ -6,6 +6,7 @@ import {
   Plus, 
   Briefcase, 
   FileText, 
+  FileEdit,
   CheckCircle2, 
   TrendingUp, 
   Search, 
@@ -34,6 +35,7 @@ import { cn, formatDate } from '../lib/utils';
 import { useAuth } from '../context/AuthContext';
 import { usePlan } from '../context/PlanContext';
 import QuickStartChecklist from '../components/QuickStartChecklist';
+import SkeletonLoader from '../components/SkeletonLoader';
 import { useSystemOS } from '../context/SystemOSContext';
 import { askAICoach } from '../lib/gemini';
 import AILoadingStepper from '../components/AILoadingStepper';
@@ -505,16 +507,7 @@ export default function Dashboard() {
   const hasScanDone = stats.resumesAnalyzed > 0;
 
   if (loading) {
-    return (
-      <div className="min-h-[400px] w-full flex items-center justify-center p-6">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[var(--hf-accent)]" />
-          <p className="text-xs font-mono uppercase tracking-wider text-[var(--hf-text-secondary)]">
-            Loading career workspace...
-          </p>
-        </div>
-      </div>
-    );
+    return <SkeletonLoader type="dashboard" />;
   }
 
   const latestTargetRole = latestResume?.targetRole || activeTargetRole || masterResumeData?.targetRole;
@@ -566,6 +559,37 @@ export default function Dashboard() {
             </button>
           )}
         </div>
+      </div>
+
+      {/* Quick Launch Command Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
+        {[
+          { label: 'Analyze resume', sub: '4-part ATS audit', path: '/analyzer', icon: FileText },
+          { label: 'Resume editor', sub: 'XYZ bullet rewrites', path: '/editor', icon: FileEdit },
+          { label: 'Find live jobs', sub: 'Matched openings', path: '/finder', icon: Search },
+          { label: 'Interview lab', sub: 'Mock STAR drills', path: '/interview', icon: Mic },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <button
+              key={item.path}
+              type="button"
+              onClick={() => navigate(item.path)}
+              className="hf-card hf-card-interactive p-3.5 text-left flex items-center justify-between gap-2.5 group cursor-pointer"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-cta)] shrink-0 group-hover:scale-105 transition-transform">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-xs font-semibold text-[var(--hf-text)] block truncate">{item.label}</span>
+                  <span className="text-[11px] text-[var(--hf-text-muted)] block truncate">{item.sub}</span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--hf-text-muted)] group-hover:text-[var(--hf-cta)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 hidden sm:block" />
+            </button>
+          );
+        })}
       </div>
 
       <QuickStartChecklist 
@@ -947,6 +971,20 @@ export default function Dashboard() {
                     title="Offers"
                   />
                 )}
+              </div>
+              <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] text-[var(--hf-text-secondary)]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[var(--hf-text)]" />
+                  Applied ({Math.max(0, stats.totalJobs - stats.interviews - stats.offers)})
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[var(--hf-cta)]" />
+                  Interview ({stats.interviews})
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[var(--hf-success)]" />
+                  Offer ({stats.offers})
+                </span>
               </div>
             </div>
           )}

@@ -9,6 +9,7 @@ interface SpotlightCardProps {
   children: ReactNode;
   className?: string;
   hoverLift?: boolean;
+  tilt?: boolean;
   onClick?: () => void;
   key?: React.Key;
 }
@@ -17,6 +18,7 @@ export function SpotlightCard({
   children,
   className = '',
   hoverLift = true,
+  tilt = false,
   onClick
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
@@ -39,9 +41,13 @@ export function SpotlightCard({
       borderGlowRef.current.style.background = `radial-gradient(250px circle at ${x}px ${y}px, rgba(var(--accent-rgb), 0.16), transparent 62%)`;
     }
     if (hoverLift) {
-      const nx = (x / Math.max(1, rect.width) - 0.5) * 2;
-      const ny = (y / Math.max(1, rect.height) - 0.5) * 2;
-      el.style.transform = `perspective(1000px) rotateX(${(-ny * 1.4).toFixed(2)}deg) rotateY(${(nx * 1.4).toFixed(2)}deg) translateY(-2px)`;
+      if (tilt) {
+        const nx = (x / Math.max(1, rect.width) - 0.5) * 2;
+        const ny = (y / Math.max(1, rect.height) - 0.5) * 2;
+        el.style.transform = `perspective(1000px) rotateX(${(-ny * 1.1).toFixed(2)}deg) rotateY(${(nx * 1.1).toFixed(2)}deg) translateY(-2px)`;
+      } else {
+        el.style.transform = 'translateY(-2px)';
+      }
     }
   };
 

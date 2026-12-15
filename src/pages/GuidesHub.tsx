@@ -83,7 +83,8 @@ export default function GuidesHub() {
       />
 
       {/* Precision Hero */}
-      <section className="relative pt-24 sm:pt-32 pb-14 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)] hf-dark-horizon overflow-hidden">
+      <section className="relative pt-24 sm:pt-32 pb-14 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)] overflow-hidden">
+        <div className="hf-dark-horizon" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask opacity-80" aria-hidden="true" />
         <AnimatedGridBeams />
 

@@ -55,52 +55,53 @@
 
 :root {
   color-scheme: light;
-  --background: #FFFFFF;
+  --background: #F7F7F5;
   --surface: #FFFFFF;
-  --surface-light: #FAFAFA;
-  --ink: #09090B;
+  --surface-light: #FDFDFC;
+  --ink: #111113;
   --ink-dim: #52525B;
   --ink-muted: #71717A;
-  --border: rgba(9, 9, 11, 0.085);
-  --accent-rgb: 9, 9, 11;
+  --border: rgba(17, 17, 19, 0.082);
+  --accent-rgb: 17, 17, 19;
 
-  /* Light Mode — Apple / Stripe / Vercel Daylight Gallery Precision */
-  --hf-bg: #F8F9FA;
+  /* Light Mode — Warm Architectural Porcelain & Tactile Elevation (Stripe / Linear Light / Apple) */
+  --hf-bg: #F7F7F5;
   --hf-surface: #FFFFFF;
-  --hf-surface-secondary: #F1F3F5;
+  --hf-surface-secondary: #F0EFEA;
   --hf-surface-elevated: #FFFFFF;
-  --hf-text: #09090B;
-  --hf-text-secondary: #4B5563;
-  --hf-text-muted: #6B7280;
-  --hf-cta: #09090B;
-  --hf-cta-hover: #18181B;
+  --hf-text: #111113;
+  --hf-text-secondary: #52525B;
+  --hf-text-muted: #71717A;
+  --hf-cta: #111113;
+  --hf-cta-hover: #27272A;
   --hf-cta-secondary: #18181B;
-  --hf-accent: #09090B;
-  --hf-primary: #09090B;
-  --hf-btn-primary-bg: #09090B;
+  --hf-accent: #111113;
+  --hf-primary: #111113;
+  --hf-btn-primary-bg: #111113;
   --hf-btn-primary-text: #FFFFFF;
-  --hf-navy: #09090B;
-  --hf-dark-panel: #09090B;
+  --hf-navy: #111113;
+  --hf-dark-panel: #111113;
   --hf-ai-teal: #059669;
   --hf-teal: #059669;
-  --hf-mint: rgba(5, 150, 105, 0.10);
+  --hf-mint: rgba(5, 150, 105, 0.095);
   --hf-success: #059669;
   --hf-warning: #D97706;
   --hf-error: #E11D48;
-  --hf-error-bg: rgba(225, 29, 72, 0.06);
-  --hf-border: rgba(9, 9, 11, 0.085);
-  --hf-border-hover: rgba(9, 9, 11, 0.18);
-  --hf-ink-border: #E4E4E7;
-  --hf-shadow-color: rgba(9, 9, 11, 0.06);
-  --hf-shadow-ink: 0 1px 2px rgba(9, 9, 11, 0.04), 0 8px 24px -12px rgba(9, 9, 11, 0.08);
-  --hf-shadow-ink-sm: 0 1px 2px rgba(9, 9, 11, 0.05), 0 2px 6px -2px rgba(9, 9, 11, 0.04);
-  --hf-shadow-ink-lg: 0 6px 20px -6px rgba(9, 9, 11, 0.08), 0 22px 48px -16px rgba(9, 9, 11, 0.12);
-  --hf-shadow-accent: 0 1px 2px rgba(9, 9, 11, 0.16), 0 6px 18px -6px rgba(9, 9, 11, 0.22);
+  --hf-error-bg: rgba(225, 29, 72, 0.055);
+  --hf-border: rgba(17, 17, 19, 0.082);
+  --hf-border-hover: rgba(17, 17, 19, 0.165);
+  --hf-ink-border: #E5E4DF;
+  --hf-shadow-color: rgba(17, 17, 19, 0.07);
+  /* 3-Layer Stripe/Linear Micro-Elevation Shadows (contact + diffuse + hairline ring) */
+  --hf-shadow-ink: 0 0 0 1px rgba(17, 17, 19, 0.025), 0 1px 2px rgba(17, 17, 19, 0.045), 0 10px 26px -14px rgba(17, 17, 19, 0.10);
+  --hf-shadow-ink-sm: 0 1px 2px rgba(17, 17, 19, 0.06), 0 1px 1px rgba(17, 17, 19, 0.03);
+  --hf-shadow-ink-lg: 0 0 0 1px rgba(17, 17, 19, 0.045), 0 4px 12px -2px rgba(17, 17, 19, 0.065), 0 22px 44px -16px rgba(17, 17, 19, 0.14);
+  --hf-shadow-accent: 0 1px 2px rgba(17, 17, 19, 0.22), 0 8px 20px -6px rgba(17, 17, 19, 0.26);
   --hf-card-bevel: inset 0 1px 0 0 rgba(255, 255, 255, 1);
-  --hf-ambient-glow: rgba(9, 9, 11, 0.035);
-  --hf-ambient-secondary: rgba(5, 150, 105, 0.055);
-  --hf-grid-line: rgba(9, 9, 11, 0.048);
-  --hf-spotlight: rgba(9, 9, 11, 0.042);
+  --hf-ambient-glow: rgba(17, 17, 19, 0.035);
+  --hf-ambient-secondary: rgba(5, 150, 105, 0.07);
+  --hf-grid-line: rgba(17, 17, 19, 0.048);
+  --hf-spotlight: rgba(5, 150, 105, 0.055);
 }
 
 @property --hf-beam-angle {
@@ -280,6 +281,7 @@
   /* Refined Surface Card — Soft Specular Bevel & Ambient Depth (No Harsh Box Borders) */
   .hf-card {
     background-color: var(--hf-surface);
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #FDFDFC 100%);
     border: 1px solid var(--hf-border);
     border-radius: 1rem;
     box-shadow: var(--hf-card-bevel), var(--hf-shadow-ink);
@@ -306,10 +308,14 @@
     background-color: var(--hf-surface-secondary);
     border: 1px solid var(--hf-border);
     border-radius: 0.875rem;
+    box-shadow: inset 0 1px 2px rgba(17, 17, 19, 0.025);
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
+  .dark .hf-card-secondary {
+    box-shadow: none;
+  }
 
-  /* Precision Monochrome Primary Button (Vercel / Linear Tactile Craft) */
+  /* Precision Monochrome Primary Button (Vercel / Linear / Stripe Satin Tactile Craft) */
   .hf-btn-primary {
     position: relative;
     overflow: hidden;
@@ -324,22 +330,25 @@
     border-radius: 0.625rem;
     padding: 0.625rem 1.25rem;
     background-color: var(--hf-btn-primary-bg);
+    background-image: linear-gradient(180deg, #27272A 0%, #111113 100%);
     color: var(--hf-btn-primary-text);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--hf-shadow-accent);
+    border: 1px solid rgba(17, 17, 19, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), var(--hf-shadow-accent);
     transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     cursor: pointer;
   }
   .hf-btn-primary:hover {
-    background-color: #27272A;
+    background-image: linear-gradient(180deg, #323236 0%, #18181B 100%);
     transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px -6px rgba(9, 9, 11, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 4px rgba(17, 17, 19, 0.24), 0 10px 24px -6px rgba(17, 17, 19, 0.32);
   }
   .dark .hf-btn-primary {
+    background-image: none;
     border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 3px rgba(0, 0, 0, 0.45);
   }
   .dark .hf-btn-primary:hover {
+    background-image: none;
     background-color: #E4E4E7;
     box-shadow: 0 8px 24px -8px rgba(255, 255, 255, 0.22);
   }
@@ -347,7 +356,7 @@
     transform: translateY(0) scale(0.985);
   }
 
-  /* Refined Secondary Button */
+  /* Refined Secondary Button — Porcelain Keycap in Light Mode, Smoked Glass in Dark Mode */
   .hf-btn-secondary {
     display: inline-flex;
     align-items: center;
@@ -360,22 +369,26 @@
     border-radius: 0.625rem;
     padding: 0.625rem 1.25rem;
     background-color: var(--hf-surface);
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #F7F7F5 100%);
     color: var(--hf-text);
-    border: 1px solid var(--hf-border);
-    box-shadow: var(--hf-card-bevel), var(--hf-shadow-ink-sm);
+    border: 1px solid rgba(17, 17, 19, 0.11);
+    box-shadow: inset 0 1px 0 #FFFFFF, var(--hf-shadow-ink-sm);
     transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     cursor: pointer;
   }
   .hf-btn-secondary:hover {
-    background-color: var(--hf-surface-secondary);
-    border-color: var(--hf-border-hover);
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #F0EFEA 100%);
+    border-color: rgba(17, 17, 19, 0.2);
+    box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 6px -1px rgba(17, 17, 19, 0.08), 0 1px 2px rgba(17, 17, 19, 0.05);
     transform: translateY(-1px);
   }
   .dark .hf-btn-secondary {
     background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 100%);
+    border-color: var(--hf-border);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.45);
   }
   .dark .hf-btn-secondary:hover {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 100%);
     background-color: var(--hf-surface-elevated);
     border-color: rgba(255, 255, 255, 0.22);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 14px -4px rgba(0, 0, 0, 0.65);
@@ -387,20 +400,26 @@
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65);
   }
 
-  /* Clean Pill Badges (No Boxy Rectangles) */
+  /* Clean Pill Badges — Raised Crisp White Porcelain in Light Mode, Tinted Slate in Dark Mode */
   .hf-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    padding: 0.25rem 0.7rem;
+    padding: 0.275rem 0.75rem;
     border-radius: 9999px;
     font-family: var(--font-sans);
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.005em;
-    border: 1px solid var(--hf-border);
-    background-color: var(--hf-surface-secondary);
+    border: 1px solid rgba(17, 17, 19, 0.095);
+    background-color: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(17, 17, 19, 0.045), inset 0 1px 0 #FFFFFF;
     color: var(--hf-text-secondary);
+  }
+  .dark .hf-badge {
+    border-color: var(--hf-border);
+    background-color: var(--hf-surface-secondary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
   .hf-badge-teal {
@@ -426,15 +445,16 @@
 
   /* Clean Form Input Utility */
   .hf-input {
-    background-color: var(--hf-surface);
-    border: 1px solid var(--hf-border);
+    background-color: #FFFFFF;
+    border: 1px solid rgba(17, 17, 19, 0.115);
     border-radius: 0.625rem;
     color: var(--hf-text);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+    box-shadow: inset 0 1px 2px rgba(17, 17, 19, 0.04), 0 1px 0 rgba(255, 255, 255, 0.85);
     transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
   }
   .dark .hf-input {
     background-color: rgba(255, 255, 255, 0.025);
+    border-color: var(--hf-border);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
   }
   .hf-input:hover {
@@ -443,7 +463,7 @@
   .hf-input:focus {
     outline: none;
     border-color: var(--hf-cta);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hf-cta) 16%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hf-cta) 12%, transparent), 0 1px 2px rgba(17, 17, 19, 0.04);
   }
 
   /* Subtle Ghost Button */
@@ -466,7 +486,7 @@
     color: var(--hf-text);
   }
 
-  /* Keyboard Shortcut Keycap Badge */
+  /* Keyboard Shortcut Keycap Badge — Tactile Hardware Keycap */
   .hf-kbd {
     display: inline-flex;
     align-items: center;
@@ -479,9 +499,17 @@
     font-size: 0.65rem;
     font-weight: 600;
     line-height: 1;
+    color: var(--hf-text-secondary);
+    background-color: #FFFFFF;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #F2F2EE 100%);
+    border: 1px solid rgba(17, 17, 19, 0.12);
+    box-shadow: 0 1.5px 0 rgba(17, 17, 19, 0.11), inset 0 1px 0 #FFFFFF;
+  }
+  .dark .hf-kbd {
     color: var(--hf-text-muted);
     background-color: var(--hf-surface-secondary);
-    border: 1px solid var(--hf-border);
+    background-image: none;
+    border-color: var(--hf-border);
     box-shadow: 0 1px 0 var(--hf-border);
   }
 
@@ -494,8 +522,12 @@
   /* Precision 1px Machined Frame + Specular Top-Edge Lighting & Animated Silver Beam */
   .hf-glow-frame {
     position: relative;
-    border: 1px solid var(--hf-border-hover);
-    box-shadow: var(--hf-card-bevel), var(--hf-shadow-ink-lg);
+    border: 1px solid rgba(17, 17, 19, 0.11);
+    box-shadow:
+      inset 0 1px 0 0 #FFFFFF,
+      0 0 0 1px rgba(17, 17, 19, 0.03),
+      0 10px 28px -10px rgba(17, 17, 19, 0.11),
+      0 24px 56px -20px rgba(17, 17, 19, 0.14);
   }
   .dark .hf-glow-frame {
     border-color: rgba(255, 255, 255, 0.12);
@@ -537,10 +569,10 @@
     background: conic-gradient(
       from var(--hf-beam-angle),
       transparent 0deg,
-      transparent 235deg,
-      rgba(5, 150, 105, 0.45) 285deg,
-      rgba(9, 9, 11, 0.42) 325deg,
-      rgba(5, 150, 105, 0.25) 350deg,
+      transparent 230deg,
+      rgba(5, 150, 105, 0.55) 285deg,
+      rgba(17, 17, 19, 0.52) 325deg,
+      rgba(5, 150, 105, 0.32) 350deg,
       transparent 360deg
     );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -576,7 +608,7 @@
     background: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(9, 9, 11, 0.22) 50%,
+      rgba(17, 17, 19, 0.28) 50%,
       transparent 100%
     );
     pointer-events: none;
@@ -593,18 +625,21 @@
     );
   }
 
-  /* Subtle Tactile Noise Grain Overlay (Strips flat vector look in Dark Mode) */
+  /* Subtle Tactile Paper / OLED Noise Grain Overlay (Fine paper in Light, anodized metal in Dark) */
   .hf-noise-overlay {
     position: relative;
   }
-  .dark .hf-noise-overlay::after {
+  .hf-noise-overlay::after {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 1;
-    opacity: 0.026;
+    opacity: 0.016;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dark .hf-noise-overlay::after {
+    opacity: 0.026;
   }
 
   /* Fading Gradient Hairline Divider (Linear / Resend style) */
@@ -620,20 +655,20 @@
     );
   }
 
-  /* Overhead Studio Horizon Spotlight (Light Gallery + Dark OLED Atmospheric Light) */
+  /* Overhead Studio Horizon Spotlight (Warm Daylight Gallery + Dark OLED Atmospheric Light) */
   .hf-dark-horizon {
     position: absolute;
     top: -120px;
     left: 50%;
     transform: translateX(-50%);
-    width: min(1040px, 100vw);
-    height: 360px;
+    width: min(1080px, 100vw);
+    height: 380px;
     pointer-events: none;
     opacity: 1;
     background:
-      radial-gradient(ellipse 68% 58% at 50% 12%, rgba(9, 9, 11, 0.04) 0%, transparent 68%),
-      radial-gradient(ellipse 48% 50% at 64% 26%, rgba(5, 150, 105, 0.075) 0%, transparent 72%),
-      radial-gradient(ellipse 42% 45% at 32% 24%, rgba(148, 163, 184, 0.08) 0%, transparent 70%);
+      radial-gradient(ellipse 68% 58% at 50% 10%, rgba(255, 255, 255, 0.9) 0%, transparent 66%),
+      radial-gradient(ellipse 50% 52% at 66% 28%, rgba(5, 150, 105, 0.115) 0%, transparent 72%),
+      radial-gradient(ellipse 46% 48% at 30% 24%, rgba(217, 119, 6, 0.055) 0%, transparent 70%);
     filter: blur(44px);
     transition: opacity 0.3s ease;
   }

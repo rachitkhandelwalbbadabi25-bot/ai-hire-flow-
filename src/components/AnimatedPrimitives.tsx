@@ -34,11 +34,14 @@ export function SpotlightCard({
 
     if (glowRef.current) {
       glowRef.current.style.opacity = '1';
-      glowRef.current.style.background = `radial-gradient(500px circle at ${x}px ${y}px, var(--hf-spotlight), transparent 58%)`;
+      glowRef.current.style.background = `radial-gradient(480px circle at ${x}px ${y}px, var(--hf-spotlight), transparent 60%)`;
     }
     if (borderGlowRef.current) {
+      const isDark = document.documentElement.classList.contains('dark');
       borderGlowRef.current.style.opacity = '1';
-      borderGlowRef.current.style.background = `radial-gradient(260px circle at ${x}px ${y}px, rgba(var(--accent-rgb), 0.24), transparent 66%)`;
+      borderGlowRef.current.style.background = isDark
+        ? `radial-gradient(260px circle at ${x}px ${y}px, rgba(255, 255, 255, 0.26), transparent 66%)`
+        : `radial-gradient(260px circle at ${x}px ${y}px, rgba(5, 150, 105, 0.34), rgba(17, 17, 19, 0.16) 45%, transparent 70%)`;
     }
     if (hoverLift) {
       if (tilt) {
@@ -393,8 +396,8 @@ export function AnimatedGridBeams({ className = '' }: { className?: string }) {
             className={cn(
               'h-full w-40 rounded-full',
               beam.emerald
-                ? 'bg-gradient-to-r from-transparent via-emerald-600/40 dark:via-emerald-400/80 to-transparent'
-                : 'bg-gradient-to-r from-transparent via-zinc-900/25 dark:via-white/65 to-transparent'
+                ? 'bg-gradient-to-r from-transparent via-emerald-600/50 dark:via-emerald-400/80 to-transparent'
+                : 'bg-gradient-to-r from-transparent via-zinc-900/28 dark:via-white/65 to-transparent'
             )}
             style={{
               animation: `hf-grid-shoot-x ${beam.duration} cubic-bezier(0.4, 0, 0.2, 1) ${beam.delay} infinite`,
@@ -412,8 +415,8 @@ export function AnimatedGridBeams({ className = '' }: { className?: string }) {
             className={cn(
               'w-full h-36 rounded-full',
               beam.emerald
-                ? 'bg-gradient-to-b from-transparent via-emerald-600/35 dark:via-emerald-400/75 to-transparent'
-                : 'bg-gradient-to-b from-transparent via-zinc-900/22 dark:via-white/60 to-transparent'
+                ? 'bg-gradient-to-b from-transparent via-emerald-600/45 dark:via-emerald-400/75 to-transparent'
+                : 'bg-gradient-to-b from-transparent via-zinc-900/24 dark:via-white/60 to-transparent'
             )}
             style={{
               animation: `hf-grid-shoot-y ${beam.duration} cubic-bezier(0.4, 0, 0.2, 1) ${beam.delay} infinite`,
@@ -444,7 +447,7 @@ export function HeroCursorSpotlight({ className = '' }: { className?: string }) 
       el.style.opacity = '1';
       el.style.background = isDark
         ? `radial-gradient(640px circle at ${x}px ${y}px, rgba(255, 255, 255, 0.095), rgba(52, 211, 153, 0.06) 36%, transparent 70%)`
-        : `radial-gradient(600px circle at ${x}px ${y}px, rgba(5, 150, 105, 0.065), rgba(9, 9, 11, 0.032) 38%, transparent 70%)`;
+        : `radial-gradient(620px circle at ${x}px ${y}px, rgba(5, 150, 105, 0.09), rgba(217, 119, 6, 0.028) 40%, transparent 72%)`;
     };
 
     const handleLeave = () => {

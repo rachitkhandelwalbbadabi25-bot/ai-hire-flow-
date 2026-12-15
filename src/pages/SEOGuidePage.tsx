@@ -97,7 +97,9 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
   if (!guide) return null;
 
   const isGuideArticle = guide.slug.startsWith('/guides/');
-  const related = guide.relatedSlugs.map((s) => SEO_GUIDE_BY_SLUG[s]).filter(Boolean);
+  const related = guide.relatedSlugs
+    .map((s) => SEO_GUIDE_BY_SLUG[s])
+    .filter((g): g is SEOGuideConfig => Boolean(g && !g.noindex));
 
   return (
     <div className="flex flex-col bg-transparent text-[var(--hf-text)] min-h-screen">
@@ -107,6 +109,7 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
         canonicalPath={guide.slug}
         ogType={isGuideArticle ? 'article' : 'website'}
         ogImageAlt={`${guide.shortName} — AI HireFlow`}
+        robots={guide.noindex ? 'noindex, follow' : undefined}
         jsonLd={jsonLd}
       />
 

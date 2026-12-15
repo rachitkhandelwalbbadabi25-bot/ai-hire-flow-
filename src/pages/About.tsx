@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, CheckCircle2, Mail, Scale, FileSearch } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Mail, Scale, FileSearch, ExternalLink, BookOpenCheck } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { FadeInSection } from '../components/AnimatedPrimitives';
 
@@ -18,14 +18,16 @@ export default function About() {
         '@type': 'Person',
         '@id': 'https://www.aihireflow.in/about#founder',
         name: 'Rachit Khandelwal',
-        jobTitle: 'Founder & Builder',
+        jobTitle: 'Founder & Lead Engineer',
+        url: 'https://github.com/rachitkhandelwalbbadabi25-bot',
+        sameAs: ['https://github.com/rachitkhandelwalbbadabi25-bot'],
         worksFor: {
           '@type': 'Organization',
           '@id': 'https://www.aihireflow.in/#organization',
           name: 'AI HireFlow',
           url: 'https://www.aihireflow.in/'
         },
-        email: 'mailto:rrachitkhandelwal@gmail.com'
+        email: 'mailto:support@aihireflow.in'
       }
     ]
   };
@@ -69,15 +71,32 @@ export default function About() {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed">
-                AI HireFlow started after seeing how many Indian students and software engineers were locked out of basic resume diagnostics by expensive USD subscriptions, or misled by tools that hallucinated fake revenue numbers onto their resumes.
+                AI HireFlow started in India after seeing how many B.Tech students, freshers, and working engineers were locked out of basic resume diagnostics by USD paywalls ($39–$49/month) or misled by generic AI tools that fabricated fake revenue and user metrics onto their resumes.
               </p>
-              <a
-                href="mailto:rrachitkhandelwal@gmail.com"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--hf-text)] hover:underline"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                <span>rrachitkhandelwal@gmail.com</span>
-              </a>
+              <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed">
+                I built AI HireFlow to combine transparent 4-pillar ATS scoring, clean single-column PDF export, live job matching, and mock interview prep in one India-accessible workspace — with 150 renewing free daily credits so any student can iterate without a credit card.
+              </p>
+              <div className="pt-2 border-t border-[var(--hf-border)] flex flex-wrap items-center gap-4 text-xs">
+                <a
+                  href="https://github.com/rachitkhandelwalbbadabi25-bot"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[var(--hf-text)] hover:underline"
+                >
+                  <span>GitHub Profile</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <a
+                  href="mailto:support@aihireflow.in"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[var(--hf-text)] hover:underline"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>support@aihireflow.in</span>
+                </a>
+                <Link to="/contact" className="font-semibold text-[var(--hf-success)] hover:underline">
+                  Contact form →
+                </Link>
+              </div>
             </div>
           </FadeInSection>
 
@@ -112,35 +131,50 @@ export default function About() {
       </section>
 
       <section className="py-16 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)]">
-        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              icon: FileSearch,
-              title: 'No Fabricated Metrics',
-              desc: 'Our XYZ bullet rewrites never invent fake revenue, user counts, or job titles. Every suggestion stays grounded in what you actually built.'
-            },
-            {
-              icon: ShieldCheck,
-              title: 'DPDP Act Privacy Commitment',
-              desc: 'Resumes contain personal data. We protect candidate records under India’s Digital Personal Data Protection (DPDP) Act, 2023 with full deletion rights.'
-            },
-            {
-              icon: Scale,
-              title: 'Candidate-Side Only',
-              desc: 'AI HireFlow is built strictly for job seekers and students — not employer surveillance or automated candidate rejection.'
-            }
-          ].map((card) => {
-            const Icon = card.icon;
-            return (
-              <div key={card.title} className="hf-card p-6 space-y-3">
-                <div className="w-9 h-9 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-text)]">
-                  <Icon className="w-4 h-4" />
+        <div className="max-w-4xl mx-auto space-y-8">
+          <div className="space-y-2">
+            <span className="hf-badge">
+              <BookOpenCheck className="w-3.5 h-3.5 text-[var(--hf-success)]" />
+              Editorial Standards &amp; No-Hallucination Policy
+            </span>
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--hf-text)]">
+              How We Write Career Guides &amp; Build AI Features
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--hf-text-secondary)] leading-relaxed max-w-2xl">
+              Career advice directly affects people’s livelihoods. Every guide and AI prompt inside AI HireFlow follows three verifiable engineering and editorial rules:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: FileSearch,
+                title: 'No Fabricated Metrics (No-Hallucination Policy)',
+                desc: 'Our XYZ and STAR bullet rewrites never invent fake revenue, user counts, or job titles. If a bullet lacks a real number, the tool asks you to supply one rather than guessing.'
+              },
+              {
+                icon: ShieldCheck,
+                title: 'DPDP Act Privacy Commitment',
+                desc: 'Resumes contain personal data. We protect candidate records under India’s Digital Personal Data Protection (DPDP) Act, 2023 with full export and deletion rights.'
+              },
+              {
+                icon: Scale,
+                title: 'Candidate-Side & Source-Checked',
+                desc: 'AI HireFlow is built strictly for job seekers and students — not employer surveillance. Guides cite primary technical documentation (such as W3C PDF specs and official platform help docs) and are reviewed manually.'
+              }
+            ].map((card) => {
+              const Icon = card.icon;
+              return (
+                <div key={card.title} className="hf-card p-6 space-y-3">
+                  <div className="w-9 h-9 rounded-lg bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] flex items-center justify-center text-[var(--hf-text)]">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-[var(--hf-text)]">{card.title}</h3>
+                  <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed">{card.desc}</p>
                 </div>
-                <h3 className="text-sm font-semibold text-[var(--hf-text)]">{card.title}</h3>
-                <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed">{card.desc}</p>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 

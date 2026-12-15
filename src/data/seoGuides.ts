@@ -22,6 +22,7 @@ export interface SEOGuideConfig {
   author?: string;
   datePublished?: string;
   dateModified?: string;
+  noindex?: boolean;
   sources?: { label: string; url: string }[];
   primaryCta: {
     label: string;
@@ -257,9 +258,9 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
     datePublished: '2026-12-01',
     dateModified: '2026-12-15',
     sources: [
-      { label: 'Greenhouse — Candidate & Resume Parsing Tips', url: 'https://www.greenhouse.com/blog/ats-resume-tips' },
-      { label: 'Workday — Recruiting & Candidate Profile Overview', url: 'https://www.workday.com/en-us/products/human-capital-management/recruiting.html' },
-      { label: 'SHRM — Talent Acquisition & Recruiting Technology', url: 'https://www.shrm.org/topics-tools/news/technology' }
+      { label: 'W3C — PDF Techniques for Logical Reading Order & Text Extraction (PDF3)', url: 'https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF3' },
+      { label: 'Google / Laszlo Bock — My Personal Formula for a Winning Resume (XYZ Method)', url: 'https://www.linkedin.com/pulse/20140929001534-24454816-my-personal-formula-for-a-winning-resume/' },
+      { label: 'Adobe — PDF Structure, Tagging & Text Extractability Reference', url: 'https://helpx.adobe.com/acrobat/using/create-verify-pdf-accessibility.html' }
     ],
     primaryCta: { label: 'Run a 4-Part Resume Audit Free', to: '/analyzer' },
     secondaryCta: { label: 'Open Single-Column Resume Builder', to: '/editor' },
@@ -781,7 +782,7 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
     title: 'AI HireFlow vs Jobscan vs Resume Worded (Dec 2026 Comparison)',
     metaDescription: 'Side-by-side Dec 2026 comparison of AI HireFlow, Jobscan, and Resume Worded across daily free credits, transparent 4-part scoring, single-column PDF builder, and INR pricing.',
     h1: 'AI HireFlow vs Jobscan vs Resume Worded (December 2026 Comparison)',
-    lead: 'Comparing resume optimization tools should be transparent. As of December 2026, legacy US-priced tools such as Jobscan and Resume Worded typically gate unlimited scans behind monthly USD subscriptions (see official pricing pages below), while AI HireFlow offers 150 renewing daily free credits plus INR plans starting at ₹299/month.',
+    lead: 'Comparing resume optimization tools should be transparent. As of December 2026, legacy US-priced tools such as Jobscan and Resume Worded typically gate unlimited scans behind monthly USD subscriptions (see official pricing pages below), while AI HireFlow offers 150 renewing daily free credits plus INR plans starting at ₹149/month.',
     readTime: '6 min read',
     author: 'Rachit Khandelwal, Founder of AI HireFlow',
     datePublished: '2026-12-05',
@@ -804,7 +805,7 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
           'Daily Renewing Free Tier: 150 free AI credits every day (no credit card required), compared to limited free-tier scan caps on legacy tools (as of Dec 2026).',
           'Evidence-Grounded XYZ Rewrites: Upgrades weak bullets using your actual project and work evidence without fabricating metrics.',
           'Connected Career Suite: Single-Column ATS PDF Editor, Live Semantic Job Finder, Kanban Job Tracker, Campus Placement Prep, Recruiter Outreach Hub, and AI Mock Interview Lab.',
-          'India-Friendly INR Pricing: Free forever tier (₹0), optional Pro plan at ₹299/month, and Premium plan at ₹599/month via Razorpay — published transparently on our Pricing page.'
+          'India-Friendly INR Pricing: Free forever tier (₹0, 150 daily credits), optional Pro plan at ₹149/month (500 daily credits), and Premium plan at ₹249/month (800 daily credits) via Razorpay — published transparently on our Pricing page.'
         ]
       },
       {
@@ -830,67 +831,97 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
     slug: '/guides/canva-resume-ats-friendly-india',
     shortName: 'Is Canva Resume ATS Friendly?',
     category: 'Resume Guide',
-    title: 'Is a Canva Resume ATS Friendly in India (2026)? Fix Parsing Errors — AI HireFlow',
-    metaDescription: 'Why multi-column Canva resumes scramble text on Naukri, Darwinbox, Workday, and Greenhouse in India — plus a 5-second copy-paste test and free single-column ATS converter.',
+    title: 'Is a Canva Resume ATS Friendly in India (2026)? How to Test & Fix Parsing Errors — AI HireFlow',
+    metaDescription: 'Detailed 2026 guide on why two-column Canva resumes scramble text during PDF extraction on Indian and global portals — with a 5-second copy-paste test, real before/after rewrites, and single-column fixes.',
     h1: 'Is a Canva Resume ATS Friendly in India? Why Two-Column Templates Fail & How to Fix Them',
-    lead: 'Canva resumes look visually polished to human eyes, but most two-column sidebar templates break text extraction on Indian and global recruiting portals like Naukri RMS, Darwinbox, Workday, and Greenhouse. Here is how to test your Canva PDF in 5 seconds and convert it into a clean single-column ATS resume.',
-    readTime: '7 min read',
+    lead: 'Canva resumes look polished to human eyes, which is why thousands of Indian college students and working professionals download them before campus placements or job switches. Yet multi-column Canva PDFs are one of the most common causes of garbled text extraction inside recruiting portals. Here is how PDF text extraction actually works, how to test your Canva file in 5 seconds, and how to rebuild it cleanly without losing visual polish.',
+    readTime: '9 min read',
     author: 'Rachit Khandelwal, Founder of AI HireFlow',
-    datePublished: '2026-12-15',
+    datePublished: '2026-12-10',
     dateModified: '2026-12-15',
     sources: [
-      { label: 'Greenhouse — Resume Formatting & Parsing Tips', url: 'https://www.greenhouse.com/blog/ats-resume-tips' },
-      { label: 'AI HireFlow Single-Column ATS Resume Editor', url: 'https://www.aihireflow.in/resume-editor' }
+      { label: 'W3C — Ensuring Correct Tab and Reading Order in PDF Documents (PDF3)', url: 'https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF3' },
+      { label: 'Adobe Acrobat Help — Creating & Verifying Extractable PDF Text Layers', url: 'https://helpx.adobe.com/acrobat/using/create-verify-pdf-accessibility.html' }
     ],
     primaryCta: { label: 'Check My Canva PDF for ATS Issues Free', to: '/analyzer' },
     secondaryCta: { label: 'Rebuild in Single-Column ATS Editor', to: '/editor' },
     sections: [
       {
-        heading: '1. Why Multi-Column Canva Resumes Break on Naukri, Darwinbox & Workday',
+        heading: '1. Why Multi-Column Canva Resumes Scramble During PDF Text Extraction',
         paragraphs: [
-          'Recruiting portals used across Indian IT companies, startups, and MNCs extract raw character streams from your PDF left-to-right, line-by-line. Canva builds layouts using independent floating text boxes, vector icons, and two-column sidebars rather than a semantic document flow.',
-          'When an ATS parser reads a two-column Canva resume, it frequently merges a line from your left sidebar (like "Skills: Python") directly into a line from your right column (like "B.Tech CSE — 2022–2026"), scrambling job titles, dates, and skill keywords so recruiters cannot find you in Boolean searches.'
+          'Most graphic design tools — including Canva, Figma, and Photoshop — are built for visual page layout rather than semantic document structure. Instead of storing your resume as a continuous top-to-bottom text stream (the way a word processor or structured HTML/LaTeX template does), Canva places every heading, date, skill tag, and bullet block inside an independent absolutely positioned bounding box.',
+          'When you upload that PDF to a recruiting portal used by Indian startups, IT services firms, or global MNCs (such as Workday, Greenhouse, Lever, Darwinbox, or Naukri Recruiter), the portal runs a PDF text-extraction library to convert visual coordinates into plain text fields: Name, Contact Info, Skills, Experience, and Education.',
+          'In a two-column sidebar template, a line on the left sidebar (for example, "Skills: Python, SQL") often shares the exact same vertical Y-coordinate as a line in your right column (for example, "Software Engineer Intern — Jun 2025"). Many parsers read across the entire page width line-by-line, merging unrelated columns into a single broken string. As a result, your real job title, dates, or programming languages can fail to map into the recruiter search index.'
         ],
         bullets: [
-          'Floating Text Boxes: Canva positions every block with absolute coordinates, which often extracts out of chronological order.',
-          'Skill Rating Bars & Stars: Graphic progress bars ("Java: 4/5 stars") are invisible to text parsers — your skill level disappears completely.',
-          'Icons Replacing Labels: Phone, email, and LinkedIn icons can extract as garbled Unicode symbols next to your contact details.',
-          'Flattened / Image-Heavy Exports: Exporting as "PDF Print" with flattened elements or embedded fonts can turn selectable text into unsearchable shapes.'
+          'Floating Text Boxes: Because Canva lets you drag text boxes anywhere on the canvas, their underlying PDF stream order often reflects the order in which you created or duplicated boxes — not the visual top-to-bottom order.',
+          'Visual Skill Bars & Star Ratings: Progress bars ("Java: 80%" or 4 out of 5 stars) are drawn as vector rectangles or SVG paths. Text extractors ignore shapes completely, leaving either a blank space or an unexplained keyword.',
+          'Icon Fonts & Custom Glyphs: Replacing plain labels ("Phone:", "Email:", "GitHub:") with decorative icons frequently produces broken Unicode characters (□ or ?) right next to your email address or phone number.',
+          'Flattened or Outlined Text Exports: Exporting with Canva’s "Flatten PDF" option or using non-standard display fonts can rasterize text into images or vector outlines, making the entire file return zero extractable words.'
         ]
       },
       {
-        heading: '2. The 5-Second Copy-Paste Test for Your Canva PDF',
+        heading: '2. The 5-Second Plain-Text Copy-Paste Diagnostic',
         paragraphs: [
-          'Before submitting any Canva resume on Naukri, LinkedIn Easy Apply, or a campus placement portal, run this instant diagnostic: open your exported PDF in Chrome or Adobe Reader, press Ctrl+A then Ctrl+C, and paste the entire text into Notepad or VS Code.',
-          'Read the pasted plain text from top to bottom. If your contact info disappears, your Skills list gets mixed inside your Experience bullets, or words lose spaces between them, enterprise parsers will scramble your resume the exact same way.'
+          'You do not need to guess whether your Canva PDF parses cleanly. Run this simple plain-text diagnostic before sending your resume to a single recruiter or campus placement cell:',
+          'Open your exported Canva PDF in Google Chrome, Edge, or Adobe Acrobat Reader. Press Ctrl+A (or Cmd+A on Mac) to select all text, press Ctrl+C to copy it, and paste the output directly into a plain-text editor like Notepad, TextEdit (plain text mode), or VS Code.',
+          'Read the pasted output strictly from line 1 to the bottom. This plain text is a close approximation of what text-extraction parsers receive. Look specifically for four failure modes: (1) missing contact details, (2) left-sidebar skills interleaved inside right-column job descriptions, (3) words glued together without spaces ("ReactNodejsMongoDB"), or (4) bullet points appearing out of chronological order.'
+        ],
+        bullets: [
+          'Pass Condition: Your Name and Contact line appear first, followed cleanly by Summary/Education, Skills, Experience, and Projects in exact chronological order with normal word spacing.',
+          'Fail Condition (Column Bleed): If "Languages: English, Hindi" appears in the middle of your B.Tech final-year project description, switch immediately to a single-column layout.',
+          'Fail Condition (Zero Selection): If Ctrl+A selects nothing or only highlights half the page, parts of your resume were exported as flattened images and must be rebuilt as real text.'
         ]
       },
       {
-        heading: '3. Single-Column Conversion: Before vs. After',
+        heading: '3. Export Settings If You Must Use Canva Temporarily',
         paragraphs: [
-          'Switching from a decorative Canva sidebar to a clean single-column hierarchy does not make your resume look boring — crisp typography, generous margins, and quantified XYZ bullets look far more senior to tech recruiters.'
+          'For creative roles like Graphic Designer, UI/UX Designer, or Brand Marketer, a tasteful portfolio link matters far more than decorating your resume PDF. Even if you temporarily keep a resume in Canva before migrating to a dedicated single-column builder, changing four export and layout habits prevents the worst parsing failures:'
+        ],
+        bullets: [
+          'Choose a strictly single-column Canva layout with zero sidebars, zero tables, and zero decorative background shapes behind text.',
+          'Always export using "PDF Standard" — never check "Flatten PDF" and never export as PNG/JPG converted back into PDF.',
+          'Use clean system-friendly sans-serif or serif fonts (Inter, Lato, Roboto, Open Sans, Georgia) instead of thin script or display fonts that break ligatures ("fi", "fl") during extraction.',
+          'Write plain-text contact links ("linkedin.com/in/yourname | github.com/yourname") instead of hiding URLs behind tiny clickable icons.'
+        ]
+      },
+      {
+        heading: '4. Real Before & After: Converting a Two-Column Canva Resume',
+        paragraphs: [
+          'Many Indian students worry that dropping a colourful Canva sidebar will make their resume look "plain". In practice, engineering managers and campus recruiters prefer clean, high-density single-column resumes because they can locate your tech stack, college CGPA, internships, and project impact in under 10 seconds without scanning back and forth across columns.'
         ],
         example: {
-          label: 'Canva Sidebar Entry vs. Single-Column ATS Format',
-          before: '[Left Sidebar Icon] Python ★★★★☆ | [Right Column] Built web project in college using React and database.',
-          after: 'Skills: Python, React, TypeScript, PostgreSQL, REST APIs | Project: Built a full-stack placement portal in React and PostgreSQL serving 420+ students with sub-180ms search filtering.'
+          label: 'Canva Sidebar Layout vs. Single-Column ATS Structure (Fresher SDE)',
+          before: '[Left Sidebar] Contact Icons | Python ★★★★☆ | React ★★★☆☆ | [Right Column] College Project: E-commerce Website — Made frontend and backend for shopping site with login and cart.',
+          after: 'Skills: Python, JavaScript, TypeScript, React, Node.js, PostgreSQL, Git | Project — Campus Marketplace (React, Node.js, PostgreSQL): Built a full-stack student marketplace with JWT authentication, indexed product search (<150ms query time), and image compression, tested across 120+ student listings.'
         }
+      },
+      {
+        heading: '5. How to Audit Your Converted Single-Column PDF',
+        paragraphs: [
+          'Once you convert your Canva resume into a single-column PDF (using AI HireFlow Resume Editor, Google Docs, or clean LaTeX), test it against a real job description rather than relying on visual guesswork. AI HireFlow evaluates every uploaded PDF across four transparent pillars: Core Technical & Skill Match (40%), Measurable Impact & Hard Metrics (25%), Role & Domain Relevance (20%), and Structure & ATS Parsability (15%). Fixing parsing structure recovers that 15% foundation immediately, while quantifying your actual projects lifts the remaining 85%.'
+        ]
       }
     ],
     faqs: [
       {
         q: 'Can I make a Canva resume ATS-friendly if I use a single-column template?',
-        a: 'A strictly single-column Canva template with no tables, no icons, no skill bars, and standard text boxes can sometimes parse acceptably — but you must still verify it with the Ctrl+A copy-paste test. Using a dedicated single-column ATS resume builder or Google Docs/Word is far safer.'
+        a: 'A strictly single-column Canva template with standard fonts, no icons, no skill bars, and "PDF Standard" export (unflattened) can sometimes extract cleanly — but always verify it with the Ctrl+A copy-paste test into Notepad. A dedicated single-column ATS builder or Google Docs/Word is still more reliable.'
       },
       {
-        q: 'How can I check if my current Canva PDF is readable by ATS?',
-        a: 'Upload your PDF to the AI HireFlow Resume Analyzer (150 free daily credits). Our Structure & ATS Parsability (15%) check plus full 4-pillar audit immediately flags text extraction issues and missing keywords.'
+        q: 'Why did my Canva resume lose spaces between words when I pasted it?',
+        a: 'Custom letter-spacing (tracking), certain decorative web fonts, and grouped text boxes in Canva can cause PDF viewers and parsers to miscalculate character glyph boundaries, merging adjacent words together.'
+      },
+      {
+        q: 'How can I check if my current Canva PDF is readable by ATS for free?',
+        a: 'Upload your PDF to the AI HireFlow Resume Analyzer (150 free renewing daily credits). It inspects your extracted text flow under Structure & ATS Parsability (15%) alongside keyword and impact gaps.'
       }
     ],
     relatedSlugs: ['/guides/how-to-beat-ats-2026', '/guides/fresher-resume-format-india-2026', '/ats-resume-checker-freshers']
   },
   {
     slug: '/guides/90-day-notice-period-resume-india',
+    noindex: true,
     shortName: '90-Day Notice Period Resume Guide',
     category: 'Resume Guide',
     title: 'How to Handle a 90-Day Notice Period on Your Resume & Naukri (India 2026) — AI HireFlow',
@@ -952,6 +983,7 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/guides/service-to-product-company-resume-india',
+    noindex: true,
     shortName: 'Service to Product Resume Switch',
     category: 'Resume Guide',
     title: 'TCS, Infosys & Wipro to Product-Based Company Resume Guide (India 2026) — AI HireFlow',
@@ -1012,67 +1044,97 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/guides/naukri-ats-resume-score-optimization',
-    shortName: 'Naukri ATS & Headline Guide',
+    shortName: 'Naukri Resume & Headline Guide',
     category: 'Resume Guide',
-    title: 'Naukri ATS Resume Score & Headline Optimization Guide (India 2026) — AI HireFlow',
-    metaDescription: 'How Naukri RMS parses resumes and ranks recruiter search results in 2026. Optimize your Naukri resume headline, key skills, and single-column PDF for higher profile visibility.',
-    h1: 'Naukri ATS Resume Optimization (2026): Headlines, Key Skills & Clean PDF Structure',
-    lead: 'Naukri remains the highest-volume hiring channel for tech, analytics, and corporate roles in India. Understanding how Naukri Recruiter (RMS) indexes your uploaded PDF, Resume Headline, and Key Skills section is the fastest way to multiply recruiter calls.',
-    readTime: '6 min read',
+    title: 'Naukri Resume & Headline Optimization Guide (India 2026) — AI HireFlow',
+    metaDescription: 'Practical 2026 guide to optimizing your Naukri profile, resume headline, key skills, and single-column PDF attachment so Indian recruiters find your profile in search results.',
+    h1: 'Naukri Resume & Profile Optimization (2026): Headlines, Key Skills & Clean PDF Structure',
+    lead: 'Naukri remains one of the highest-volume hiring channels for software, analytics, finance, and operations roles across India. Yet many strong candidates get almost zero recruiter calls because their Naukri profile fields, resume headline, and attached PDF contradict each other. Here is a practical, field-by-field playbook to align your profile and resume for Indian recruiter searches.',
+    readTime: '9 min read',
     author: 'Rachit Khandelwal, Founder of AI HireFlow',
-    datePublished: '2026-12-15',
+    datePublished: '2026-12-12',
     dateModified: '2026-12-15',
     sources: [
-      { label: 'AI HireFlow Resume vs Job Description Matcher', url: 'https://www.aihireflow.in/resume-vs-job-description-matcher' },
-      { label: 'AI HireFlow ATS Screening Guide (2026)', url: 'https://www.aihireflow.in/guides/how-to-beat-ats-2026' }
+      { label: 'Naukri.com — Official Job Seeker Help & Profile FAQ', url: 'https://www.naukri.com/faq/job-seeker' },
+      { label: 'W3C — PDF Techniques for Logical Reading Order & Text Extraction (PDF3)', url: 'https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF3' }
     ],
     primaryCta: { label: 'Check My Resume Keyword Match Free', to: '/analyzer' },
     secondaryCta: { label: 'Export Clean Single-Column PDF', to: '/editor' },
     sections: [
       {
-        heading: '1. How Naukri Recruiter Search Ranks Your Profile',
+        heading: '1. How Indian Recruiters Typically Search Profiles on Naukri',
         paragraphs: [
-          'When an Indian HR recruiter searches Naukri Resdex, they filter by Exact Key Skills, Experience Range, Current/Preferred Location, Annual CTC, Notice Period, and Activity Recency — and then scan your 250-character Resume Headline before ever downloading your attached PDF.',
-          'That means your uploaded resume PDF and your Naukri profile fields must reinforce the exact same core keywords. If your PDF says "React, TypeScript, Node.js, AWS" but your Naukri Key Skills only list "Web Development, HTML, CSS", you will miss high-paying recruiter searches.'
+          'Unlike job boards where recruiters only review incoming applications, Indian staffing agencies and in-house talent teams heavily use recruiter database search tools (such as Naukri’s recruiter search interface) to proactively source candidates. In a typical search session, a recruiter filters by core technical skills, total years of experience, current or preferred city, salary expectations, notice period, and recent profile activity.',
+          'Before a recruiter ever clicks to download your attached PDF, they scan a compact search result card showing your Name, Current Designation, Experience, Notice Period, Key Skills tags, and your short Resume Headline. If your headline is generic ("Seeking a challenging position in a growth-oriented company") or your Key Skills tags are incomplete, recruiters scroll past without opening your resume.',
+          'The most common mistake Indian candidates make is uploading a well-written PDF while leaving their Naukri Key Skills, Profile Summary, and Employment designations outdated. Keep both your web profile fields and your uploaded PDF synchronized around the exact same target role and skill vocabulary.'
         ],
         bullets: [
-          'Resume Headline Formula (under 250 chars): [Role Title] | [Years Exp] | [Top 5–6 Hard Skills] | [Key Metric or Immediate/Notice Status].',
-          'Exact Key Skills Alignment: Include both full names and acronyms (e.g., "PostgreSQL", "REST API", "AWS", "CI/CD", "Spring Boot") matching your target JDs.',
-          'Clean Single-Column PDF Attachment: Avoid decorative multi-column PDFs so Naukri’s parser extracts your employers, designations, and skills cleanly.'
+          'Match Profile Tags to Your PDF: Every core skill you want to be found for (for example, "React", "TypeScript", "Spring Boot", "SQL", "Power BI", "AWS") should appear both in your Naukri Key Skills list and inside concrete bullet points in your uploaded resume.',
+          'Include Standard Synonyms Naturally: If target job descriptions mention both "Node.js" and "Express.js", or "PostgreSQL" and "SQL", reflect the exact tools you actually used rather than vague umbrella labels like "Web Technologies".',
+          'Keep Notice Period & Location Accurate: Recruiters frequently filter strictly by location (Bengaluru, Hyderabad, Pune, Delhi NCR, Chennai, Remote) and availability. Leaving notice period blank or outdated causes mismatches during the first screening call.'
         ]
       },
       {
-        heading: '2. High-Converting Naukri Resume Headline Examples',
+        heading: '2. Writing a Concise, High-Signal Naukri Resume Headline',
         paragraphs: [
-          'Replace generic headlines like "Looking for good opportunity in IT" with keyword-rich, scannable headlines that match exact recruiter Boolean queries:'
+          'Naukri’s Resume Headline field is intentionally brief — keeping it tight and scannable (typically around 180 to 240 characters so the core stack stays visible without truncation) gives recruiters an instant snapshot of your fit. Avoid filler adjectives like "hardworking", "self-motivated", or "passionate learner".',
+          'Use a structured pipe-separated format that answers four recruiter questions in one glance: (1) What role do you do? (2) How much experience do you have? (3) What is your primary technical or functional stack? (4) What is one concrete proof point or your preferred location/availability?'
         ],
         example: {
-          label: 'Weak Generic Headline vs. Recruiter-Searchable Naukri Headline',
-          before: 'B.Tech graduate seeking challenging software developer role in a reputed organization.',
+          label: 'Generic Headline vs. High-Signal Naukri Headline (Experienced SDE)',
+          before: 'B.Tech graduate with 2.5 years experience seeking a challenging software developer role in a reputed IT organization.',
           after: 'Full-Stack Software Engineer (2.5 YOE) | React, TypeScript, Node.js, PostgreSQL, AWS, Docker | Built APIs serving 100k+ MAU | Bengaluru / Remote'
         }
       },
       {
-        heading: '3. Keep Your Uploaded Resume Synchronized With Target JDs',
+        heading: '3. Fresher & Career-Switcher Headline Examples That Actually Convert',
         paragraphs: [
-          'Before updating your Naukri PDF, paste 2–3 real Naukri job descriptions for your target role into AI HireFlow Resume Analyzer. Fix any missing Core Technical & Skill Match (40%) gaps and strengthen passive bullets under Measurable Impact & Hard Metrics (25%) so both the recruiter search preview and the downloaded PDF convert into interview calls.'
+          'If you are a final-year B.Tech, BCA, MCA, or MBA fresher with zero full-time corporate experience, do not write "Fresher looking for any IT job". Recruiters search by specific role tracks (Java Backend, Frontend React, Data Analyst, QA Automation, Business Analyst). Anchor your headline to the exact track your projects and coursework prove:'
+        ],
+        example: {
+          label: 'Fresher Data Analyst Naukri Headline Upgrade',
+          before: 'Fresher graduate looking for entry-level opportunity in IT or Analytics field. Good communication skills.',
+          after: 'Data Analyst Fresher (B.Tech 2026) | SQL, Python (Pandas), Power BI, Excel, Tableau | Built 3 end-to-end KPI dashboards on 50k+ row datasets | Immediate Joiner'
+        }
+      },
+      {
+        heading: '4. Formatting Your Attached PDF for Clean Portal Parsing',
+        paragraphs: [
+          'When you upload your resume file to Naukri, the portal attempts to parse text from the document and also forwards that exact file to hiring managers when you apply. Two-column Canva templates, embedded tables, skill progress bars, and scanned image PDFs frequently extract out of order or render poorly in recruiter preview panes.',
+          'Use a clean single-column, text-selectable PDF with standard section headings (Summary, Skills, Experience, Projects, Education), consistent month-year date formatting (e.g., "Jul 2023 – Present"), and plain text contact details inside the document body rather than Word headers or footers.'
+        ],
+        bullets: [
+          'Use a clear, professional filename such as "FirstName_LastName_Role_Resume.pdf" instead of "Resume_final_v3_edited.pdf".',
+          'Test text extractability before uploading by pressing Ctrl+A and Ctrl+C in your PDF viewer and pasting into Notepad.',
+          'Keep fresher resumes strictly to 1 page; experienced professionals (3+ years) should stay within 1 to 2 tight, impact-focused pages.'
+        ]
+      },
+      {
+        heading: '5. Aligning Your Resume Against Real Target Job Descriptions',
+        paragraphs: [
+          'Before refreshing your Naukri profile, pick 3 to 5 live job descriptions on Naukri for the exact role you want next. Note the recurring technical skills, tools, and domain responsibilities that appear across at least half of those listings. Then run your resume through AI HireFlow’s 4-pillar audit — Core Technical & Skill Match (40%), Measurable Impact & Hard Metrics (25%), Role & Domain Relevance (20%), and Structure & ATS Parsability (15%) — to close honest skill-evidence gaps without inventing fake metrics.'
         ]
       }
     ],
     faqs: [
       {
-        q: 'Does updating my Naukri resume regularly improve recruiter visibility?',
-        a: 'Yes. Naukri Resdex lets recruiters filter by "Active in last 7 days" or "Active in last 15 days". Making genuine updates to your headline, skills, or newly audited resume PDF keeps your profile fresh in active recruiter searches.'
+        q: 'Does keeping my Naukri profile updated help recruiter visibility?',
+        a: 'Yes. Recruiter search tools commonly allow filtering by recently active profiles. Making genuine updates — such as refining your headline, adding newly completed projects, or uploading a freshly audited PDF — helps keep your profile visible to active recruiters.'
       },
       {
-        q: 'Should I upload a PDF or DOCX on Naukri?',
-        a: 'A clean, single-column, text-selectable PDF works smoothly on Naukri and keeps your layout intact when recruiters download and forward it to hiring managers.'
+        q: 'Should I upload a PDF or DOCX resume on Naukri?',
+        a: 'A clean, single-column, text-selectable PDF is generally the safest choice because it preserves your exact margins and typography when recruiters download and forward it to hiring managers, while still extracting cleanly as plain text.'
+      },
+      {
+        q: 'How many skills should I add in the Naukri Key Skills section?',
+        a: 'Focus on 12 to 20 genuine, high-relevance technical and domain skills that you can comfortably defend in an interview. Stuffing 50 unrelated buzzwords may trigger irrelevant recruiter calls and hurt screening conversion.'
       }
     ],
-    relatedSlugs: ['/guides/canva-resume-ats-friendly-india', '/guides/90-day-notice-period-resume-india', '/resume-vs-job-description-matcher']
+    relatedSlugs: ['/guides/canva-resume-ats-friendly-india', '/guides/how-to-beat-ats-2026', '/resume-vs-job-description-matcher']
   },
   {
     slug: '/guides/overleaf-latex-resume-ats-friendly-india',
+    noindex: true,
     shortName: 'Overleaf LaTeX ATS Check',
     category: 'Resume Guide',
     title: 'Is Overleaf LaTeX Resume ATS Friendly (2026)? Fix Ligatures & Encoding — AI HireFlow',
@@ -1129,6 +1191,7 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/guides/career-gap-resume-explanation-india-2026',
+    noindex: true,
     shortName: 'Career Gap Resume Guide (India)',
     category: 'Resume Guide',
     title: 'How to Explain a Career Gap (UPSC, GATE, Layoff) on Your Resume in India (2026) — AI HireFlow',
@@ -1186,58 +1249,97 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
     slug: '/guides/final-year-btech-project-resume-examples',
     shortName: 'B.Tech Project Resume Examples',
     category: 'Resume Guide',
-    title: 'How to Write College Projects on a B.Tech CSE Fresher Resume (2026 Examples) — AI HireFlow',
-    metaDescription: 'No internship yet? Learn how to turn final-year B.Tech, BCA, and MCA college projects into high-scoring ATS resume bullets with real tech stack & scale metrics.',
-    h1: 'How to Write Final-Year B.Tech & College Projects on Your Fresher Resume (With Examples)',
-    lead: 'If you are a final-year B.Tech, BCA, or MCA student with zero corporate internships, your Projects section is your Experience section. Here is how to turn generic college mini-projects into interview-winning engineering bullets.',
-    readTime: '6 min read',
+    title: 'How to Write College Projects on a B.Tech Fresher Resume (2026 Examples) — AI HireFlow',
+    metaDescription: 'No internship yet? Detailed 2026 guide showing B.Tech, BCA, and MCA students how to write engineering project bullets across CSE, AI/ML, and ECE with real before/after rewrites.',
+    h1: 'How to Write Final-Year B.Tech & College Projects on Your Fresher Resume (With Branch Examples)',
+    lead: 'If you are a final-year B.Tech, BCA, or MCA student applying for Indian campus placements or off-campus roles with zero corporate internships, your Projects section IS your Experience section. Here is how to replace vague academic summaries with specific architecture, testing, and deployment bullets that impress technical interviewers.',
+    readTime: '9 min read',
     author: 'Rachit Khandelwal, Founder of AI HireFlow',
-    datePublished: '2026-12-15',
+    datePublished: '2026-12-08',
     dateModified: '2026-12-15',
     sources: [
-      { label: 'AI HireFlow Fresher & Campus Placement Resume Audit', url: 'https://www.aihireflow.in/ats-resume-checker-freshers' },
-      { label: 'Fresher Resume Format India 2026', url: 'https://www.aihireflow.in/guides/fresher-resume-format-india-2026' }
+      { label: 'Google / Laszlo Bock — XYZ Formula for High-Impact Resume Bullets', url: 'https://www.linkedin.com/pulse/20140929001534-24454816-my-personal-formula-for-a-winning-resume/' },
+      { label: 'GitHub Docs — About READMEs & Project Documentation Best Practices', url: 'https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes' }
     ],
     primaryCta: { label: 'Score My Fresher Projects Free', to: '/analyzer' },
     secondaryCta: { label: 'Build 1-Page Fresher Resume', to: '/editor' },
     sections: [
       {
-        heading: '1. The 3-Bullet Engineering Project Formula for Freshers',
+        heading: '1. Why Most Indian College Project Descriptions Fail Technical Screening',
         paragraphs: [
-          'Recruiters at product startups and campus drives skip projects that only describe the UI ("Built a login page and dashboard"). Every project on your 1-page resume should follow a tight 3-bullet structure covering Architecture, Technical Challenge Solved, and Verifiable Metric or Deployment.'
+          'During campus placement drives and off-campus hiring, engineering reviewers read hundreds of fresher resumes listing the exact same titles: "E-Commerce Website", "Weather App", "Library Management System", or "Movie Recommendation System". Having a familiar project topic is not automatically fatal — describing it like a college lab report is.',
+          'Weak project bullets only list surface UI features ("Made a login page, admin dashboard, and database"). They never tell the interviewer what engineering problem you solved, how you structured your schema or API, how you tested edge cases, or whether anyone actually ran the software outside localhost.'
         ],
         bullets: [
-          'Bullet 1 (What + Stack): State the core system built and exact tools used (e.g., React, Node.js, PostgreSQL, Spring Boot, Python, FastAPI).',
-          'Bullet 2 (Hard Engineering Detail): Mention authentication (JWT/OAuth), database indexing, caching, API rate limiting, or ML evaluation metrics.',
-          'Bullet 3 (Measurable Proof): Include response latency, test coverage, dataset size, active student users, or a live Vercel/Render URL + clean GitHub link.'
+          'Bullet 1 (System Scope + Exact Stack): Name the problem solved and the exact languages, frameworks, and databases used (e.g., React, TypeScript, FastAPI, PostgreSQL, Spring Boot, Docker).',
+          'Bullet 2 (Core Engineering Decision): Highlight one concrete technical mechanism — JWT/OAuth authentication, SQL indexing, Redis caching, pagination, rate limiting, CI tests, or model evaluation methodology.',
+          'Bullet 3 (Verifiable Proof — Zero Fake Numbers): Cite real, honest measurements from your own testing or pilot: query latency from Postman/DevTools, dataset size, unit test coverage, or a live deployed link + documented GitHub repo.'
         ]
       },
       {
-        heading: '2. Real Before & After: College Project Bullet Upgrades',
+        heading: '2. Example 1 — B.Tech CSE / Full-Stack Web Project',
         paragraphs: [
-          'See how replacing vague academic descriptions with specific engineering scope immediately raises both Core Technical & Skill Match (40%) and Measurable Impact & Hard Metrics (25%):'
+          'Notice how upgrading a standard college attendance app shifts focus from "made a website" to backend data modelling, role-based access control, and an honest department pilot metric:'
         ],
         example: {
-          label: 'Final-Year B.Tech Project Rewrite',
-          before: 'Smart Campus Attendance System: Made a web app using Python and React for teachers to take attendance easily.',
-          after: 'Campus Attendance & Analytics Platform (React, FastAPI, PostgreSQL, Docker): Built role-based QR attendance tracking with JWT auth and indexed SQL reports, cutting manual roll-call time by 70% during a 180-student department pilot.'
+          label: 'CSE Full-Stack Project Rewrite (Before → After)',
+          before: 'Smart Campus Attendance System: Made a web app using Python and React for teachers to take attendance easily and store it in a database.',
+          after: 'Campus Attendance & Analytics Platform (React, FastAPI, PostgreSQL, Docker): Built role-based QR attendance tracking with JWT authentication and composite SQL indexes, cutting manual roll-call time by ~70% during a 180-student department pilot; deployed live with Swagger API docs.'
         }
+      },
+      {
+        heading: '3. Example 2 — Data Science / AI-ML Final-Year Project',
+        paragraphs: [
+          'For AI/ML and Data Analyst roles, recruiters immediately filter out resumes that only write "Achieved 98% accuracy using Random Forest" without mentioning data cleaning, class imbalance, baseline comparison, or deployment. Show your full ML workflow:'
+        ],
+        example: {
+          label: 'AI/ML & Data Project Rewrite (Before → After)',
+          before: 'Credit Default Prediction: Used Python and machine learning algorithms on Kaggle dataset to predict loan default with high accuracy.',
+          after: 'Loan Default Risk Classifier (Python, scikit-learn, XGBoost, FastAPI): Cleaned and feature-engineered a 45,000-row imbalanced credit dataset using SMOTE and stratified 5-fold CV, improving ROC-AUC from 0.74 (Logistic Regression baseline) to 0.87 and serving real-time risk scores via a REST endpoint.'
+        }
+      },
+      {
+        heading: '4. Example 3 — ECE / Embedded Systems / IoT Capstone Project',
+        paragraphs: [
+          'ECE, EEE, and Mechanical students targeting embedded software, IoT, or core engineering roles should specify microcontroller protocols, sampling rates, latency, and power or memory constraints rather than vague hardware summaries:'
+        ],
+        example: {
+          label: 'ECE / Embedded IoT Capstone Rewrite (Before → After)',
+          before: 'IoT Smart Energy Meter: Connected ESP32 with current sensor to monitor electricity usage on a mobile app.',
+          after: 'Real-Time IoT Power Monitor (C++, ESP32, MQTT, InfluxDB): Programmed 1 kHz current/voltage sampling over SPI with ring-buffer smoothing and MQTT telemetry to a Grafana dashboard, achieving <2.5% measurement error against a calibrated bench multimeter.'
+        }
+      },
+      {
+        heading: '5. Making Your GitHub & Live Links Interview-Ready',
+        paragraphs: [
+          'If a technical interviewer clicks a GitHub link on your resume and lands on an empty README or a single "initial commit" with hardcoded API keys, it hurts more than helps. Before submitting your resume, spend 30 minutes cleaning your top 2 repositories:'
+        ],
+        bullets: [
+          'Write a crisp README.md with: 1-sentence problem statement, architecture diagram or folder overview, tech stack, local setup steps, and 2 clean screenshots.',
+          'Deploy at least one project on a free tier (Vercel, Render, Railway, or Hugging Face Spaces) so recruiters can click and test it in 10 seconds.',
+          'Never fabricate user numbers or revenue. Honest benchmarks ("tested with 500 concurrent Locust requests", "benchmarked on 20k records") are respected far more in technical interviews than unbelievable claims.'
+        ]
       }
     ],
     faqs: [
       {
         q: 'How many projects should a B.Tech fresher include on a 1-page resume?',
-        a: 'Include 2 to 3 substantial, well-documented projects rather than 6 tiny tutorial clones. Depth, live deployment links, and your ability to explain architecture trade-offs in interviews matter far more than project count.'
+        a: 'Include 2 to 3 substantial, well-documented projects rather than 5 or 6 tiny tutorial clones. Depth, live deployment links, and your ability to explain architecture trade-offs in interviews matter far more than project count.'
       },
       {
         q: 'Should I put college projects above Education if I have no internship?',
         a: 'For final-year students, keep Education (with CGPA if 7.0+) at the top, followed immediately by Technical Skills and Projects so campus recruiters see your degree, graduation year, and hands-on stack within 5 seconds.'
+      },
+      {
+        q: 'Is it okay to list a team capstone project on my resume?',
+        a: 'Yes — just make sure your bullets clearly state what YOU specifically built (for example, "Designed the PostgreSQL schema and REST endpoints in a 3-member capstone team") so you can confidently defend every line in the technical round.'
       }
     ],
     relatedSlugs: ['/ats-resume-checker-freshers', '/guides/fresher-resume-format-india-2026', '/tcs-infosys-wipro-placement-prep']
   },
   {
     slug: '/guides/non-tech-to-tech-resume-switch-india',
+    noindex: true,
     shortName: 'Non-IT to IT Resume Switch',
     category: 'Resume Guide',
     title: 'Non-IT to IT Resume Format in India (Mechanical, Civil, B.Sc to Tech 2026) — AI HireFlow',
@@ -1292,6 +1394,7 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/guides/off-campus-placement-roadmap-tier-3-india',
+    noindex: true,
     shortName: 'Tier-3 Off-Campus Roadmap',
     category: 'Campus & Outreach',
     title: 'Off-Campus Placement Roadmap for Tier-3 College Students in India (2026) — AI HireFlow',
@@ -1347,6 +1450,7 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/guides/google-docs-vs-word-ats-resume-format',
+    noindex: true,
     shortName: 'Google Docs vs Word ATS PDF',
     category: 'Resume Guide',
     title: 'Google Docs vs Microsoft Word for ATS Resumes (2026 PDF Parsing Test) — AI HireFlow',
@@ -1402,6 +1506,7 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/guides/resume-summary-examples-freshers-india',
+    noindex: true,
     shortName: 'Fresher Resume Summary Examples',
     category: 'Resume Guide',
     title: 'ATS Resume Summary vs Career Objective for Freshers (India 2026 Examples) — AI HireFlow',
@@ -1457,6 +1562,7 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/guides/internship-resume-format-2nd-3rd-year-india',
+    noindex: true,
     shortName: '2nd/3rd Year Internship Resume',
     category: 'Campus & Outreach',
     title: 'Internship Resume Format for 2nd & 3rd Year B.Tech Students (India 2026) — AI HireFlow',
@@ -1512,6 +1618,7 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/guides/salary-negotiation-email-templates-india-ctc',
+    noindex: true,
     shortName: 'India CTC Salary Negotiation',
     category: 'Interview Guide',
     title: 'Salary Negotiation Email Templates for India (Fixed vs Variable CTC 2026) — AI HireFlow',
@@ -1567,6 +1674,7 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/guides/ats-resume-checklist-mba-freshers-india',
+    noindex: true,
     shortName: 'MBA Fresher ATS Resume Guide',
     category: 'Resume Guide',
     title: 'MBA Fresher ATS Resume Checklist in India (Finance, Marketing, Consulting 2026) — AI HireFlow',

@@ -31,7 +31,7 @@ export default function Pricing() {
         '@id': 'https://www.aihireflow.in/pricing#webpage',
         url: 'https://www.aihireflow.in/pricing',
         name: 'Pricing — AI HireFlow ATS Resume Checker & Career Suite',
-        description: 'Transparent INR pricing for AI HireFlow: Free forever with 150 daily credits, Pro at ₹299/month, and Premium at ₹599/month via Razorpay.'
+        description: 'Transparent INR pricing for AI HireFlow: Free forever with 150 daily credits, Pro at ₹149/month (500 daily credits), and Premium at ₹249/month (800 daily credits) via Razorpay.'
       },
       {
         '@type': 'SoftwareApplication',
@@ -40,9 +40,9 @@ export default function Pricing() {
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
         offers: [
-          { '@type': 'Offer', name: 'Free Plan', price: '0', priceCurrency: 'INR', description: '150 renewing daily free AI credits.' },
-          { '@type': 'Offer', name: 'Pro Plan', price: '299', priceCurrency: 'INR', description: 'Higher daily credit limits and deep AI career tools.' },
-          { '@type': 'Offer', name: 'Premium Plan', price: '599', priceCurrency: 'INR', description: 'All-access monthly tier for intensive placement & job search cycles.' }
+          { '@type': 'Offer', name: 'Free Plan', price: '0', priceCurrency: 'INR', description: '150 renewing daily AI credits, 5 ATS analyses/week, 10 job searches/day, and 3 interview labs/week.' },
+          { '@type': 'Offer', name: 'Pro Plan', price: '149', priceCurrency: 'INR', description: '500 daily AI credits, 20 ATS analyses/month, 30 job searches/day, 15 interview labs/month, and 75 tracked jobs/month.' },
+          { '@type': 'Offer', name: 'Premium Plan', price: '249', priceCurrency: 'INR', description: '800 daily AI credits, 50 ATS analyses/month, high/unlimited job searches, 30 interview labs/month, and unlimited job tracker.' }
         ]
       }
     ]
@@ -51,23 +51,23 @@ export default function Pricing() {
   const faqs = [
     {
       q: 'What is included in the Free plan (₹0)?',
-      a: 'Every account receives 150 free AI credits that refresh daily — no credit card required. You can scan resumes with our 4-pillar ATS rubric, rewrite bullets, build single-column PDFs, search live jobs, and track applications.'
+      a: 'Every account receives 150 free AI credits that refresh daily — no credit card required. It includes 5 ATS analyses/week, 10 job searches/day, 3 interview labs/week, 10 tracked jobs/month, 2 resume edits/month, and 5 Career Advisor chats/day.'
     },
     {
-      q: 'How are Pro (₹299/month) and Premium (₹599/month) billed in India?',
-      a: 'Payments are processed securely in INR via Razorpay (UPI, debit/credit cards, net banking). You only upgrade when you need higher daily volume for intensive placement or job-switch seasons.'
+      q: 'How are Pro (₹149/month) and Premium (₹249/month) billed in India?',
+      a: 'Payments are processed securely in INR via Razorpay (UPI, debit/credit cards, net banking). Pro gives 500 daily AI credits and Premium gives 800 daily AI credits — upgrade only when you need higher daily volume.'
     },
     {
-      q: 'Can I cancel or request a refund?',
-      a: 'Yes. See our transparent Refund & Cancellation Policy for full eligibility details, or email support directly at rrachitkhandelwal@gmail.com.'
+      q: 'What is the refund & cancellation policy?',
+      a: 'You can cancel anytime before your next billing cycle. For duplicate charges, failed credit delivery, or eligible refund requests within 7 days of purchase, review our Refund & Cancellation Policy or contact support@aihireflow.in.'
     }
   ];
 
   return (
     <div className="min-h-screen bg-transparent text-[var(--hf-text)]">
       <SEOHead
-        title="Pricing (₹0 Free, ₹299 Pro, ₹599 Premium) — AI HireFlow ATS Resume Checker"
-        description="Simple, transparent INR pricing for AI HireFlow. Start free with 150 daily renewing AI credits, or upgrade to Pro (₹299/mo) or Premium (₹599/mo) via Razorpay."
+        title="Pricing (₹0 Free, ₹149 Pro, ₹249 Premium) — AI HireFlow ATS Resume Checker"
+        description="Simple, transparent INR pricing for AI HireFlow. Start free with 150 daily credits, or upgrade to Pro (₹149/mo, 500 credits/day) or Premium (₹249/mo, 800 credits/day) via Razorpay."
         canonicalPath="/pricing"
         jsonLd={jsonLd}
       />

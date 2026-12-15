@@ -189,7 +189,7 @@ export default function Landing() {
           "width": 192,
           "height": 192
         },
-        "email": "rrachitkhandelwal@gmail.com",
+        "email": "support@aihireflow.in",
         "description": "AI-powered career platform for ATS resume scoring, single-column resume building, semantic job matching, application tracking, and mock interview practice."
       },
       {
@@ -227,19 +227,22 @@ export default function Landing() {
             "@type": "Offer",
             "name": "Free Plan",
             "price": "0",
-            "priceCurrency": "INR"
+            "priceCurrency": "INR",
+            "description": "150 renewing daily AI credits, 5 ATS analyses/week, 10 job searches/day, and 3 interview labs/week."
           },
           {
             "@type": "Offer",
             "name": "Pro Plan",
-            "price": "299",
-            "priceCurrency": "INR"
+            "price": "149",
+            "priceCurrency": "INR",
+            "description": "500 daily AI credits, 20 ATS analyses/month, 30 job searches/day, and 15 interview labs/month."
           },
           {
             "@type": "Offer",
             "name": "Premium Plan",
-            "price": "599",
-            "priceCurrency": "INR"
+            "price": "249",
+            "priceCurrency": "INR",
+            "description": "800 daily AI credits, 50 ATS analyses/month, unlimited job tracker, and 30 interview labs/month."
           }
         ]
       },

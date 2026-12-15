@@ -14,21 +14,22 @@ import {
 export default function GuidesHub() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const publishedGuides = useMemo(() => SEO_GUIDES.filter((g) => !g.noindex), []);
 
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const g of SEO_GUIDES) {
+    for (const g of publishedGuides) {
       counts.set(g.category, (counts.get(g.category) || 0) + 1);
     }
     return [
-      { label: 'All', count: SEO_GUIDES.length },
+      { label: 'All', count: publishedGuides.length },
       ...Array.from(counts.entries()).map(([label, count]) => ({ label, count })),
     ];
-  }, []);
+  }, [publishedGuides]);
 
   const filteredGuides = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return SEO_GUIDES.filter((g) => {
+    return publishedGuides.filter((g) => {
       const matchesCat = selectedCategory === 'All' || g.category === selectedCategory;
       if (!matchesCat) return false;
       if (!q) return true;
@@ -39,7 +40,7 @@ export default function GuidesHub() {
         g.category.toLowerCase().includes(q)
       );
     });
-  }, [selectedCategory, searchQuery]);
+  }, [publishedGuides, selectedCategory, searchQuery]);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -53,8 +54,8 @@ export default function GuidesHub() {
           'Practical guides and free AI tools for beating ATS resume filters, writing XYZ bullet points, cracking Indian campus placements, and mastering STAR interviews.',
         mainEntity: {
           '@type': 'ItemList',
-          numberOfItems: SEO_GUIDES.length,
-          itemListElement: SEO_GUIDES.map((g, index) => ({
+          numberOfItems: publishedGuides.length,
+          itemListElement: publishedGuides.map((g, index) => ({
             '@type': 'ListItem',
             position: index + 1,
             name: g.h1,
@@ -108,7 +109,7 @@ export default function GuidesHub() {
           <BlurFade delay={0.04}>
             <div className="hf-badge mb-5">
               <BookOpen className="w-3.5 h-3.5 text-[var(--hf-cta)]" />
-              <span>Career Playbooks &amp; Role Guides · {SEO_GUIDES.length} Playbooks</span>
+              <span>Career Playbooks &amp; Role Guides · {publishedGuides.length} Playbooks</span>
             </div>
           </BlurFade>
 
@@ -202,7 +203,7 @@ export default function GuidesHub() {
             <div className="hf-card p-10 text-center max-w-md mx-auto space-y-3">
               <p className="text-sm font-semibold text-[var(--hf-text)]">No matching guides found</p>
               <p className="text-xs text-[var(--hf-text-secondary)]">
-                Try another keyword or reset your category filter to browse all {SEO_GUIDES.length} playbooks.
+                Try another keyword or reset your category filter to browse all {publishedGuides.length} playbooks.
               </p>
               <button
                 type="button"

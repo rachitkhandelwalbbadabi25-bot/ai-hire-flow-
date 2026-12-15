@@ -311,8 +311,8 @@ function buildHomepageSemanticRoot(): string {
         <h1 style="font-size:44px;line-height:1.1;font-weight:800;margin:0 0 18px;letter-spacing:-0.03em;">Know why your resume gets skipped—and fix it in minutes.</h1>
         <p style="font-size:17px;line-height:1.65;color:#4B5563;max-width:720px;margin:0 0 24px;">AI HireFlow ATS Resume Checker gives job seekers transparent 4-part weighted scoring (Core Technical &amp; Skill Match 40%, Measurable Impact &amp; Hard Metrics 25%, Role &amp; Domain Relevance 20%, Structure &amp; ATS Parsability 15%), evidence-grounded XYZ bullet rewrites, a single-column PDF builder, live semantic job matching, and AI mock interviews.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px;">
-          <a href="/dashboard" style="display:inline-block;background:#09090B;color:#FFFFFF;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;">Analyze My Resume Free &rarr;</a>
-          <a href="/pricing" style="display:inline-block;background:#FFFFFF;color:#09090B;border:1px solid #D4D4D8;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;">View Pricing (₹0 / ₹299 / ₹599)</a>
+          <a href="/analyzer" style="display:inline-block;background:#09090B;color:#FFFFFF;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;">Analyze My Resume Free &rarr;</a>
+          <a href="/pricing" style="display:inline-block;background:#FFFFFF;color:#09090B;border:1px solid #D4D4D8;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;">View Pricing (₹0 / ₹149 / ₹249)</a>
         </div>
 
         <section aria-label="Core Career Tools" style="margin-bottom:48px;">
@@ -330,7 +330,7 @@ function buildHomepageSemanticRoot(): string {
         <section aria-label="Role Checkers and Career Guides" style="margin-bottom:48px;">
           <h2 style="font-size:26px;font-weight:700;margin:0 0 18px;">Role-Specific ATS Checkers, Placement Prep &amp; 2026 Guides</h2>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
-            ${SEO_GUIDES.map(g => `
+            ${SEO_GUIDES.filter(g => !g.noindex).map(g => `
               <article style="background:#FFFDF8;border:1px solid #DDD6C8;padding:16px;border-radius:4px;">
                 <h3 style="margin:0 0 6px;font-size:15px;"><a href="${g.slug}" style="color:#141413;text-decoration:none;">${escapeHtml(g.shortName)}</a></h3>
                 <p style="margin:0;font-size:13px;line-height:1.55;color:#4B4944;">${escapeHtml(g.metaDescription)}</p>
@@ -344,16 +344,16 @@ function buildHomepageSemanticRoot(): string {
           <h2 style="font-size:26px;font-weight:700;margin:0 0 18px;">Simple INR Pricing That Starts Free</h2>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
             <article style="background:#FFFFFF;border:1px solid #E4E4E7;padding:20px;border-radius:10px;">
-              <h3 style="margin:0 0 6px;font-size:18px;">Free Plan — ₹0 / forever</h3>
-              <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">150 renewing daily free AI credits for ATS resume scans, bullet rewrites, single-column PDF export, job tracking, and mock interviews. No card required.</p>
+              <h3 style="margin:0 0 6px;font-size:18px;">Free Plan — ₹0 / month</h3>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">150 renewing daily AI credits, 5 ATS analyses/week, 10 job searches/day, 3 interview labs/week, 10 tracked jobs/month, and 2 resume edits/month. No card required.</p>
             </article>
             <article style="background:#FFFFFF;border:1.5px solid #09090B;padding:20px;border-radius:10px;">
-              <h3 style="margin:0 0 6px;font-size:18px;">Pro Plan — ₹299 / month</h3>
-              <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">Higher daily AI credits, deep resume vs JD audits, unlimited saved resumes, and Razorpay UPI/card billing.</p>
+              <h3 style="margin:0 0 6px;font-size:18px;">Pro Plan — ₹149 / month</h3>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">500 daily AI credits, 20 ATS analyses/month, 30 job searches/day, 15 interview labs/month, 75 tracked jobs/month, and 10 resume edits/month via Razorpay UPI/card.</p>
             </article>
             <article style="background:#FFFFFF;border:1px solid #E4E4E7;padding:20px;border-radius:10px;">
-              <h3 style="margin:0 0 6px;font-size:18px;">Premium Plan — ₹599 / month</h3>
-              <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">All-access volume for intensive placement drives, high-frequency interview practice, and priority AI throughput.</p>
+              <h3 style="margin:0 0 6px;font-size:18px;">Premium Plan — ₹249 / month</h3>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">800 daily AI credits, 50 ATS analyses/month, high/unlimited job searches, 30 interview labs/month, unlimited job tracker, and 25 resume edits/month.</p>
             </article>
           </div>
           <p style="margin-top:14px;font-size:14px;"><a href="/pricing" style="color:#059669;font-weight:700;">Compare full plans on the Pricing page &rarr;</a></p>
@@ -635,8 +635,8 @@ function generateHtmlForGuidesHub(templateHtml: string): string {
         description,
         mainEntity: {
           '@type': 'ItemList',
-          numberOfItems: SEO_GUIDES.length,
-          itemListElement: SEO_GUIDES.map((g, index) => ({
+          numberOfItems: SEO_GUIDES.filter(g => !g.noindex).length,
+          itemListElement: SEO_GUIDES.filter(g => !g.noindex).map((g, index) => ({
             '@type': 'ListItem',
             position: index + 1,
             name: g.h1,
@@ -661,7 +661,7 @@ function generateHtmlForGuidesHub(templateHtml: string): string {
         <h1 style="font-size:40px;font-weight:800;margin:0 0 14px;">Practical ATS Resume &amp; Interview Guides for 2026</h1>
         <p style="font-size:16px;line-height:1.65;color:#4B4944;max-width:740px;margin:0 0 32px;">${escapeHtml(description)}</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
-          ${SEO_GUIDES.map(g => `
+          ${SEO_GUIDES.filter(g => !g.noindex).map(g => `
             <article style="background:#FFFDF8;border:1.5px solid #141413;padding:20px;border-radius:4px;">
               <h2 style="margin:0 0 8px;font-size:18px;"><a href="${g.slug}" style="color:#141413;text-decoration:none;">${escapeHtml(g.h1)}</a></h2>
               <p style="margin:0;font-size:14px;color:#4B4944;line-height:1.55;">${escapeHtml(g.metaDescription)}</p>
@@ -793,12 +793,14 @@ function generateHtmlForGuidePage(templateHtml: string, guide: SEOGuideConfig, t
     canonicalUrl,
     ogType: isGuideArticle ? 'article' : 'website',
     ogImageAlt: `${guide.shortName} — AI HireFlow`,
+    robots: guide.noindex ? 'noindex, follow' : 'index, follow',
     jsonLd,
     rootHtml: semanticRoot
   });
 }
 
 function buildSitemapXml(): string {
+  const indexedGuides = SEO_GUIDES.filter(g => !g.noindex);
   const entries = [
     {
       loc: `${SITE_URL}/`,
@@ -808,7 +810,7 @@ function buildSitemapXml(): string {
     {
       loc: `${SITE_URL}/pricing`,
       lastmod: '2026-12-15',
-      imageTitle: 'AI HireFlow Pricing (₹0 Free, ₹299 Pro, ₹599 Premium)'
+      imageTitle: 'AI HireFlow Pricing (₹0 Free, ₹149 Pro, ₹249 Premium)'
     },
     {
       loc: `${SITE_URL}/about`,
@@ -825,7 +827,7 @@ function buildSitemapXml(): string {
       lastmod: '2026-12-15',
       imageTitle: 'ATS Resume, Campus Placement & Interview Guides — AI HireFlow'
     },
-    ...SEO_GUIDES.map(g => ({
+    ...indexedGuides.map(g => ({
       loc: `${SITE_URL}${g.slug}`,
       lastmod: g.dateModified || g.datePublished || '2026-12-01',
       imageTitle: g.title
@@ -890,13 +892,49 @@ export function generateAllSeoPages() {
   fs.writeFileSync(indexHtmlPath, homepageHtml, 'utf-8');
   console.log('✓ Pre-rendered crawlable Homepage HTML in dist/index.html');
 
-  // 1b. Pre-render public /pricing and /about pages
+  // 1b. Pre-render public /pricing and /about pages with full crawlable HTML content
   const pricingHtml = applyHeadMeta(rawTemplateHtml, {
-    title: 'Pricing (₹0 Free, ₹299 Pro, ₹599 Premium) — AI HireFlow ATS Resume Checker',
-    description: 'Simple, transparent INR pricing for AI HireFlow. Start free with 150 daily renewing AI credits, or upgrade to Pro (₹299/mo) or Premium (₹599/mo) via Razorpay.',
+    title: 'Pricing (₹0 Free, ₹149 Pro, ₹249 Premium) — AI HireFlow ATS Resume Checker',
+    description: 'Simple, transparent INR pricing for AI HireFlow. Start free with 150 daily credits, or upgrade to Pro (₹149/mo, 500 credits/day) or Premium (₹249/mo, 800 credits/day) via Razorpay.',
     canonicalUrl: `${SITE_URL}/pricing`,
     ogImageAlt: 'AI HireFlow INR Pricing Plans',
-    rootHtml: `<div style="min-height:100vh;background:#F8F9FA;color:#09090B;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">${buildNavHeaderHtml()}<main style="max-width:1040px;margin:0 auto;padding:56px 24px;"><h1 style="font-size:40px;font-weight:800;margin:0 0 16px;">AI HireFlow Pricing — Start Free with 150 Daily Credits</h1><p style="font-size:16px;color:#4B5563;margin:0 0 32px;">Transparent INR plans via Razorpay (UPI, cards, net banking): Free Plan (₹0 forever, 150 daily credits), Pro Plan (₹299/month), and Premium Plan (₹599/month).</p><a href="/dashboard" style="display:inline-block;background:#09090B;color:#FFFFFF;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;">Start Free Now &rarr;</a></main>${buildFooterHtml()}</div>`
+    rootHtml: `<div style="min-height:100vh;background:#F7F7F5;color:#111113;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">${buildNavHeaderHtml()}<main style="max-width:1040px;margin:0 auto;padding:56px 24px;">
+      <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#059669;margin-bottom:10px;">Transparent INR Pricing &middot; Razorpay &amp; UPI</p>
+      <h1 style="font-size:40px;font-weight:800;margin:0 0 14px;line-height:1.1;">Start free with 150 daily credits — upgrade only when you need more volume.</h1>
+      <p style="font-size:16px;color:#52525B;line-height:1.65;max-width:720px;margin:0 0 36px;">No hidden USD paywalls or 2-scan lifetime caps. Every tier uses the exact same 4-pillar ATS rubric: Core Technical &amp; Skill Match (40%), Measurable Impact &amp; Hard Metrics (25%), Role &amp; Domain Relevance (20%), and Structure &amp; ATS Parsability (15%).</p>
+      <section aria-label="Plan Comparison Table" style="margin-bottom:44px;overflow-x:auto;">
+        <h2 style="font-size:24px;font-weight:700;margin:0 0 16px;">Compare AI HireFlow Plans &amp; Exact Credit Limits</h2>
+        <table style="width:100%;border-collapse:collapse;background:#FFFFFF;border:1px solid #E5E4DF;font-size:14px;">
+          <thead>
+            <tr style="background:#F0EFEA;text-align:left;">
+              <th style="padding:12px 16px;border-bottom:1px solid #E5E4DF;">Feature</th>
+              <th style="padding:12px 16px;border-bottom:1px solid #E5E4DF;">Free (₹0 / month)</th>
+              <th style="padding:12px 16px;border-bottom:1px solid #E5E4DF;">Pro (₹149 / month)</th>
+              <th style="padding:12px 16px;border-bottom:1px solid #E5E4DF;">Premium (₹249 / month)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;font-weight:600;">Daily AI Credits</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">150 AI Credits/day</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">500 AI Credits/day</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">800 AI Credits/day</td></tr>
+            <tr><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;font-weight:600;">ATS Resume Analyses</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">5 / week</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">20 / month</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">50 / month</td></tr>
+            <tr><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;font-weight:600;">Semantic Job Searches</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">10 / day</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">30 / day</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">High / Unlimited*</td></tr>
+            <tr><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;font-weight:600;">Mock Interview Labs</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">3 / week</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">15 / month</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">30 / month</td></tr>
+            <tr><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;font-weight:600;">Job Tracker Pipeline</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">10 new jobs / month</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">75 new jobs / month</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">Unlimited</td></tr>
+            <tr><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;font-weight:600;">Resume Edits &amp; PDF Export</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">2 / month</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">10 / month</td><td style="padding:10px 16px;border-bottom:1px solid #E5E4DF;">25 / month</td></tr>
+            <tr><td style="padding:10px 16px;font-weight:600;">Career Advisor Chats</td><td style="padding:10px 16px;">5 / day</td><td style="padding:10px 16px;">30 / day</td><td style="padding:10px 16px;">High usage</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12px;color:#71717A;margin-top:10px;">*Fair-use limits may apply. Payments are processed securely in INR via Razorpay (UPI, debit/credit cards, net banking). <a href="/refund" style="color:#111113;text-decoration:underline;">View Refund &amp; Cancellation Policy</a>.</p>
+      </section>
+      <section aria-label="Billing and Pricing FAQs" style="margin-bottom:36px;">
+        <h2 style="font-size:24px;font-weight:700;margin:0 0 14px;">Billing &amp; Pricing FAQs</h2>
+        <dl style="display:grid;gap:12px;">
+          <div style="background:#FFFFFF;border:1px solid #E5E4DF;padding:16px;border-radius:8px;"><dt style="font-weight:700;margin-bottom:6px;">What is included in the Free plan (₹0)?</dt><dd style="margin:0;font-size:14px;color:#52525B;line-height:1.6;">150 renewing daily AI credits, 5 ATS analyses/week, 10 job searches/day, 3 interview labs/week, 10 tracked jobs/month, and 2 resume edits/month — no credit card required.</dd></div>
+          <div style="background:#FFFFFF;border:1px solid #E5E4DF;padding:16px;border-radius:8px;"><dt style="font-weight:700;margin-bottom:6px;">How are Pro (₹149/mo) and Premium (₹249/mo) billed?</dt><dd style="margin:0;font-size:14px;color:#52525B;line-height:1.6;">Billed in INR via Razorpay supporting UPI, debit/credit cards, and net banking. Cancel anytime before your next renewal.</dd></div>
+          <div style="background:#FFFFFF;border:1px solid #E5E4DF;padding:16px;border-radius:8px;"><dt style="font-weight:700;margin-bottom:6px;">What is the refund policy?</dt><dd style="margin:0;font-size:14px;color:#52525B;line-height:1.6;">Eligible refund requests for duplicate billing, failed credit delivery, or qualifying claims within 7 days are covered under our <a href="/refund" style="color:#111113;">Refund &amp; Cancellation Policy</a> or by emailing support@aihireflow.in.</dd></div>
+        </dl>
+      </section>
+      <a href="/analyzer" style="display:inline-block;background:#111113;color:#FFFFFF;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;">Start Free with 150 Daily Credits &rarr;</a>
+    </main>${buildFooterHtml()}</div>`
   });
   writeRouteFiles(distDir, 'pricing', pricingHtml);
   console.log('✓ Generated SEO page /pricing');
@@ -906,7 +944,31 @@ export function generateAllSeoPages() {
     description: 'Meet Rachit Khandelwal, founder of AI HireFlow. Learn how our 4-pillar ATS scoring (40/25/20/15) works, our no-hallucination policy, and India DPDP Act privacy commitment.',
     canonicalUrl: `${SITE_URL}/about`,
     ogImageAlt: 'About AI HireFlow & Founder Rachit Khandelwal',
-    rootHtml: `<div style="min-height:100vh;background:#F8F9FA;color:#09090B;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">${buildNavHeaderHtml()}<main style="max-width:860px;margin:0 auto;padding:56px 24px;"><h1 style="font-size:40px;font-weight:800;margin:0 0 16px;">About AI HireFlow</h1><p style="font-size:16px;color:#4B5563;line-height:1.7;margin:0 0 20px;">AI HireFlow is an independent, candidate-first career platform founded in India by Rachit Khandelwal (rrachitkhandelwal@gmail.com). Every resume audit uses one transparent 4-category rubric: Core Technical &amp; Skill Match (40%), Measurable Impact &amp; Hard Metrics (25%), Role &amp; Domain Relevance (20%), and Structure &amp; ATS Parsability (15%).</p><p style="font-size:15px;color:#4B5563;line-height:1.7;">We never invent fake resume metrics and protect candidate resume data under India&rsquo;s DPDP Act, 2023.</p></main>${buildFooterHtml()}</div>`
+    rootHtml: `<div style="min-height:100vh;background:#F7F7F5;color:#111113;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">${buildNavHeaderHtml()}<main style="max-width:860px;margin:0 auto;padding:56px 24px;">
+      <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#059669;margin-bottom:10px;">About AI HireFlow</p>
+      <h1 style="font-size:40px;font-weight:800;margin:0 0 16px;line-height:1.1;">Built for job seekers who want honest feedback — not black-box scores or USD paywalls.</h1>
+      <section aria-label="Founder Bio" style="background:#FFFFFF;border:1px solid #E5E4DF;padding:24px;border-radius:12px;margin-bottom:32px;">
+        <h2 style="font-size:22px;font-weight:700;margin:0 0 10px;">Founder Story — Rachit Khandelwal</h2>
+        <p style="font-size:15px;color:#52525B;line-height:1.7;margin:0 0 12px;">AI HireFlow is an independent, candidate-first career platform founded in India by Rachit Khandelwal. It started after seeing how many B.Tech students, freshers, and working engineers were locked out of basic resume diagnostics by USD subscriptions ($39–$49/month) or misled by generic AI tools that invented fake revenue and user metrics onto their resumes.</p>
+        <p style="font-size:15px;color:#52525B;line-height:1.7;margin:0 0 14px;">AI HireFlow brings transparent 4-pillar ATS scoring, clean single-column PDF export, live job matching, and mock interview practice into one India-accessible workspace with 150 renewing free daily credits.</p>
+        <p style="font-size:13px;color:#111113;margin:0;">GitHub: <a href="https://github.com/rachitkhandelwalbbadabi25-bot" rel="noopener noreferrer">github.com/rachitkhandelwalbbadabi25-bot</a> &middot; Support: <a href="mailto:support@aihireflow.in">support@aihireflow.in</a> &middot; <a href="/contact">Contact Form</a></p>
+      </section>
+      <section aria-label="4-Pillar ATS Scoring Rubric" style="margin-bottom:32px;">
+        <h2 style="font-size:22px;font-weight:700;margin:0 0 12px;">Our Transparent 4-Pillar ATS Scoring Rubric</h2>
+        <ul style="padding-left:20px;font-size:15px;line-height:1.75;color:#52525B;">
+          <li><strong>Core Technical &amp; Skill Match (40%):</strong> Explicit and contextual alignment between your documented skills and the target job description.</li>
+          <li><strong>Measurable Impact &amp; Hard Metrics (25%):</strong> Concrete outcomes, scale, latency, throughput, or percentages anchored strictly in your actual work.</li>
+          <li><strong>Role &amp; Domain Relevance (20%):</strong> Alignment across job title, seniority scope, and domain expectations.</li>
+          <li><strong>Structure &amp; ATS Parsability (15%):</strong> Single-column text flow, standard headings, consistent dates, and clean text extractability.</li>
+        </ul>
+      </section>
+      <section aria-label="Editorial Standards and No-Hallucination Policy" style="margin-bottom:32px;">
+        <h2 style="font-size:22px;font-weight:700;margin:0 0 12px;">Editorial Standards, No-Hallucination Policy &amp; DPDP Act Privacy</h2>
+        <p style="font-size:15px;color:#52525B;line-height:1.7;margin:0 0 12px;"><strong>No-Hallucination Policy:</strong> Our XYZ and STAR bullet rewrites never invent fake revenue, user counts, or job titles. If a bullet lacks a real number, the system prompts you to provide one instead of guessing.</p>
+        <p style="font-size:15px;color:#52525B;line-height:1.7;margin:0 0 12px;"><strong>Editorial Standards:</strong> Career guides are written and reviewed manually, citing primary technical documentation (such as W3C PDF text-extraction standards and official platform help docs) rather than unverified myths.</p>
+        <p style="font-size:15px;color:#52525B;line-height:1.7;margin:0;"><strong>India DPDP Act, 2023 Privacy:</strong> Resumes contain personal data. We protect candidate records with full access, export, and permanent deletion rights. See our <a href="/privacy" style="color:#111113;">Privacy Policy</a>.</p>
+      </section>
+    </main>${buildFooterHtml()}</div>`
   });
   writeRouteFiles(distDir, 'about', aboutHtml);
   console.log('✓ Generated SEO page /about');
@@ -962,7 +1024,8 @@ export function generateAllSeoPages() {
   if (fs.existsSync(publicDir)) {
     fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   }
-  console.log(`✓ Updated sitemap.xml (${3 + featurePages.length + 1 + SEO_GUIDES.length + legalPages.length} canonical URLs with per-page lastmod).`);
+  const indexedGuideCount = SEO_GUIDES.filter(g => !g.noindex).length;
+  console.log(`✓ Updated sitemap.xml (${3 + featurePages.length + 1 + indexedGuideCount + legalPages.length} canonical URLs with per-page lastmod; ${SEO_GUIDES.length - indexedGuideCount} draft guides held back with noindex).`);
 }
 
 // Cross-platform direct-execution check (works on Windows, macOS, and Linux/Vercel)

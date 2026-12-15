@@ -7,9 +7,9 @@
 
 ## Core Public Overview Pages (Canonical SEO URLs)
 
-- [Home — AI HireFlow ATS Resume Checker & Career Suite](https://www.aihireflow.in/): Overview, interactive ATS rubric demo, INR pricing, and FAQs.
-- [Pricing (₹0 Free, ₹299 Pro, ₹599 Premium)](https://www.aihireflow.in/pricing): Transparent INR pricing via Razorpay (UPI, cards, net banking) and 150 renewing daily free credits.
-- [About AI HireFlow & Founder](https://www.aihireflow.in/about): Founded by Rachit Khandelwal; documents our 4-pillar scoring rubric (Core Technical & Skill Match 40%, Measurable Impact & Hard Metrics 25%, Role & Domain Relevance 20%, Structure & ATS Parsability 15%) and DPDP Act 2023 privacy standards.
+- [Home — AI HireFlow ATS Resume Checker](https://www.aihireflow.in/): Overview, interactive ATS rubric demo, INR pricing, and FAQs.
+- [Pricing (₹0 Free, ₹149 Pro, ₹249 Premium)](https://www.aihireflow.in/pricing): Transparent INR pricing via Razorpay (UPI, cards, net banking): Free (₹0, 150 credits/day), Pro (₹149/mo, 500 credits/day), Premium (₹249/mo, 800 credits/day).
+- [About AI HireFlow & Founder](https://www.aihireflow.in/about): Founded by Rachit Khandelwal; documents our 4-pillar scoring rubric (Core Technical & Skill Match 40%, Measurable Impact & Hard Metrics 25%, Role & Domain Relevance 20%, Structure & ATS Parsability 15%), Editorial Standards, No-Hallucination Policy, and India DPDP Act 2023 privacy commitment.
 - [AI Resume Analyzer & Free ATS Resume Checker](https://www.aihireflow.in/resume-analyzer): Transparent 4-part weighted ATS scoring (40/25/20/15), keyword gap audit, and evidence-grounded bullet rewrites.
 - [AI Resume Editor & Single-Column ATS Builder](https://www.aihireflow.in/resume-editor): Single-column ATS resume builder with AI bullet polish and clean vector PDF export.
 - [AI Job Finder & Semantic Job Match Engine](https://www.aihireflow.in/job-finder): Live job search ranked by real resume skill overlap and location fit.
@@ -25,9 +25,9 @@
 - [Free Resume to Job Description Matcher & Keyword Scanner](https://www.aihireflow.in/resume-vs-job-description-matcher): Side-by-side JD keyword gap analysis without keyword stuffing.
 - [TCS NQT, Infosys, Wipro & Accenture Placement Prep 2026](https://www.aihireflow.in/tcs-infosys-wipro-placement-prep): Indian campus drive syllabus, aptitude drills, and HR/Tech interview prep.
 - [AI HireFlow vs Jobscan vs Resume Worded (2026 Comparison)](https://www.aihireflow.in/ai-hireflow-vs-jobscan-resume-worded): Transparent comparison of free daily credits, ATS scoring, and INR pricing.
-- [ATS Resume & Interview Guides Hub](https://www.aihireflow.in/guides): Practical 2026 India & global playbooks including Canva ATS check, Overleaf LaTeX ATS check, 90-day notice period guide, service-to-product company switch, Naukri ATS optimization, career gap explanation (UPSC/GATE), B.Tech project resume examples, and non-IT to IT switching.
+- [ATS Resume & Interview Guides Hub](https://www.aihireflow.in/guides): Curated in-depth guides including How ATS Screening Works (2026), Canva Resume ATS Check (India), Naukri Resume & Headline Optimization, Final-Year B.Tech Project Resume Examples, Fresher Resume Format (India), XYZ Bullet Examples, and STAR Interview Guide.
 
-## Interactive Workspace Routes (Open for Guest Exploration & AI Browser Agents)
+## Interactive Workspace Routes (Open for Guest Exploration; noindex)
 
 - Resume Analyzer Workspace: `https://www.aihireflow.in/analyzer` (Supports **Paste Resume Text** or File Upload + `?jd=<encoded_job_description>`)
 - Job Finder Workspace: `https://www.aihireflow.in/finder?q=<role>&location=<city_or_Remote>`
@@ -36,17 +36,19 @@
 - Application Tracker Workspace: `https://www.aihireflow.in/jobs`
 - Career Roadmap Workspace: `https://www.aihireflow.in/learning`
 - Campus Placement Prep: `https://www.aihireflow.in/campus`
+- Workspace Dashboard: `https://www.aihireflow.in/dashboard`
 
 ## Authentication & Pricing
 
-- **Explore-First Guest Mode:** All workspace pages open without an upfront login wall.
-- **Sign-In Methods:** 1-click Google OAuth **or** direct Email + Password sign-up/sign-in inside the modal when running an AI scan or saving data (works smoothly for autonomous browser agents without popup blockers).
-- **Free Tier (₹0 / month):** 150 renewing daily AI credits, no credit card required.
-- **Pro Plan (₹299 / month) & Premium Plan (₹599 / month):** Higher monthly credit volume and priority inference.
+- **Explore-First Guest Mode:** All workspace pages (`/dashboard`, `/analyzer`, `/editor`, `/finder`, `/jobs`, `/interview`, `/learning`, `/campus`) open without an upfront login wall and carry `noindex, nofollow`.
+- **Sign-In Methods:** 1-click Google OAuth **or** direct Email + Password sign-up/sign-in inside the modal when running an AI scan or saving data.
+- **Free Plan (₹0 / month):** 150 renewing daily AI credits, 5 ATS analyses/week, 10 job searches/day, 3 interview labs/week, 10 tracked jobs/month, 2 resume edits/month, 5 Career Advisor chats/day. No credit card required.
+- **Pro Plan (₹149 / month):** 500 daily AI credits, 20 ATS analyses/month, 30 job searches/day, 15 interview labs/month, 75 tracked jobs/month, 10 resume edits/month, 30 Career Advisor chats/day via Razorpay (UPI, cards, net banking).
+- **Premium Plan (₹249 / month):** 800 daily AI credits, 50 ATS analyses/month, high/unlimited job searches, 30 interview labs/month, unlimited job tracker, 25 resume edits/month, high Career Advisor usage.
 
 ## Trust, Privacy & Contact
 
-- [Privacy Policy](https://www.aihireflow.in/privacy)
+- [Privacy Policy](https://www.aihireflow.in/privacy) (India DPDP Act, 2023 compliant)
 - [Terms & Conditions](https://www.aihireflow.in/terms)
 - [Refund & Cancellation Policy](https://www.aihireflow.in/refund)
-- [Contact Support](https://www.aihireflow.in/contact)
+- [Contact Support](https://www.aihireflow.in/contact) (`support@aihireflow.in`)

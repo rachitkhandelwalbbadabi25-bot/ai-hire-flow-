@@ -48,6 +48,12 @@ export const PUBLIC_SEO_ROUTES = [
   '/guides/career-gap-resume-explanation-india-2026',
   '/guides/final-year-btech-project-resume-examples',
   '/guides/non-tech-to-tech-resume-switch-india',
+  '/guides/off-campus-placement-roadmap-tier-3-india',
+  '/guides/google-docs-vs-word-ats-resume-format',
+  '/guides/resume-summary-examples-freshers-india',
+  '/guides/internship-resume-format-2nd-3rd-year-india',
+  '/guides/salary-negotiation-email-templates-india-ctc',
+  '/guides/ats-resume-checklist-mba-freshers-india',
   '/ats-resume-checker',
   '/resume-builder',
   '/ai-interview-preparation',
@@ -207,6 +213,12 @@ export default function Layout({ user, children }: LayoutProps) {
               <Link to="/guides/career-gap-resume-explanation-india-2026" className="hover:text-[var(--hf-cta)] transition-colors">Career Gap Resume Guide</Link>
               <Link to="/guides/final-year-btech-project-resume-examples" className="hover:text-[var(--hf-cta)] transition-colors">B.Tech Project Examples</Link>
               <Link to="/guides/non-tech-to-tech-resume-switch-india" className="hover:text-[var(--hf-cta)] transition-colors">Non-IT to IT Resume</Link>
+              <Link to="/guides/off-campus-placement-roadmap-tier-3-india" className="hover:text-[var(--hf-cta)] transition-colors">Tier-3 Off-Campus Roadmap</Link>
+              <Link to="/guides/google-docs-vs-word-ats-resume-format" className="hover:text-[var(--hf-cta)] transition-colors">Google Docs vs Word ATS</Link>
+              <Link to="/guides/resume-summary-examples-freshers-india" className="hover:text-[var(--hf-cta)] transition-colors">Fresher Resume Summaries</Link>
+              <Link to="/guides/internship-resume-format-2nd-3rd-year-india" className="hover:text-[var(--hf-cta)] transition-colors">2nd/3rd Year Internship Resume</Link>
+              <Link to="/guides/salary-negotiation-email-templates-india-ctc" className="hover:text-[var(--hf-cta)] transition-colors">India CTC Salary Negotiation</Link>
+              <Link to="/guides/ats-resume-checklist-mba-freshers-india" className="hover:text-[var(--hf-cta)] transition-colors">MBA Fresher ATS Checklist</Link>
               <Link to="/guides/cold-email-recruiter-templates-india" className="hover:text-[var(--hf-cta)] transition-colors">Recruiter Cold Emails</Link>
               <Link to="/ai-hireflow-vs-jobscan-resume-worded" className="hover:text-[var(--hf-cta)] transition-colors">vs Jobscan &amp; Resume Worded</Link>
             </div>

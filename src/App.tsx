@@ -168,6 +168,12 @@ function AppRoutes() {
             <Route path="/guides/career-gap-resume-explanation-india-2026" element={<SEOGuidePage slug="/guides/career-gap-resume-explanation-india-2026" />} />
             <Route path="/guides/final-year-btech-project-resume-examples" element={<SEOGuidePage slug="/guides/final-year-btech-project-resume-examples" />} />
             <Route path="/guides/non-tech-to-tech-resume-switch-india" element={<SEOGuidePage slug="/guides/non-tech-to-tech-resume-switch-india" />} />
+            <Route path="/guides/off-campus-placement-roadmap-tier-3-india" element={<SEOGuidePage slug="/guides/off-campus-placement-roadmap-tier-3-india" />} />
+            <Route path="/guides/google-docs-vs-word-ats-resume-format" element={<SEOGuidePage slug="/guides/google-docs-vs-word-ats-resume-format" />} />
+            <Route path="/guides/resume-summary-examples-freshers-india" element={<SEOGuidePage slug="/guides/resume-summary-examples-freshers-india" />} />
+            <Route path="/guides/internship-resume-format-2nd-3rd-year-india" element={<SEOGuidePage slug="/guides/internship-resume-format-2nd-3rd-year-india" />} />
+            <Route path="/guides/salary-negotiation-email-templates-india-ctc" element={<SEOGuidePage slug="/guides/salary-negotiation-email-templates-india-ctc" />} />
+            <Route path="/guides/ats-resume-checklist-mba-freshers-india" element={<SEOGuidePage slug="/guides/ats-resume-checklist-mba-freshers-india" />} />
 
             {/* Backward-Compatible Public Aliases (Also crawlable & accessible without login) */}
             <Route path="/ats-resume-checker" element={<ResumeAnalyzerSEO />} />

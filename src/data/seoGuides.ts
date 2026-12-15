@@ -1289,6 +1289,336 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
       }
     ],
     relatedSlugs: ['/data-analyst-resume-checker', '/guides/career-gap-resume-explanation-india-2026', '/career-advisor']
+  },
+  {
+    slug: '/guides/off-campus-placement-roadmap-tier-3-india',
+    shortName: 'Tier-3 Off-Campus Roadmap',
+    category: 'Campus & Outreach',
+    title: 'Off-Campus Placement Roadmap for Tier-3 College Students in India (2026) — AI HireFlow',
+    metaDescription: 'Practical 2026 off-campus placement playbook for Tier-2 and Tier-3 B.Tech/MCA/BCA students in India: ATS-clean resume, proof-of-work projects, cold referrals & interview prep.',
+    h1: 'Off-Campus Placement Roadmap for Tier-3 College Students in India (2026 Playbook)',
+    lead: 'When top product companies do not visit your college campus, your resume, deployed projects, and direct outreach replace your college brand name. Here is a step-by-step off-campus strategy that actually generates interview callbacks in 2026.',
+    readTime: '8 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Campus Placement Prep', url: 'https://www.aihireflow.in/campus-placement-prep' },
+      { label: 'Recruiter Cold Email & Referral Templates (India)', url: 'https://www.aihireflow.in/guides/cold-email-recruiter-templates-india' }
+    ],
+    primaryCta: { label: 'Audit My Off-Campus Resume Free', to: '/analyzer' },
+    secondaryCta: { label: 'Start Campus & Tech Prep', to: '/campus' },
+    sections: [
+      {
+        heading: '1. Why Cold Portal Applications Alone Fail for Tier-3 Graduates',
+        paragraphs: [
+          'Applying to 200 LinkedIn Easy Apply listings with a generic Canva resume almost always results in silence. Without an IIT/NIT tag to trigger instant shortlist bias, off-campus candidates must pass two strict gates: ATS keyword relevance (Core Technical & Skill Match 40%) and verifiable engineering proof.',
+          'The winning off-campus system combines three weekly habits: a clean 1-page ATS resume tailored per role track, 2 deployed full-stack or data projects with live URLs, and targeted peer-referral outreach to engineers at Series A–C startups and GCCs.'
+        ],
+        bullets: [
+          'Pick 1 primary role track (Frontend, Backend, Full-Stack, or Data Analyst) instead of mixing Android, ML, Web, and Blockchain on one unfocused resume.',
+          'Build 2 real deployed projects with authentication, database queries, and measurable benchmarks — avoid unhosted CRUD tutorial clones.',
+          'Apply via direct company career pages (Wellfound, Greenhouse, Lever, Naukri) within 48 hours of job posting, paired with 1 polite 4-line referral DM.'
+        ]
+      },
+      {
+        heading: '2. Turning a Tier-3 Profile Into a Shortlist-Ready Resume',
+        paragraphs: [
+          'Replace college-centric fluff with engineering proof that looks identical to a top-tier candidate:'
+        ],
+        example: {
+          label: 'Generic Tier-3 Entry vs. Proof-of-Work Off-Campus Entry',
+          before: 'Completed B.Tech in CSE. Good knowledge of Java, Python, HTML, CSS, and SQL. Built e-commerce website as final project.',
+          after: 'Full-Stack E-Commerce Engine (Next.js, TypeScript, Node.js, PostgreSQL, Razorpay Test API): Implemented JWT auth, Redis product caching, and webhook order verification; benchmarked at 320 req/sec on a single container.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can a Tier-3 college student get a product-based off-campus job as a fresher?',
+        a: 'Yes. Startups (Seed to Series C) and many mid-size product companies shortlist heavily on GitHub proof-of-work, live demos, clean single-column resumes, and DSA/machine-coding performance rather than college tier.'
+      },
+      {
+        q: 'How many applications and referrals should I send each week?',
+        a: 'Focus on 15–20 high-fit roles per week where your resume scores 75+ against the JD, paired with 10–15 concise referral or hiring-manager messages — quality beats spamming 300 unmatched roles.'
+      }
+    ],
+    relatedSlugs: ['/guides/final-year-btech-project-resume-examples', '/guides/cold-email-recruiter-templates-india', '/campus-placement-prep']
+  },
+  {
+    slug: '/guides/google-docs-vs-word-ats-resume-format',
+    shortName: 'Google Docs vs Word ATS PDF',
+    category: 'Resume Guide',
+    title: 'Google Docs vs Microsoft Word for ATS Resumes (2026 PDF Parsing Test) — AI HireFlow',
+    metaDescription: 'Does Google Docs export an ATS-friendly PDF in 2026, or is Microsoft Word better? Compare text extraction, tables, fonts, and single-column parsing across portals.',
+    h1: 'Google Docs vs Microsoft Word for ATS Resumes: Which Exports Cleaner PDFs in 2026?',
+    lead: 'Both Google Docs and Microsoft Word can produce clean, ATS-readable resumes — or completely break parsing depending on how you structure columns, tables, and headers. Here is an honest comparison so you export a reliable file every time.',
+    readTime: '6 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Single-Column Resume Editor', url: 'https://www.aihireflow.in/resume-editor' },
+      { label: 'Is a Canva Resume ATS Friendly?', url: 'https://www.aihireflow.in/guides/canva-resume-ats-friendly-india' }
+    ],
+    primaryCta: { label: 'Check My Exported PDF Free', to: '/analyzer' },
+    secondaryCta: { label: 'Export Clean Vector PDF in Editor', to: '/editor' },
+    sections: [
+      {
+        heading: '1. Google Docs PDF Export: Strengths & Hidden Traps',
+        paragraphs: [
+          'Google Docs is free, fast, and exports crisp text-selectable PDFs when you use a single-column document without invisible layout tables. However, many popular Google Docs resume templates (like "Swiss" or "Coral") secretly use 2-column borderless tables to align dates and sections — which can scramble reading order in older ATS parsers.',
+          'To keep a Google Docs resume ATS-safe, avoid multi-column templates, use standard right-aligned tab stops for dates instead of tables, and keep contact info in the main body rather than the page header.'
+        ],
+        bullets: [
+          'Best Google Docs Fonts for ATS: Arial, Roboto, Georgia, Calibri-compatible Carlito, or Lato at 10–11pt.',
+          'Always use File → Download → PDF Document (.pdf) — never "Print to PDF" with image rasterization.',
+          'Avoid placing your name or phone number inside the Google Docs Header area.'
+        ]
+      },
+      {
+        heading: '2. Microsoft Word (.docx & PDF): When to Choose Each',
+        paragraphs: [
+          'Microsoft Word remains the safest option when a legacy enterprise portal explicitly requests a .docx upload. Word’s native Save as PDF preserves clean logical reading order as long as you avoid floating Text Boxes, SmartArt, and multi-column section breaks.'
+        ],
+        example: {
+          label: 'Table-Based Header Trap vs. Clean Tab-Stop Layout',
+          before: '[2-Column Invisible Table] Left Cell: Software Engineer | Right Cell: Jun 2024 – Present (extracts on broken separate lines).',
+          after: 'Software Engineer, Acme Tech (Tab Stop →) Jun 2024 – Present — extracts cleanly on one single logical line in both Google Docs and Word.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Is Google Docs PDF export ATS friendly in 2026?',
+        a: 'Yes, provided you use a strictly single-column layout without borderless layout tables, floating text boxes, or header-embedded contact details.'
+      },
+      {
+        q: 'When should I upload a .docx instead of a .pdf?',
+        a: 'Upload a clean single-column PDF by default; switch to .docx only when a specific job application form explicitly states "Word (.docx) preferred".'
+      }
+    ],
+    relatedSlugs: ['/guides/canva-resume-ats-friendly-india', '/guides/overleaf-latex-resume-ats-friendly-india', '/resume-editor']
+  },
+  {
+    slug: '/guides/resume-summary-examples-freshers-india',
+    shortName: 'Fresher Resume Summary Examples',
+    category: 'Resume Guide',
+    title: 'ATS Resume Summary vs Career Objective for Freshers (India 2026 Examples) — AI HireFlow',
+    metaDescription: 'Stop using outdated "Career Objective" lines on fresher resumes. Copy 2026 ATS-friendly 2-line resume summary examples for B.Tech CSE, Data Analyst, MBA & BCA freshers in India.',
+    h1: 'Resume Summary vs Career Objective for Freshers in India (2026 ATS Examples)',
+    lead: 'Generic career objectives like "To work in a challenging environment where I can utilize my skills for organizational growth" waste the most valuable 3 lines on your resume. Replace them with a crisp 2-line skills-and-proof summary tailored to your target role.',
+    readTime: '6 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Fresher Resume Audit', url: 'https://www.aihireflow.in/ats-resume-checker-freshers' },
+      { label: 'Fresher Resume Format India 2026', url: 'https://www.aihireflow.in/guides/fresher-resume-format-india-2026' }
+    ],
+    primaryCta: { label: 'Score My Fresher Resume Free', to: '/analyzer' },
+    secondaryCta: { label: 'Polish My Summary in Resume Editor', to: '/editor' },
+    sections: [
+      {
+        heading: '1. Why Recruiters Skip Traditional "Career Objectives"',
+        paragraphs: [
+          'A Career Objective talks about what YOU want from the company ("seeking growth and learning opportunities"). A Professional Summary talks about what YOU bring to the team in concrete keywords: your degree, your core technical stack, and 1 verifiable project or internship result.',
+          'Because ATS search previews and Naukri recruiters scan the top 50 words of your resume first, packing your real stack keywords naturally into a 2-line summary boosts both Core Technical & Skill Match (40%) and human recruiter interest.'
+        ],
+        bullets: [
+          'Software Engineer Fresher Formula: [Degree + Grad Year] specializing in [3–4 Core Technologies]; built [1 Flagship Project with Metric/Scale] and solved [DSA/Internship Proof].',
+          'Data Analyst Fresher Formula: [Degree] skilled in SQL, Python (Pandas), Excel, and Power BI; analyzed [Dataset/Business Domain] to uncover [Specific Insight].',
+          'MBA Fresher Formula: MBA ([Specialization]) graduate with internship experience in [Domain]; delivered [Quantified Campaign/Financial/Ops Outcome].'
+        ]
+      },
+      {
+        heading: '2. Before & After: Career Objective → High-Impact Fresher Summary',
+        paragraphs: [
+          'Compare how a hiring manager reads an outdated objective versus a crisp 2-line summary:'
+        ],
+        example: {
+          label: 'Outdated Objective vs. 2026 ATS Fresher Summary',
+          before: 'Career Objective: Hardworking B.Tech student looking for an entry-level position in a reputed organization to enhance my skills and contribute to company success.',
+          after: 'B.Tech CSE (2026) graduate specializing in React, TypeScript, Node.js, and PostgreSQL. Built a deployed campus placement portal used by 400+ students and completed a 3-month backend internship optimizing REST APIs.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Should freshers include a summary at all on a 1-page resume?',
+        a: 'Include a tight 2-line summary only if it adds role-specific keywords and concrete proof. If your Education, Skills, and Projects already fill a full page cleanly, keeping the summary to 2 concise lines (or omitting filler) is best.'
+      },
+      {
+        q: 'How long should a fresher resume summary be?',
+        a: 'Strictly 2 to 3 lines (30–45 words). Never write a 6-line paragraph full of soft-skill clichés like "team player" or "fast learner".'
+      }
+    ],
+    relatedSlugs: ['/guides/final-year-btech-project-resume-examples', '/guides/fresher-resume-format-india-2026', '/ats-resume-checker-freshers']
+  },
+  {
+    slug: '/guides/internship-resume-format-2nd-3rd-year-india',
+    shortName: '2nd/3rd Year Internship Resume',
+    category: 'Campus & Outreach',
+    title: 'Internship Resume Format for 2nd & 3rd Year B.Tech Students (India 2026) — AI HireFlow',
+    metaDescription: 'Applying for summer internships in 2nd or 3rd year with zero work experience? Use this 1-page ATS internship resume structure for Internshala, LinkedIn & tech startups.',
+    h1: 'Internship Resume Format for 2nd & 3rd Year College Students in India (No Prior Experience)',
+    lead: 'Landing your first summer or remote tech internship in 2nd or 3rd year is the highest-leverage step before final placements. Here is how to build a sharp 1-page resume even when you have zero prior work experience.',
+    readTime: '6 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Single-Column Resume Builder', url: 'https://www.aihireflow.in/resume-editor' },
+      { label: 'B.Tech Project Resume Examples', url: 'https://www.aihireflow.in/guides/final-year-btech-project-resume-examples' }
+    ],
+    primaryCta: { label: 'Check My Internship Resume Free', to: '/analyzer' },
+    secondaryCta: { label: 'Build 1-Page Internship PDF', to: '/editor' },
+    sections: [
+      {
+        heading: '1. The Ideal 1-Page Section Order for 2nd & 3rd Year Students',
+        paragraphs: [
+          'When hiring interns, startup CTOs and campus recruiters do not expect 2 years of job history — they look for curiosity, clean code, and evidence that you can ship working software with minimal hand-holding.',
+          'Order your 1-page single-column resume so your strongest technical proof sits right at the top: Header (with clickable GitHub + Portfolio) → Education (Degree, Expected Graduation Year, CGPA) → Technical Skills → 2–3 Deployed Projects → Hackathons / Open Source / Coding Profiles.'
+        ],
+        bullets: [
+          'Include Expected Graduation Month & Year (e.g., "B.Tech Computer Science · Expected May 2028") so recruiters know your internship eligibility window.',
+          'Replace "10th & 12th marks table" with 1 compact line under Education — save space for Projects and GitHub links.',
+          'Highlight hackathon builds, GSoC/open-source PRs, or active technical club projects with concrete deliverables.'
+        ]
+      },
+      {
+        heading: '2. Upgrading a Classroom Assignment Into an Internship-Ready Project Bullet',
+        paragraphs: [
+          'Even a 2nd-year DBMS or web project stands out when you document the technical implementation cleanly:'
+        ],
+        example: {
+          label: 'Classroom Assignment vs. Internship-Ready Bullet',
+          before: 'Made a Library Management System in 4th semester DBMS lab using MySQL and PHP.',
+          after: 'Library Catalog & Issue Tracker (Node.js, Express, MySQL, React): Designed normalized 3NF schema with indexed ISBN/member search and automated overdue fine calculation; deployed live demo with 12 Jest API tests.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can 2nd-year students apply for software internships on Internshala and LinkedIn?',
+        a: 'Yes. Early-stage startups and remote product teams routinely hire 2nd and 3rd-year interns who have 2 working deployed projects and clean GitHub repositories.'
+      },
+      {
+        q: 'Should I put my LeetCode or Codeforces rating on an internship resume?',
+        a: 'Yes — include a concise Achievements line if you have a verifiable milestone (e.g., 300+ DSA problems solved, Knight/Specialist rating, or Top 5 finish in a college/national hackathon).'
+      }
+    ],
+    relatedSlugs: ['/guides/final-year-btech-project-resume-examples', '/guides/resume-summary-examples-freshers-india', '/guides/off-campus-placement-roadmap-tier-3-india']
+  },
+  {
+    slug: '/guides/salary-negotiation-email-templates-india-ctc',
+    shortName: 'India CTC Salary Negotiation',
+    category: 'Interview Guide',
+    title: 'Salary Negotiation Email Templates for India (Fixed vs Variable CTC 2026) — AI HireFlow',
+    metaDescription: 'Polite, professional salary negotiation email templates tailored for Indian CTC structures (Fixed Base, Variable Bonus, Joining Bonus, ESOPs & competing offers).',
+    h1: 'Salary Negotiation Email Templates in India: Negotiating Fixed CTC, Joining Bonus & Counter-Offers',
+    lead: 'In India, a "₹18 LPA CTC" offer can mean ₹11 LPA fixed in-hand or ₹16 LPA fixed depending on variable pay, ESOP vesting, and joining bonuses. Here is how to evaluate your real fixed compensation and send a calm, professional counter-offer email.',
+    readTime: '7 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Outreach Hub', url: 'https://www.aihireflow.in/outreach-hub' },
+      { label: 'AI HireFlow Interview Prep Lab', url: 'https://www.aihireflow.in/interview-lab' }
+    ],
+    primaryCta: { label: 'Ask AI Career Advisor About Your Offer', to: '/dashboard' },
+    secondaryCta: { label: 'Track Competing Offers in Job Tracker', to: '/jobs' },
+    sections: [
+      {
+        heading: '1. Always Audit the Fixed vs. Variable CTC Split Before Saying Yes',
+        paragraphs: [
+          'Before negotiating, ask HR for the complete CTC breakup sheet. Separate guaranteed Fixed Base Salary from performance-linked Variable Bonus (often 10–20%), 4-year vested ESOPs/RSUs, retention bonuses with clawback clauses, and employer PF/Gratuity.',
+          'Negotiate politely around Fixed Base first; if the hiring band is genuinely capped on fixed pay, ask for a one-time Joining Bonus (to offset lost annual bonus or notice buyout) or an early 6-month compensation review.'
+        ],
+        bullets: [
+          'Never negotiate aggressively over phone calls — review the written breakup for 24 hours and respond via a concise, appreciative email.',
+          'Anchor your request on 3 objective inputs: interview performance, role scope/skills, and verified market range or a real competing written offer.',
+          'Keep your tone collaborative ("Excited to join the team — would love to see if we can align closer to ₹X LPA fixed").'
+        ]
+      },
+      {
+        heading: '2. Ready-to-Use Counter-Offer Email Template (India CTC)',
+        paragraphs: [
+          'Use this respectful structure when negotiating fixed base or a joining bonus:'
+        ],
+        example: {
+          label: 'Weak Verbal Pushback vs. Professional Written Counter-Offer',
+          before: 'The CTC is too low compared to my expectations, please increase it to 20 LPA otherwise I cannot join.',
+          after: 'Hi [HR Name], thank you for sharing the offer for [Role] — I really enjoyed speaking with the engineering team and am excited about the role. After reviewing the CTC breakup, given my experience in [2 Key Skills] and current market benchmarks (and competing stage at ₹X LPA fixed), would there be flexibility to revise the fixed component to ₹[Target] LPA or include a joining bonus? Looking forward to finalizing this together.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Will a company revoke my offer in India if I politely negotiate salary?',
+        a: 'Reputable tech companies and MNCs expect candidates to ask clarifying questions about the CTC breakup and politely discuss fixed base once. Offers are only risked if negotiations become rude, dishonest about fake counter-offers, or repeatedly reopened after agreeing.'
+      },
+      {
+        q: 'Can freshers negotiate campus placement offers?',
+        a: 'Standard on-campus mass packages are usually fixed by college placement policy, but off-campus startup offers and lateral switches (1+ YOE) almost always have a 10–20% negotiation band.'
+      }
+    ],
+    relatedSlugs: ['/guides/90-day-notice-period-resume-india', '/guides/service-to-product-company-resume-india', '/outreach-hub']
+  },
+  {
+    slug: '/guides/ats-resume-checklist-mba-freshers-india',
+    shortName: 'MBA Fresher ATS Resume Guide',
+    category: 'Resume Guide',
+    title: 'MBA Fresher ATS Resume Checklist in India (Finance, Marketing, Consulting 2026) — AI HireFlow',
+    metaDescription: 'ATS resume checklist and bullet examples for MBA freshers in India (Finance, Marketing, Consulting, Product & Operations). Quantify summer internships, live projects & case competitions.',
+    h1: 'MBA Fresher ATS Resume Checklist in India (Finance, Marketing, Consulting & Operations)',
+    lead: 'Whether you are preparing for IIM/B-School campus placements or off-campus Management Trainee and Analyst roles, MBA resumes are judged on crisp business metrics, structured leadership proof, and clean 1-page ATS readability.',
+    readTime: '7 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Product Manager & APM Resume Review', url: 'https://www.aihireflow.in/product-manager-resume-checker' },
+      { label: 'AI HireFlow Resume Analyzer', url: 'https://www.aihireflow.in/resume-analyzer' }
+    ],
+    primaryCta: { label: 'Audit My MBA Resume Free', to: '/analyzer' },
+    secondaryCta: { label: 'Practice Consulting & HR Mock Interviews', to: '/interview' },
+    sections: [
+      {
+        heading: '1. What Recruiters & ATS Filters Scan on MBA Fresher Resumes',
+        paragraphs: [
+          'Consulting, FMCG, BFSI, and SaaS recruiters scan MBA resumes for structured business thinking: revenue/cost impact, market sizing, financial modeling, funnel conversion, and cross-functional leadership.',
+          'Keep your resume strictly 1 page, single-column (avoid dense 3-column academic tables that break ATS text extraction), and lead every bullet with a sharp action verb + measurable business scope.'
+        ],
+        bullets: [
+          'Finance Track Keywords: DCF Valuation, Financial Modeling, Ratio Analysis, Excel (VBA/Macros), Bloomberg/Capital IQ, Credit Risk, M&A Due Diligence.',
+          'Marketing & Growth Track Keywords: GTM Strategy, CAC/LTV, Performance Marketing, Market Research, Brand Positioning, Funnel Conversion, CRM/SQL.',
+          'Consulting & Ops Track Keywords: Supply Chain Optimization, Root-Cause Analysis, SOP Design, Stakeholder Management, Power BI/Tableau, Process Bottlenecks.'
+        ]
+      },
+      {
+        heading: '2. Turning an MBA Summer Internship Into Quantified Business Impact',
+        paragraphs: [
+          'Replace generic internship descriptions with concrete commercial metrics:'
+        ],
+        example: {
+          label: 'MBA Summer Internship Bullet Upgrade',
+          before: 'Did summer internship in marketing team, conducted customer surveys, and presented suggestions to regional manager.',
+          after: 'Marketing Intern (FMCG): Surveyed 240+ retail distributors across 3 Tier-2 cities and redesigned point-of-sale display bundling, driving an 18% lift in pilot-store sell-through over 6 weeks.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Should MBA freshers use the college master CV table format for off-campus portals?',
+        a: 'No. Many B-school placement templates use tightly packed multi-column tables designed for printed campus dossiers, which often scramble inside Workday, Greenhouse, and Naukri parsers. Maintain a clean single-column ATS version for off-campus applications.'
+      },
+      {
+        q: 'How does AI HireFlow score MBA resumes?',
+        a: 'AI HireFlow evaluates your MBA resume against any target JD using our transparent 4-pillar rubric: Core Technical & Skill Match (40%), Measurable Impact & Hard Metrics (25%), Role & Domain Relevance (20%), and Structure & ATS Parsability (15%).'
+      }
+    ],
+    relatedSlugs: ['/product-manager-resume-checker', '/data-analyst-resume-checker', '/guides/resume-summary-examples-freshers-india']
   }
 ];
 

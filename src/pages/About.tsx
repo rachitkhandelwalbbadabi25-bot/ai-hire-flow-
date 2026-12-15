@@ -31,7 +31,7 @@ export default function About() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--hf-bg)] text-[var(--hf-text)]">
+    <div className="min-h-screen bg-transparent text-[var(--hf-text)]">
       <SEOHead
         title="About AI HireFlow — Founder, Scoring Rubric & Editorial Standards"
         description="Meet Rachit Khandelwal, founder of AI HireFlow. Learn why we built a transparent ATS resume checker & career suite for Indian and global job seekers."

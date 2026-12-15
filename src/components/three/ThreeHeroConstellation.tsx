@@ -63,24 +63,24 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     const isDark = theme === 'dark';
     const m = materialsRef.current;
     if (m.coreMat) {
-      m.coreMat.color.set(isDark ? '#e4e4e7' : '#27272a');
-      m.coreMat.opacity = isDark ? 0.16 : 0.12;
+      m.coreMat.color.set(isDark ? '#e4e4e7' : '#18181b');
+      m.coreMat.opacity = isDark ? 0.22 : 0.19;
     }
     if (m.innerMat) {
       m.innerMat.color.set(isDark ? '#34d399' : '#059669');
-      m.innerMat.opacity = isDark ? 0.16 : 0.11;
+      m.innerMat.opacity = isDark ? 0.26 : 0.22;
     }
     if (m.ring1Mat) {
-      m.ring1Mat.color.set(isDark ? '#a1a1aa' : '#52525b');
-      m.ring1Mat.opacity = isDark ? 0.16 : 0.11;
+      m.ring1Mat.color.set(isDark ? '#a1a1aa' : '#3f3f46');
+      m.ring1Mat.opacity = isDark ? 0.22 : 0.17;
     }
     if (m.ring2Mat) {
       m.ring2Mat.color.set(isDark ? '#34d399' : '#059669');
-      m.ring2Mat.opacity = isDark ? 0.14 : 0.1;
+      m.ring2Mat.opacity = isDark ? 0.22 : 0.19;
     }
     if (m.nodeUniforms) {
-      m.nodeUniforms.uColor.value.set(isDark ? '#fafafa' : '#18181b');
-      m.nodeUniforms.uOpacity.value = isDark ? 0.72 : 0.55;
+      m.nodeUniforms.uColor.value.set(isDark ? '#fafafa' : '#111113');
+      m.nodeUniforms.uOpacity.value = isDark ? 0.88 : 0.72;
     }
   }, [theme]);
 
@@ -205,10 +205,25 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
 
     materialsRef.current = { coreMat, innerMat, ring1Mat, ring2Mat, nodeUniforms };
 
-    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, spinVelY: 0, spinVelX: 0, spinAngleY: 0, spinAngleX: 0 };
+    let pulseEnergy = 0;
+
     const handleMouseMove = (e: MouseEvent) => {
-      pointer.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-      pointer.targetY = -(e.clientY / window.innerHeight - 0.5) * 2;
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = -(e.clientY / window.innerHeight - 0.5) * 2;
+      const dx = nx - pointer.targetX;
+      const dy = ny - pointer.targetY;
+      // Flicking the cursor imparts playful angular momentum to the 3D crystal core
+      pointer.spinVelY = Math.max(-0.18, Math.min(0.18, pointer.spinVelY + dx * 0.24));
+      pointer.spinVelX = Math.max(-0.14, Math.min(0.14, pointer.spinVelX - dy * 0.18));
+      pointer.targetX = nx;
+      pointer.targetY = ny;
+    };
+
+    const handlePointerDown = () => {
+      // Clicking anywhere triggers a harmonic crystal pulse & spin boost
+      pulseEnergy = Math.min(1.4, pulseEnergy + 0.95);
+      pointer.spinVelY += 0.085;
     };
 
     const handleResize = () => {
@@ -220,6 +235,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
     window.addEventListener('resize', handleResize);
 
     let rafId = 0;
@@ -247,20 +263,32 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
       const t = clock.getElapsedTime();
       nodeUniforms.uTime.value = t;
 
-      pointer.x += (pointer.targetX - pointer.x) * 0.05;
-      pointer.y += (pointer.targetY - pointer.y) * 0.05;
+      pointer.x += (pointer.targetX - pointer.x) * 0.06;
+      pointer.y += (pointer.targetY - pointer.y) * 0.06;
+      pointer.spinAngleY += pointer.spinVelY;
+      pointer.spinAngleX += pointer.spinVelX;
+      pointer.spinVelY *= 0.94;
+      pointer.spinVelX *= 0.94;
+      pulseEnergy *= 0.92;
 
-      rootGroup.rotation.y = pointer.x * 0.25 + t * 0.06;
-      rootGroup.rotation.x = pointer.y * 0.16;
+      const pulseScale = 1 + pulseEnergy * 0.16;
+      rootGroup.rotation.y = pointer.x * 0.3 + pointer.spinAngleY + t * 0.07;
+      rootGroup.rotation.x = pointer.y * 0.2 + pointer.spinAngleX;
 
-      coreMesh.rotation.y = t * 0.13;
+      coreMesh.rotation.y = t * 0.14 + pointer.spinAngleY * 0.5;
       coreMesh.rotation.x = Math.sin(t * 0.2) * 0.16;
+      coreMesh.scale.setScalar(1 + pulseEnergy * 0.08);
 
-      innerMesh.rotation.y = -t * 0.2;
-      innerMesh.rotation.z = t * 0.14;
+      innerMesh.rotation.y = -t * 0.24 - pointer.spinAngleY * 1.2;
+      innerMesh.rotation.z = t * 0.16;
+      innerMesh.scale.setScalar(pulseScale);
 
-      ring1.rotation.z = t * 0.11;
-      ring2.rotation.y = -t * 0.09;
+      ring1.rotation.z = t * 0.12 + pointer.spinAngleY * 0.8;
+      ring1.scale.setScalar(1 + pulseEnergy * 0.11);
+      ring2.rotation.y = -t * 0.1 - pointer.spinAngleX * 0.9;
+      ring2.scale.setScalar(1 + pulseEnergy * 0.14);
+
+      nodesPoints.scale.setScalar(1 + pulseEnergy * 0.18);
 
       renderer.render(scene, camera);
 
@@ -286,6 +314,7 @@ export default function ThreeHeroConstellation({ className = '' }: ThreeHeroCons
       if (rafId) cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibility);
 

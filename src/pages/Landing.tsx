@@ -302,7 +302,7 @@ export default function Landing() {
   ];
 
   return (
-    <div className="flex flex-col bg-[var(--hf-bg)] text-[var(--hf-text)] selection:bg-[var(--hf-cta)] selection:text-white min-h-screen">
+    <div className="flex flex-col bg-transparent text-[var(--hf-text)] selection:bg-[var(--hf-cta)] selection:text-white min-h-screen">
       <SEOHead
         title="AI HireFlow — Free ATS Resume Checker, Job Finder & Interview Prep"
         description="Free ATS resume checker, single-column resume builder, semantic AI job finder, Kanban tracker, and mock interview simulator. Start with 150 free daily AI credits."

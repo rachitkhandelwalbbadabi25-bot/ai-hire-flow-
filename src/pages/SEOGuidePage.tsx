@@ -100,7 +100,7 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
   const related = guide.relatedSlugs.map((s) => SEO_GUIDE_BY_SLUG[s]).filter(Boolean);
 
   return (
-    <div className="flex flex-col bg-[var(--hf-bg)] text-[var(--hf-text)] min-h-screen">
+    <div className="flex flex-col bg-transparent text-[var(--hf-text)] min-h-screen">
       <SEOHead
         title={guide.title}
         description={guide.metaDescription}

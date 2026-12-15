@@ -64,7 +64,7 @@ export default function Pricing() {
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--hf-bg)] text-[var(--hf-text)]">
+    <div className="min-h-screen bg-transparent text-[var(--hf-text)]">
       <SEOHead
         title="Pricing (₹0 Free, ₹299 Pro, ₹599 Premium) — AI HireFlow ATS Resume Checker"
         description="Simple, transparent INR pricing for AI HireFlow. Start free with 150 daily renewing AI credits, or upgrade to Pro (₹299/mo) or Premium (₹599/mo) via Razorpay."

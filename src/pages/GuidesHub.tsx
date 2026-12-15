@@ -73,7 +73,7 @@ export default function GuidesHub() {
   };
 
   return (
-    <div className="flex flex-col bg-[var(--hf-bg)] text-[var(--hf-text)] min-h-screen">
+    <div className="flex flex-col bg-transparent text-[var(--hf-text)] min-h-screen">
       <SEOHead
         title="ATS Resume, Campus Placement & Interview Guides — AI HireFlow"
         description="Free ATS resume checklists, Google XYZ bullet examples, STAR interview frameworks, fresher campus placement prep, and cold outreach guides by AI HireFlow."

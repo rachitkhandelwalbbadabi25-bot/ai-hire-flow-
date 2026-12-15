@@ -456,7 +456,7 @@ export default function CreditsPage() {
   }, [transactions]);
 
   return (
-    <div className="min-h-screen bg-[var(--hf-bg)] text-[var(--hf-text)] pt-20 sm:pt-24 pb-24 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-transparent text-[var(--hf-text)] pt-20 sm:pt-24 pb-24 px-4 sm:px-6 lg:px-8">
       {/* Page Header */}
       <div className="max-w-7xl mx-auto mb-8 space-y-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-5">

@@ -40,6 +40,10 @@ export const PUBLIC_SEO_ROUTES = [
   '/guides/star-method-interview-guide',
   '/guides/fresher-resume-format-india-2026',
   '/guides/cold-email-recruiter-templates-india',
+  '/guides/canva-resume-ats-friendly-india',
+  '/guides/90-day-notice-period-resume-india',
+  '/guides/service-to-product-company-resume-india',
+  '/guides/naukri-ats-resume-score-optimization',
   '/ats-resume-checker',
   '/resume-builder',
   '/ai-interview-preparation',
@@ -191,6 +195,10 @@ export default function Layout({ user, children }: LayoutProps) {
               <Link to="/product-manager-resume-checker" className="hover:text-[var(--hf-cta)] transition-colors">PM Resume Checker</Link>
               <Link to="/tcs-infosys-wipro-placement-prep" className="hover:text-[var(--hf-cta)] transition-colors">TCS/Infosys/Wipro Prep</Link>
               <Link to="/guides/fresher-resume-format-india-2026" className="hover:text-[var(--hf-cta)] transition-colors">Fresher Resume Format 2026</Link>
+              <Link to="/guides/canva-resume-ats-friendly-india" className="hover:text-[var(--hf-cta)] transition-colors">Is Canva Resume ATS Friendly?</Link>
+              <Link to="/guides/90-day-notice-period-resume-india" className="hover:text-[var(--hf-cta)] transition-colors">90-Day Notice Period Guide</Link>
+              <Link to="/guides/service-to-product-company-resume-india" className="hover:text-[var(--hf-cta)] transition-colors">Service to Product Switch</Link>
+              <Link to="/guides/naukri-ats-resume-score-optimization" className="hover:text-[var(--hf-cta)] transition-colors">Naukri ATS &amp; Headline Guide</Link>
               <Link to="/guides/cold-email-recruiter-templates-india" className="hover:text-[var(--hf-cta)] transition-colors">Recruiter Cold Emails</Link>
               <Link to="/ai-hireflow-vs-jobscan-resume-worded" className="hover:text-[var(--hf-cta)] transition-colors">vs Jobscan &amp; Resume Worded</Link>
             </div>

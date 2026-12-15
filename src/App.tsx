@@ -160,6 +160,10 @@ function AppRoutes() {
             <Route path="/guides/star-method-interview-guide" element={<SEOGuidePage slug="/guides/star-method-interview-guide" />} />
             <Route path="/guides/fresher-resume-format-india-2026" element={<SEOGuidePage slug="/guides/fresher-resume-format-india-2026" />} />
             <Route path="/guides/cold-email-recruiter-templates-india" element={<SEOGuidePage slug="/guides/cold-email-recruiter-templates-india" />} />
+            <Route path="/guides/canva-resume-ats-friendly-india" element={<SEOGuidePage slug="/guides/canva-resume-ats-friendly-india" />} />
+            <Route path="/guides/90-day-notice-period-resume-india" element={<SEOGuidePage slug="/guides/90-day-notice-period-resume-india" />} />
+            <Route path="/guides/service-to-product-company-resume-india" element={<SEOGuidePage slug="/guides/service-to-product-company-resume-india" />} />
+            <Route path="/guides/naukri-ats-resume-score-optimization" element={<SEOGuidePage slug="/guides/naukri-ats-resume-score-optimization" />} />
 
             {/* Backward-Compatible Public Aliases (Also crawlable & accessible without login) */}
             <Route path="/ats-resume-checker" element={<ResumeAnalyzerSEO />} />

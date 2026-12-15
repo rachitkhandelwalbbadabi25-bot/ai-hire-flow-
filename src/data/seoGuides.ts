@@ -825,6 +825,251 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
       }
     ],
     relatedSlugs: ['/resume-vs-job-description-matcher', '/guides/how-to-beat-ats-2026', '/ats-resume-checker-freshers']
+  },
+  {
+    slug: '/guides/canva-resume-ats-friendly-india',
+    shortName: 'Is Canva Resume ATS Friendly?',
+    category: 'Resume Guide',
+    title: 'Is a Canva Resume ATS Friendly in India (2026)? Fix Parsing Errors — AI HireFlow',
+    metaDescription: 'Why multi-column Canva resumes scramble text on Naukri, Darwinbox, Workday, and Greenhouse in India — plus a 5-second copy-paste test and free single-column ATS converter.',
+    h1: 'Is a Canva Resume ATS Friendly in India? Why Two-Column Templates Fail & How to Fix Them',
+    lead: 'Canva resumes look visually polished to human eyes, but most two-column sidebar templates break text extraction on Indian and global recruiting portals like Naukri RMS, Darwinbox, Workday, and Greenhouse. Here is how to test your Canva PDF in 5 seconds and convert it into a clean single-column ATS resume.',
+    readTime: '7 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'Greenhouse — Resume Formatting & Parsing Tips', url: 'https://www.greenhouse.com/blog/ats-resume-tips' },
+      { label: 'AI HireFlow Single-Column ATS Resume Editor', url: 'https://www.aihireflow.in/resume-editor' }
+    ],
+    primaryCta: { label: 'Check My Canva PDF for ATS Issues Free', to: '/analyzer' },
+    secondaryCta: { label: 'Rebuild in Single-Column ATS Editor', to: '/editor' },
+    sections: [
+      {
+        heading: '1. Why Multi-Column Canva Resumes Break on Naukri, Darwinbox & Workday',
+        paragraphs: [
+          'Recruiting portals used across Indian IT companies, startups, and MNCs extract raw character streams from your PDF left-to-right, line-by-line. Canva builds layouts using independent floating text boxes, vector icons, and two-column sidebars rather than a semantic document flow.',
+          'When an ATS parser reads a two-column Canva resume, it frequently merges a line from your left sidebar (like "Skills: Python") directly into a line from your right column (like "B.Tech CSE — 2022–2026"), scrambling job titles, dates, and skill keywords so recruiters cannot find you in Boolean searches.'
+        ],
+        bullets: [
+          'Floating Text Boxes: Canva positions every block with absolute coordinates, which often extracts out of chronological order.',
+          'Skill Rating Bars & Stars: Graphic progress bars ("Java: 4/5 stars") are invisible to text parsers — your skill level disappears completely.',
+          'Icons Replacing Labels: Phone, email, and LinkedIn icons can extract as garbled Unicode symbols next to your contact details.',
+          'Flattened / Image-Heavy Exports: Exporting as "PDF Print" with flattened elements or embedded fonts can turn selectable text into unsearchable shapes.'
+        ]
+      },
+      {
+        heading: '2. The 5-Second Copy-Paste Test for Your Canva PDF',
+        paragraphs: [
+          'Before submitting any Canva resume on Naukri, LinkedIn Easy Apply, or a campus placement portal, run this instant diagnostic: open your exported PDF in Chrome or Adobe Reader, press Ctrl+A then Ctrl+C, and paste the entire text into Notepad or VS Code.',
+          'Read the pasted plain text from top to bottom. If your contact info disappears, your Skills list gets mixed inside your Experience bullets, or words lose spaces between them, enterprise parsers will scramble your resume the exact same way.'
+        ]
+      },
+      {
+        heading: '3. Single-Column Conversion: Before vs. After',
+        paragraphs: [
+          'Switching from a decorative Canva sidebar to a clean single-column hierarchy does not make your resume look boring — crisp typography, generous margins, and quantified XYZ bullets look far more senior to tech recruiters.'
+        ],
+        example: {
+          label: 'Canva Sidebar Entry vs. Single-Column ATS Format',
+          before: '[Left Sidebar Icon] Python ★★★★☆ | [Right Column] Built web project in college using React and database.',
+          after: 'Skills: Python, React, TypeScript, PostgreSQL, REST APIs | Project: Built a full-stack placement portal in React and PostgreSQL serving 420+ students with sub-180ms search filtering.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can I make a Canva resume ATS-friendly if I use a single-column template?',
+        a: 'A strictly single-column Canva template with no tables, no icons, no skill bars, and standard text boxes can sometimes parse acceptably — but you must still verify it with the Ctrl+A copy-paste test. Using a dedicated single-column ATS resume builder or Google Docs/Word is far safer.'
+      },
+      {
+        q: 'How can I check if my current Canva PDF is readable by ATS?',
+        a: 'Upload your PDF to the AI HireFlow Resume Analyzer (150 free daily credits). Our Structure & ATS Parsability (15%) check plus full 4-pillar audit immediately flags text extraction issues and missing keywords.'
+      }
+    ],
+    relatedSlugs: ['/guides/how-to-beat-ats-2026', '/guides/fresher-resume-format-india-2026', '/ats-resume-checker-freshers']
+  },
+  {
+    slug: '/guides/90-day-notice-period-resume-india',
+    shortName: '90-Day Notice Period Resume Guide',
+    category: 'Resume Guide',
+    title: 'How to Handle a 90-Day Notice Period on Your Resume & Naukri (India 2026) — AI HireFlow',
+    metaDescription: 'Stuck in a 90-day notice period at TCS, Infosys, Wipro, or Cognizant? Learn how to frame notice period negotiability, buyout options, and recruiter outreach in India.',
+    h1: '90-Day Notice Period in India: How to Frame Your Resume, Naukri Profile & Recruiter Outreach',
+    lead: 'In India’s lateral tech hiring market, thousands of qualified engineers with 2–8 years of experience get filtered out before round one because of a 90-day notice period. Here is how to present your availability honestly while maximizing recruiter callbacks.',
+    readTime: '7 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Recruiter Cold Email Templates (India)', url: 'https://www.aihireflow.in/guides/cold-email-recruiter-templates-india' },
+      { label: 'AI HireFlow Outreach Hub', url: 'https://www.aihireflow.in/outreach-hub' }
+    ],
+    primaryCta: { label: 'Audit My Lateral Switch Resume Free', to: '/analyzer' },
+    secondaryCta: { label: 'Draft Recruiter Outreach Messages', to: '/outreach' },
+    sections: [
+      {
+        heading: '1. Should You Mention a 90-Day Notice Period on Your Resume PDF?',
+        paragraphs: [
+          'Do not put "Notice Period: 90 Days" in bold at the top of your resume PDF. A resume’s job is to prove technical ownership and business impact so a hiring manager wants to interview you — notice period logistics belong in the screening call or Naukri profile field, unless you are already serving your notice period or are an immediate joiner.',
+          'If you are ALREADY serving your notice period (for example, 30 days left) or can join within 15–30 days via buyout/leave adjustment, putting "Serving Notice Period (Available in 30 Days)" cleanly in your header line significantly increases recruiter response rates.'
+        ],
+        bullets: [
+          'Active 90-day policy (not yet resigned): Keep notice period off the resume PDF; mention "Negotiable to 45–60 days / Buyout possible" only when asked on portal forms or screening calls.',
+          'Serving notice period: Add "Serving Notice — Last Working Day: [Month Date]" directly below your name and location.',
+          'Immediate joiner: Highlight "Immediate Joiner" cleanly in your Naukri resume headline and summary.'
+        ]
+      },
+      {
+        heading: '2. Why Strong Resume Metrics Overcome Notice Period Friction',
+        paragraphs: [
+          'Recruiters filter strictly on "Immediate to 30 days" only when a candidate looks interchangeable with 50 other applicants. When your resume demonstrates rare production depth — such as distributed system scale, latency reduction, cloud cost optimization, or owning end-to-end architecture — hiring managers routinely wait 60–90 days or approve notice buyouts.'
+        ],
+        example: {
+          label: 'Recruiter Screening Message (90-Day Negotiable Framing)',
+          before: 'Hi, I am interested in the SDE-2 role. I have a 90 day notice period so let me know if that is okay.',
+          after: 'Hi [Name] — I lead backend settlement APIs in Java/Spring Boot & Kafka (12k TPS) and saw your SDE-2 opening. While my policy is 90 days, my current team allows buyout/early release down to ~45 days. Happy to share my 1-page resume if relevant.'
+        }
+      },
+      {
+        heading: '3. Aligning Your Naukri & LinkedIn Signals Without Lying',
+        paragraphs: [
+          'Never falsify your notice period as "15 days" if your employer enforces a non-negotiable 90-day release — offers get rescinded during background verification or HR rollout. Instead, use transparent phrasing like "90 days (Negotiable / Buyout option available)" on portal forms, and target product companies and GCCs (Global Capability Centers) that routinely hire 60–90 day candidates.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Should I write "Immediate Joiner" on my resume if my notice period is 90 days?',
+        a: 'No. Misstating your notice period leads to rescinded offers once HR checks your relieving timeline. Instead, strengthen your technical impact bullets so hiring managers are willing to wait or sponsor a buyout.'
+      },
+      {
+        q: 'Which companies in India are more open to 60–90 day notice periods?',
+        a: 'Large product companies, Global Capability Centers (GCCs), and well-funded Series B+ startups with structured quarterly hiring plans are much more open to 60–90 day notice periods than urgent agency or consulting backfills.'
+      }
+    ],
+    relatedSlugs: ['/guides/service-to-product-company-resume-india', '/guides/cold-email-recruiter-templates-india', '/guides/naukri-ats-resume-score-optimization']
+  },
+  {
+    slug: '/guides/service-to-product-company-resume-india',
+    shortName: 'Service to Product Resume Switch',
+    category: 'Resume Guide',
+    title: 'TCS, Infosys & Wipro to Product-Based Company Resume Guide (India 2026) — AI HireFlow',
+    metaDescription: 'How to rewrite a service-based IT resume (TCS, Infosys, Wipro, Cognizant) for product-based companies in India. Shift from Jira tickets to ownership, scale metrics & clean ATS structure.',
+    h1: 'Switching From Service-Based (TCS, Infosys, Wipro) to Product-Based Companies: Resume Rewrite Guide',
+    lead: 'Engineers at TCS, Infosys, Wipro, Cognizant, and Accenture often build real production systems — yet get rejected by product-based startups and MNCs because their resumes read like support-ticket logs. Here is how to reframe your experience around engineering ownership and scale.',
+    readTime: '8 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Software Engineer Resume Review', url: 'https://www.aihireflow.in/software-engineer-resume-checker' },
+      { label: 'Google XYZ Resume Bullet Examples', url: 'https://www.aihireflow.in/guides/xyz-resume-bullet-examples' }
+    ],
+    primaryCta: { label: 'Audit My Switch Resume Free', to: '/analyzer' },
+    secondaryCta: { label: 'Practice Product SDE Mock Interview', to: '/interview' },
+    sections: [
+      {
+        heading: '1. Shatter the "Maintenance & Support" Bias in 10 Seconds',
+        paragraphs: [
+          'Product company hiring managers scan service-based resumes looking for one signal: did you design, build, and optimize software, or did you only close assigned L2 tickets? Replacing passive phrases like "Worked on client requirements", "Fixed bugs in Jira", and "Attended daily standups" with architectural ownership immediately changes how recruiters classify your profile.'
+        ],
+        example: {
+          label: 'Service-Based Ticket Bullet → Product Engineering Ownership',
+          before: 'Worked for a US banking client at Infosys, resolved Spring Boot Jira tickets, and wrote SQL queries for production issues.',
+          after: 'Engineered idempotent Spring Boot payment reconciliation microservices for a high-volume banking platform, optimizing PostgreSQL composite indexes to cut batch settlement time by 46% across 1.2M daily transactions.'
+        }
+      },
+      {
+        heading: '2. How to Present Client Projects Without Breaking NDAs',
+        paragraphs: [
+          'Never list confidential client names if restricted by NDA. Instead, describe the product domain and scale clearly — for example, "Software Engineer — FinTech Payments Platform (Enterprise Banking Client)" — and focus 90% of the bullet on the tech stack, bottlenecks solved, latency/throughput numbers, and testing reliability.'
+        ],
+        bullets: [
+          'Highlight internal automation tools, CI/CD pipelines, or monitoring dashboards you built — product teams value engineers who eliminate manual toil.',
+          'Quantify real scale: requests per second (RPS), database row volume, test coverage %, deployment time saved, or SLA uptime.',
+          'Keep your Technical Skills block crisp and modern (Languages, Backend/Frontend Frameworks, Databases, Cloud/DevOps) — remove outdated college-era tools you no longer use.'
+        ]
+      },
+      {
+        heading: '3. Bridge Legacy Work With 1–2 Production-Grade Personal Projects',
+        paragraphs: [
+          'If your current project uses legacy monoliths or proprietary enterprise tools, add a focused "Engineering Projects" section showcasing 1–2 deployed full-stack or backend systems built with modern stacks (TypeScript, React/Next.js, Go/Node/Spring Boot, Docker, Redis, PostgreSQL) with clean GitHub READMEs and architecture diagrams.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can I switch from TCS or Infosys to a product company with 1–3 years of experience?',
+        a: 'Yes. Hundreds of engineers make this switch every quarter by combining a metrics-driven single-column resume, solid DSA & system design fundamentals, and 1–2 strong deployed projects if their current project stack is legacy.'
+      },
+      {
+        q: 'How does AI HireFlow score my switch resume against a product company JD?',
+        a: 'Upload your resume and paste the target product company JD into AI HireFlow Resume Analyzer. We grade across Core Technical & Skill Match (40%), Measurable Impact & Hard Metrics (25%), Role & Domain Relevance (20%), and Structure & ATS Parsability (15%).'
+      }
+    ],
+    relatedSlugs: ['/software-engineer-resume-checker', '/guides/90-day-notice-period-resume-india', '/guides/xyz-resume-bullet-examples']
+  },
+  {
+    slug: '/guides/naukri-ats-resume-score-optimization',
+    shortName: 'Naukri ATS & Headline Guide',
+    category: 'Resume Guide',
+    title: 'Naukri ATS Resume Score & Headline Optimization Guide (India 2026) — AI HireFlow',
+    metaDescription: 'How Naukri RMS parses resumes and ranks recruiter search results in 2026. Optimize your Naukri resume headline, key skills, and single-column PDF for higher profile visibility.',
+    h1: 'Naukri ATS Resume Optimization (2026): Headlines, Key Skills & Clean PDF Structure',
+    lead: 'Naukri remains the highest-volume hiring channel for tech, analytics, and corporate roles in India. Understanding how Naukri Recruiter (RMS) indexes your uploaded PDF, Resume Headline, and Key Skills section is the fastest way to multiply recruiter calls.',
+    readTime: '6 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Resume vs Job Description Matcher', url: 'https://www.aihireflow.in/resume-vs-job-description-matcher' },
+      { label: 'AI HireFlow ATS Screening Guide (2026)', url: 'https://www.aihireflow.in/guides/how-to-beat-ats-2026' }
+    ],
+    primaryCta: { label: 'Check My Resume Keyword Match Free', to: '/analyzer' },
+    secondaryCta: { label: 'Export Clean Single-Column PDF', to: '/editor' },
+    sections: [
+      {
+        heading: '1. How Naukri Recruiter Search Ranks Your Profile',
+        paragraphs: [
+          'When an Indian HR recruiter searches Naukri Resdex, they filter by Exact Key Skills, Experience Range, Current/Preferred Location, Annual CTC, Notice Period, and Activity Recency — and then scan your 250-character Resume Headline before ever downloading your attached PDF.',
+          'That means your uploaded resume PDF and your Naukri profile fields must reinforce the exact same core keywords. If your PDF says "React, TypeScript, Node.js, AWS" but your Naukri Key Skills only list "Web Development, HTML, CSS", you will miss high-paying recruiter searches.'
+        ],
+        bullets: [
+          'Resume Headline Formula (under 250 chars): [Role Title] | [Years Exp] | [Top 5–6 Hard Skills] | [Key Metric or Immediate/Notice Status].',
+          'Exact Key Skills Alignment: Include both full names and acronyms (e.g., "PostgreSQL", "REST API", "AWS", "CI/CD", "Spring Boot") matching your target JDs.',
+          'Clean Single-Column PDF Attachment: Avoid decorative multi-column PDFs so Naukri’s parser extracts your employers, designations, and skills cleanly.'
+        ]
+      },
+      {
+        heading: '2. High-Converting Naukri Resume Headline Examples',
+        paragraphs: [
+          'Replace generic headlines like "Looking for good opportunity in IT" with keyword-rich, scannable headlines that match exact recruiter Boolean queries:'
+        ],
+        example: {
+          label: 'Weak Generic Headline vs. Recruiter-Searchable Naukri Headline',
+          before: 'B.Tech graduate seeking challenging software developer role in a reputed organization.',
+          after: 'Full-Stack Software Engineer (2.5 YOE) | React, TypeScript, Node.js, PostgreSQL, AWS, Docker | Built APIs serving 100k+ MAU | Bengaluru / Remote'
+        }
+      },
+      {
+        heading: '3. Keep Your Uploaded Resume Synchronized With Target JDs',
+        paragraphs: [
+          'Before updating your Naukri PDF, paste 2–3 real Naukri job descriptions for your target role into AI HireFlow Resume Analyzer. Fix any missing Core Technical & Skill Match (40%) gaps and strengthen passive bullets under Measurable Impact & Hard Metrics (25%) so both the recruiter search preview and the downloaded PDF convert into interview calls.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'Does updating my Naukri resume regularly improve recruiter visibility?',
+        a: 'Yes. Naukri Resdex lets recruiters filter by "Active in last 7 days" or "Active in last 15 days". Making genuine updates to your headline, skills, or newly audited resume PDF keeps your profile fresh in active recruiter searches.'
+      },
+      {
+        q: 'Should I upload a PDF or DOCX on Naukri?',
+        a: 'A clean, single-column, text-selectable PDF works smoothly on Naukri and keeps your layout intact when recruiters download and forward it to hiring managers.'
+      }
+    ],
+    relatedSlugs: ['/guides/canva-resume-ats-friendly-india', '/guides/90-day-notice-period-resume-india', '/resume-vs-job-description-matcher']
   }
 ];
 

@@ -80,8 +80,26 @@ export default function PrivacyPolicy() {
             This Privacy Policy explains how we collect, handle, process, and protect your information when you access or interact with AI HireFlow. We are committed to maintaining the confidentiality of your professional profile and handling all candidate data transparently and responsibly.
           </p>
           <p className="text-sm leading-relaxed text-ink-dim">
-            If you have questions regarding this policy or our data practices, contact us at <a href="mailto:rrachitkhandelwal@gmail.com" className="text-accent underline font-mono">rrachitkhandelwal@gmail.com</a>.
+            If you have questions regarding this policy or our data practices, contact our founder &amp; Grievance Officer, Rachit Khandelwal, at <a href="mailto:rrachitkhandelwal@gmail.com" className="text-accent underline font-mono">rrachitkhandelwal@gmail.com</a>.
           </p>
+        </section>
+
+        {/* 1B. India DPDP Act 2023 Compliance */}
+        <section className="bg-surface border border-border rounded-xl p-6 sm:p-8 space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-accent/10 text-accent">
+              <ShieldCheck className="w-5 h-5" />
+            </div>
+            <h2 className="text-xl font-bold text-ink">India DPDP Act, 2023 Compliance (Resume Personal Data)</h2>
+          </div>
+          <p className="text-sm leading-relaxed text-ink-dim">
+            Resumes contain personal data (name, contact details, education, and employment history). In accordance with India&rsquo;s <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>, AI HireFlow acts as a Data Fiduciary for data you upload and processes it strictly on the basis of your explicit, informed consent to deliver ATS analysis, bullet rewrites, job matching, and interview practice.
+          </p>
+          <ul className="list-disc pl-5 space-y-1.5 text-sm text-ink-dim">
+            <li><strong>Purpose Limitation:</strong> Your uploaded resume text and career data are never sold to third-party recruiters, advertisers, or data brokers.</li>
+            <li><strong>Right to Access, Correction &amp; Erasure:</strong> You may inspect, update, or permanently delete your saved resume, tracked jobs, and account records at any time from your Profile settings or by emailing <a href="mailto:rrachitkhandelwal@gmail.com" className="text-accent underline font-mono">rrachitkhandelwal@gmail.com</a>.</li>
+            <li><strong>Consent Withdrawal &amp; Grievance Redressal:</strong> You may withdraw consent and request full data erasure within 7 business days by contacting our Grievance Officer (Rachit Khandelwal) at <a href="mailto:rrachitkhandelwal@gmail.com" className="text-accent underline font-mono">rrachitkhandelwal@gmail.com</a>.</li>
+          </ul>
         </section>
 
         {/* 2. Information We Collect */}

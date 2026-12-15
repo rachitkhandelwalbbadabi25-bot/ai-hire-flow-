@@ -17,6 +17,8 @@ interface LayoutProps {
 
 export const PUBLIC_SEO_ROUTES = [
   '/',
+  '/pricing',
+  '/about',
   '/resume-analyzer',
   '/resume-editor',
   '/job-finder',
@@ -155,6 +157,12 @@ export default function Layout({ user, children }: LayoutProps) {
                   Company &amp; Legal
                 </h3>
                 <ul className="space-y-2.5 text-sm text-[var(--hf-text-secondary)]">
+                  <li>
+                    <Link to="/about" className="hover:text-[var(--hf-cta)] transition-colors">About AI HireFlow</Link>
+                  </li>
+                  <li>
+                    <Link to="/pricing" className="hover:text-[var(--hf-cta)] transition-colors">Pricing (INR)</Link>
+                  </li>
                   <li>
                     <Link to="/privacy" className="hover:text-[var(--hf-cta)] transition-colors">Privacy Policy</Link>
                   </li>

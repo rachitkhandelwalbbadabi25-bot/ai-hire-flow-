@@ -58,11 +58,8 @@ export default function SEOHead({
       tag.setAttribute('content', content);
     };
 
-    // 2. Meta Description, Keywords & Robots
+    // 2. Meta Description & Robots (meta keywords intentionally omitted as search engines ignore it)
     setMetaTag('name', 'description', description);
-    if (keywordsString) {
-      setMetaTag('name', 'keywords', keywordsString);
-    }
     setMetaTag('name', 'robots', robots);
 
     // 3. Canonical URL
@@ -80,8 +77,8 @@ export default function SEOHead({
     setMetaTag('property', 'og:url', canonicalUrl);
     setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:site_name', 'AI HireFlow');
-    setMetaTag('property', 'og:locale', 'en_US');
-    setMetaTag('property', 'og:locale:alternate', 'en_IN');
+    setMetaTag('property', 'og:locale', 'en_IN');
+    setMetaTag('property', 'og:locale:alternate', 'en_US');
     setMetaTag('property', 'og:image', ogImage);
     setMetaTag('property', 'og:image:width', '1200');
     setMetaTag('property', 'og:image:height', '630');

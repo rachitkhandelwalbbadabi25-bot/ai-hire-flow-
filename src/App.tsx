@@ -50,6 +50,8 @@ const PrivacyPolicy = lazy(loadPrivacyPolicy);
 const TermsAndConditions = lazy(loadTermsAndConditions);
 const RefundPolicy = lazy(loadRefundPolicy);
 const ContactUs = lazy(loadContactUs);
+const Pricing = lazy(() => import('./pages/Pricing'));
+const About = lazy(() => import('./pages/About'));
 
 // Route-level lazy loading for authenticated application modules
 const Dashboard = lazy(loadDashboard);
@@ -133,6 +135,8 @@ function AppRoutes() {
             <Route path="/" element={user ? <Navigate to="/dashboard" replace /> : <Landing />} />
             
             {/* Public Core AI Feature Landing Pages (Always crawlable & accessible without login) */}
+            <Route path="/pricing" element={<Pricing />} />
+            <Route path="/about" element={<About />} />
             <Route path="/resume-analyzer" element={<ResumeAnalyzerSEO />} />
             <Route path="/resume-editor" element={<ResumeEditorSEO />} />
             <Route path="/job-finder" element={<JobFinderSEO />} />

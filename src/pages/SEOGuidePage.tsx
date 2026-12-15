@@ -47,11 +47,14 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
             description: guide.metaDescription,
             url: canonicalUrl,
             image: 'https://www.aihireflow.in/og-image.png',
-            author: { '@id': 'https://www.aihireflow.in/#organization' },
+            author: {
+              '@type': 'Person',
+              name: guide.author ? guide.author.split(',')[0].trim() : 'Rachit Khandelwal',
+              url: 'https://www.aihireflow.in/about'
+            },
             publisher: { '@id': 'https://www.aihireflow.in/#organization' },
-            datePublished: '2026-12-01',
-            dateModified: '2026-12-14',
-            ...(guide.keywords && guide.keywords.length > 0 ? { keywords: guide.keywords.join(', ') } : {})
+            datePublished: guide.datePublished || '2026-12-01',
+            dateModified: guide.dateModified || '2026-12-15'
           }
         : {
             '@type': 'SoftwareApplication',
@@ -62,7 +65,6 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
             operatingSystem: 'Web',
             screenshot: 'https://www.aihireflow.in/og-image.png',
             description: guide.metaDescription,
-            ...(guide.keywords && guide.keywords.length > 0 ? { keywords: guide.keywords.join(', ') } : {}),
             offers: {
               '@type': 'Offer',
               price: '0',
@@ -137,9 +139,30 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
             {guide.h1}
           </h1>
 
-          <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] leading-relaxed max-w-2xl mb-7">
+          <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] leading-relaxed max-w-2xl mb-5">
             {guide.lead}
           </p>
+
+          {(isGuideArticle || guide.author || guide.dateModified) && (
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--hf-text-muted)] mb-7 pb-5 border-b border-[var(--hf-border)]">
+              <span>
+                By{' '}
+                <Link to="/about" className="font-semibold text-[var(--hf-text)] hover:underline">
+                  {guide.author || 'Rachit Khandelwal, Founder of AI HireFlow'}
+                </Link>
+              </span>
+              {guide.datePublished && (
+                <span>
+                  Published <time dateTime={guide.datePublished}>{guide.datePublished}</time>
+                </span>
+              )}
+              {guide.dateModified && (
+                <span>
+                  Updated <time dateTime={guide.dateModified}>{guide.dateModified}</time>
+                </span>
+              )}
+            </div>
+          )}
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <Link to={guide.primaryCta.to} className="hf-btn-primary min-h-[46px] px-6 w-full sm:w-auto gap-2">
@@ -201,6 +224,28 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
               )}
             </FadeInSection>
           ))}
+
+          {guide.sources && guide.sources.length > 0 && (
+            <div className="pt-8 border-t border-[var(--hf-border)] space-y-3">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--hf-text)]">
+                Sources &amp; References
+              </h2>
+              <ul className="space-y-2 text-xs sm:text-sm text-[var(--hf-text-secondary)]">
+                {guide.sources.map((src, sIdx) => (
+                  <li key={sIdx}>
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[var(--hf-text)] underline decoration-[var(--hf-border-hover)] hover:decoration-[var(--hf-text)] transition-colors"
+                    >
+                      {src.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </article>
 

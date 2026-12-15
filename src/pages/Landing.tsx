@@ -62,10 +62,10 @@ const ROLE_BENCHMARKS: Record<RoleBenchmarkId, {
     matchedKeywords: ['React 18', 'TypeScript', 'Next.js', 'GraphQL', 'Design Systems', 'Playwright'],
     missingKeywords: ['Core Web Vitals', 'Vite Bundle Analysis'],
     pillars: [
-      { code: 'Technical Skills Match', name: 'Core Technical Skills', weight: '40%', score: 85, evidence: 'React, TypeScript, GraphQL, Next.js verified across 4 years.' },
-      { code: 'Quantified Impact', name: 'Quantified Impact', weight: '30%', score: 75, evidence: '5 of 8 bullets include numerical latency or adoption metrics.' },
-      { code: 'Experience & Seniority', name: 'Role Seniority Scope', weight: '15%', score: 84, evidence: 'Shows design system ownership and code review leadership.' },
-      { code: 'Formatting & Parsability', name: 'ATS Parsability', weight: '15%', score: 86, evidence: 'Single-column hierarchy with machine-readable date ranges.' }
+      { code: 'Core Technical & Skill Match', name: 'Core Technical & Skill Match', weight: '40%', score: 85, evidence: 'React, TypeScript, GraphQL, Next.js verified across 4 years.' },
+      { code: 'Measurable Impact & Hard Metrics', name: 'Measurable Impact & Hard Metrics', weight: '25%', score: 75, evidence: '5 of 8 bullets include numerical latency or adoption metrics.' },
+      { code: 'Role & Domain Relevance', name: 'Role & Domain Relevance', weight: '20%', score: 84, evidence: 'Shows design system ownership and code review leadership.' },
+      { code: 'Structure & ATS Parsability', name: 'Structure & ATS Parsability', weight: '15%', score: 86, evidence: 'Single-column hierarchy with machine-readable date ranges.' }
     ]
   },
   backend: {
@@ -81,10 +81,10 @@ const ROLE_BENCHMARKS: Record<RoleBenchmarkId, {
     matchedKeywords: ['Golang', 'PostgreSQL', 'Kafka', 'Kubernetes', 'gRPC', 'Redis'],
     missingKeywords: ['OpenTelemetry Tracing', 'Chaos Testing'],
     pillars: [
-      { code: 'Technical Skills Match', name: 'Core Technical Skills', weight: '40%', score: 88, evidence: 'Go, PostgreSQL, Kafka, and Kubernetes production architecture.' },
-      { code: 'Quantified Impact', name: 'Quantified Impact', weight: '30%', score: 82, evidence: 'Clear throughput (TPS), SLA uptime, and p99 latency figures.' },
-      { code: 'Experience & Seniority', name: 'Role Seniority Scope', weight: '15%', score: 86, evidence: 'Led distributed schema migrations and on-call incident runbooks.' },
-      { code: 'Formatting & Parsability', name: 'ATS Parsability', weight: '15%', score: 89, evidence: 'Clean chronological sections with zero multi-column traps.' }
+      { code: 'Core Technical & Skill Match', name: 'Core Technical & Skill Match', weight: '40%', score: 88, evidence: 'Go, PostgreSQL, Kafka, and Kubernetes production architecture.' },
+      { code: 'Measurable Impact & Hard Metrics', name: 'Measurable Impact & Hard Metrics', weight: '25%', score: 82, evidence: 'Clear throughput (TPS), SLA uptime, and p99 latency figures.' },
+      { code: 'Role & Domain Relevance', name: 'Role & Domain Relevance', weight: '20%', score: 86, evidence: 'Led distributed schema migrations and on-call incident runbooks.' },
+      { code: 'Structure & ATS Parsability', name: 'Structure & ATS Parsability', weight: '15%', score: 89, evidence: 'Clean chronological sections with zero multi-column traps.' }
     ]
   },
   ai: {
@@ -100,10 +100,10 @@ const ROLE_BENCHMARKS: Record<RoleBenchmarkId, {
     matchedKeywords: ['Python', 'PyTorch', 'RAG Architecture', 'Vector Search', 'FastAPI', 'Eval Rubrics'],
     missingKeywords: ['vLLM Quantization', 'Triton Inference'],
     pillars: [
-      { code: 'Technical Skills Match', name: 'Core Technical Skills', weight: '40%', score: 86, evidence: 'Python, PyTorch, retrieval pipelines, and evaluation frameworks.' },
-      { code: 'Quantified Impact', name: 'Quantified Impact', weight: '30%', score: 80, evidence: 'Includes retrieval precision lift and corpus scale metrics.' },
-      { code: 'Experience & Seniority', name: 'Role Seniority Scope', weight: '15%', score: 83, evidence: 'End-to-end ownership from offline evaluation to production API.' },
-      { code: 'Formatting & Parsability', name: 'ATS Parsability', weight: '15%', score: 87, evidence: 'Standardized technical skill taxonomy and section labels.' }
+      { code: 'Core Technical & Skill Match', name: 'Core Technical & Skill Match', weight: '40%', score: 86, evidence: 'Python, PyTorch, retrieval pipelines, and evaluation frameworks.' },
+      { code: 'Measurable Impact & Hard Metrics', name: 'Measurable Impact & Hard Metrics', weight: '25%', score: 80, evidence: 'Includes retrieval precision lift and corpus scale metrics.' },
+      { code: 'Role & Domain Relevance', name: 'Role & Domain Relevance', weight: '20%', score: 83, evidence: 'End-to-end ownership from offline evaluation to production API.' },
+      { code: 'Structure & ATS Parsability', name: 'Structure & ATS Parsability', weight: '15%', score: 87, evidence: 'Standardized technical skill taxonomy and section labels.' }
     ]
   },
   product: {
@@ -119,10 +119,10 @@ const ROLE_BENCHMARKS: Record<RoleBenchmarkId, {
     matchedKeywords: ['Product Strategy', 'SQL & Funnel Analytics', 'A/B Experimentation', 'PRDs', 'PLG'],
     missingKeywords: ['Enterprise RBAC Scoping', 'Pricing Packaging'],
     pillars: [
-      { code: 'Technical Skills Match', name: 'Core Technical Skills', weight: '40%', score: 82, evidence: 'SQL cohort analysis, experimentation, and technical PRD authorship.' },
-      { code: 'Quantified Impact', name: 'Quantified Impact', weight: '30%', score: 78, evidence: 'Strong conversion rate and ARR attribution on key launches.' },
-      { code: 'Experience & Seniority', name: 'Role Seniority Scope', weight: '15%', score: 84, evidence: 'Cross-functional leadership across engineering, design, and GTM.' },
-      { code: 'Formatting & Parsability', name: 'ATS Parsability', weight: '15%', score: 85, evidence: 'Clear role progression and scannable accomplishment bullets.' }
+      { code: 'Core Technical & Skill Match', name: 'Core Technical & Skill Match', weight: '40%', score: 82, evidence: 'SQL cohort analysis, experimentation, and technical PRD authorship.' },
+      { code: 'Measurable Impact & Hard Metrics', name: 'Measurable Impact & Hard Metrics', weight: '25%', score: 78, evidence: 'Strong conversion rate and ARR attribution on key launches.' },
+      { code: 'Role & Domain Relevance', name: 'Role & Domain Relevance', weight: '20%', score: 84, evidence: 'Cross-functional leadership across engineering, design, and GTM.' },
+      { code: 'Structure & ATS Parsability', name: 'Structure & ATS Parsability', weight: '15%', score: 85, evidence: 'Clear role progression and scannable accomplishment bullets.' }
     ]
   }
 };
@@ -163,7 +163,7 @@ export default function Landing() {
     },
     {
       q: "How does AI HireFlow calculate my resume score?",
-      a: "Your score is split across four clear areas: Technical skills match (40%), Quantified impact (30%), Role level and seniority (15%), and Formatting and ATS readability (15%)."
+      a: "Your score is split across four clear categories: Core Technical & Skill Match (40%), Measurable Impact & Hard Metrics (25%), Role & Domain Relevance (20%), and Structure & ATS Parsability (15%)."
     },
     {
       q: "Does AI HireFlow guarantee job offers?",
@@ -285,10 +285,10 @@ export default function Landing() {
 
   const heroScore = heroXyzApplied ? 91 : 74;
   const heroBars = [
-    { code: 'Technical skills match (40%)', val: heroXyzApplied ? 92 : 82, color: 'bg-[var(--hf-text)]' },
-    { code: 'Quantified impact (30%)', val: heroXyzApplied ? 94 : 58, color: heroXyzApplied ? 'bg-[var(--hf-success)]' : 'bg-[var(--hf-cta)]' },
-    { code: 'Experience & seniority (15%)', val: heroXyzApplied ? 88 : 79, color: 'bg-[var(--hf-success)]' },
-    { code: 'ATS readability (15%)', val: 89, color: 'bg-[var(--hf-success)]' }
+    { code: 'Core Technical & Skill Match (40%)', val: heroXyzApplied ? 92 : 82, color: 'bg-[var(--hf-text)]' },
+    { code: 'Measurable Impact & Hard Metrics (25%)', val: heroXyzApplied ? 94 : 58, color: heroXyzApplied ? 'bg-[var(--hf-success)]' : 'bg-[var(--hf-cta)]' },
+    { code: 'Role & Domain Relevance (20%)', val: heroXyzApplied ? 88 : 79, color: 'bg-[var(--hf-success)]' },
+    { code: 'Structure & ATS Parsability (15%)', val: 89, color: 'bg-[var(--hf-success)]' }
   ];
 
   const tickerSpecs = [
@@ -777,10 +777,10 @@ export default function Landing() {
                       <span className="font-mono font-semibold text-[var(--hf-success)]">85 / 100</span>
                     </div>
                     {[
-                      { label: 'Technical skills (40%)', pct: 88, tone: 'bg-[var(--hf-text)]' },
-                      { label: 'Quantified impact (30%)', pct: 76, tone: 'bg-[var(--hf-cta)]' },
-                      { label: 'Role relevance (15%)', pct: 84, tone: 'bg-[var(--hf-success)]' },
-                      { label: 'ATS parsability (15%)', pct: 92, tone: 'bg-[var(--hf-success)]' },
+                      { label: 'Core Technical & Skill Match (40%)', pct: 88, tone: 'bg-[var(--hf-text)]' },
+                      { label: 'Measurable Impact & Hard Metrics (25%)', pct: 76, tone: 'bg-[var(--hf-cta)]' },
+                      { label: 'Role & Domain Relevance (20%)', pct: 84, tone: 'bg-[var(--hf-success)]' },
+                      { label: 'Structure & ATS Parsability (15%)', pct: 92, tone: 'bg-[var(--hf-success)]' },
                     ].map((bar) => (
                       <div key={bar.label} className="space-y-1 text-xs">
                         <div className="flex justify-between">

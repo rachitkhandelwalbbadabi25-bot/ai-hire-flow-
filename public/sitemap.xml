@@ -3,19 +3,31 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.aihireflow.in/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
-      <image:title>AI HireFlow — Free ATS Resume Checker, Job Finder &amp; Interview Prep</image:title>
+      <image:title>AI HireFlow ATS Resume Checker — Free Score, Builder &amp; Interview Prep</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.aihireflow.in/pricing</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
+      <image:title>AI HireFlow Pricing (₹0 Free, ₹299 Pro, ₹599 Premium)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.aihireflow.in/about</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
+      <image:title>About AI HireFlow — Founder Rachit Khandelwal &amp; Scoring Methodology</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.aihireflow.in/resume-analyzer</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>Free ATS Resume Checker &amp; AI Resume Analyzer — AI HireFlow</image:title>
@@ -23,9 +35,7 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/resume-editor</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>Free ATS Resume Builder &amp; Single-Column Editor — AI HireFlow</image:title>
@@ -33,9 +43,7 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/job-finder</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>AI Job Finder &amp; Semantic Job Match Engine — AI HireFlow</image:title>
@@ -43,9 +51,7 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/job-tracker</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>Free Job Application Tracker &amp; Kanban Pipeline — AI HireFlow</image:title>
@@ -53,9 +59,7 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/career-advisor</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>AI Career Roadmap &amp; Skill Gap Advisor — AI HireFlow</image:title>
@@ -63,9 +67,7 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/interview-lab</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>AI Mock Interview Simulator &amp; STAR Prep Lab — AI HireFlow</image:title>
@@ -73,9 +75,7 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/guides</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>ATS Resume, Campus Placement &amp; Interview Guides — AI HireFlow</image:title>
@@ -83,9 +83,7 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/campus-placement-prep</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <lastmod>2026-12-01</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>Free AI Campus Placement Prep — Company Rounds &amp; Aptitude | AI HireFlow</image:title>
@@ -93,9 +91,7 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/outreach-hub</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <lastmod>2026-12-01</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>AI Cold Email &amp; Job Referral Outreach Generator — AI HireFlow</image:title>
@@ -103,39 +99,31 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/ats-resume-checker-freshers</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
-      <image:title>Free ATS Resume Checker for Freshers &amp; Students (India 2026) | AI HireFlow</image:title>
+      <image:title>Fresher &amp; Campus Placement Resume Audit (India 2026) — AI HireFlow</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.aihireflow.in/software-engineer-resume-checker</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
-      <image:title>Free ATS Resume Checker for Software Engineers &amp; SDEs | AI HireFlow</image:title>
+      <image:title>Software Engineer (SDE) Resume Review &amp; Tech Stack Audit — AI HireFlow</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.aihireflow.in/guides/how-to-beat-ats-2026</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
-      <image:title>How to Beat ATS Resume Filters in 2026 (Workday, Greenhouse, Naukri) | AI HireFlow</image:title>
+      <image:title>How ATS Resume Screening Works in 2026: Formatting &amp; Keyword Guide — AI HireFlow</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.aihireflow.in/guides/xyz-resume-bullet-examples</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-12-01</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>Google XYZ Resume Bullet Formula: Before &amp; After Examples | AI HireFlow</image:title>
@@ -143,9 +131,7 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/guides/star-method-interview-guide</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-12-01</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>STAR Method Interview Answers: Technical &amp; Behavioral Guide | AI HireFlow</image:title>
@@ -153,39 +139,31 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/data-analyst-resume-checker</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
-      <image:title>Free Data Analyst &amp; Data Science ATS Resume Checker — AI HireFlow</image:title>
+      <image:title>Data Analyst &amp; SQL/BI Portfolio Resume Grader — AI HireFlow</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.aihireflow.in/product-manager-resume-checker</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
-      <image:title>Free Product Manager (PM &amp; APM) ATS Resume Checker — AI HireFlow</image:title>
+      <image:title>Product Manager (PM &amp; APM) Resume &amp; Metrics Review — AI HireFlow</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.aihireflow.in/resume-vs-job-description-matcher</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
-      <image:title>Free Resume to Job Description Matcher &amp; Keyword Scanner — AI HireFlow</image:title>
+      <image:title>Resume vs Job Description Keyword Gap Matcher — AI HireFlow</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.aihireflow.in/tcs-infosys-wipro-placement-prep</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <lastmod>2026-12-01</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>TCS NQT, Infosys, Wipro &amp; Accenture Placement Prep 2026 — AI HireFlow</image:title>
@@ -193,9 +171,7 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/guides/fresher-resume-format-india-2026</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-12-01</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>Best ATS Fresher Resume Format India 2026 (B.Tech, BCA, MCA, MBA)</image:title>
@@ -203,9 +179,7 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/guides/cold-email-recruiter-templates-india</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-12-01</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
       <image:title>Recruiter Cold Email &amp; LinkedIn Referral Templates (2026) — AI HireFlow</image:title>
@@ -213,36 +187,26 @@
   </url>
   <url>
     <loc>https://www.aihireflow.in/ai-hireflow-vs-jobscan-resume-worded</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://www.aihireflow.in/og-image.png</image:loc>
-      <image:title>AI HireFlow vs Jobscan vs Resume Worded (2026 Free Alternative)</image:title>
+      <image:title>AI HireFlow vs Jobscan vs Resume Worded (Dec 2026 Comparison)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.aihireflow.in/privacy</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://www.aihireflow.in/terms</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-09-15</lastmod>
   </url>
   <url>
     <loc>https://www.aihireflow.in/refund</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-09-15</lastmod>
   </url>
   <url>
     <loc>https://www.aihireflow.in/contact</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-09-15</lastmod>
   </url>
 </urlset>

@@ -51,12 +51,12 @@ const featurePages: SEOPageConfig[] = [
       { title: 'Implement High-Impact Upgrades', desc: 'Review your weighted audit memo, copy evidence-based bullet rewrites, and push improvements into the Resume Editor.' }
     ],
     features: [
-      { title: 'Explainable ATS Compatibility Scoring', desc: 'Transparent 4-category weighted breakdown across technical skills (40%), measurable impact (25-30%), role relevance, and ATS parsability.' },
+      { title: 'Explainable ATS Compatibility Scoring', desc: 'Transparent 4-category weighted breakdown: Core Technical & Skill Match (40%), Measurable Impact & Hard Metrics (25%), Role & Domain Relevance (20%), and Structure & ATS Parsability (15%).' },
       { title: 'Target Keyword Gap Analysis', desc: 'Compares your actual resume evidence against target job descriptions with situational rewrite recommendations.' },
       { title: 'STAR & XYZ Impact Evaluation', desc: 'Identifies vague task descriptions and upgrades bullets with verifiable business outcomes and scale without inventing fake data.' }
     ],
     faqs: [
-      { q: 'How does AI HireFlow calculate the ATS Compatibility Score?', a: 'Our engine uses an explainable 4-category weighted breakdown: Core Technical & Skill Match, Measurable Impact & Hard Metrics, Role & Domain Relevance, and Structure & ATS Parsability.' },
+      { q: 'How does AI HireFlow calculate the ATS Compatibility Score?', a: 'Our engine uses an explainable 4-category weighted breakdown: Core Technical & Skill Match (40%), Measurable Impact & Hard Metrics (25%), Role & Domain Relevance (20%), and Structure & ATS Parsability (15%).' },
       { q: 'Does the analyzer invent fake metrics or experience?', a: 'Never. Every recommendation, bullet rewrite, and skill gap is anchored strictly in your actual resume content.' },
       { q: 'Is the Resume Analyzer free to try?', a: 'Yes. Every new account receives 150 renewing daily free AI credits to scan resumes, inspect keyword gaps, and review full recruiter audit reports.' }
     ],
@@ -76,10 +76,10 @@ const featurePages: SEOPageConfig[] = [
       { title: 'Import or Start Clean', desc: 'Load an existing parsed resume or start from a verified single-column ATS template.' },
       { title: 'Polish Bullets with AI', desc: 'Convert passive duty descriptions into action-verb, impact-focused XYZ and STAR accomplishments.' },
       { title: 'Verify ATS Structure', desc: 'Maintain standard section headers, clean typography, and zero multi-column parser traps.' },
-      { title: 'Export Clean Vector PDF', desc: 'Download a crisp, machine-readable PDF ready for Workday, Greenhouse, Lever, and Taleo.' }
+      { title: 'Export Clean Vector PDF', desc: 'Download a crisp, text-selectable PDF following formatting practices that Workday, Greenhouse, Lever, and Taleo parse reliably.' }
     ],
     features: [
-      { title: 'Single-Column ATS Compliance', desc: 'Engineered specifically to parse flawlessly through Workday, Taleo, Greenhouse, and Lever screening algorithms.' },
+      { title: 'Single-Column ATS Compliance', desc: 'Follows single-column formatting and standard section-heading practices that Workday, Taleo, Greenhouse, and Lever parse reliably.' },
       { title: 'AI Bullet Polish & STAR Metrics', desc: 'Enhance responsibilities into high-impact accomplishments using proven action verbs and quantifiable frameworks.' },
       { title: 'One-Click Instant PDF Export', desc: 'Clean vector typography with standard section header tags and zero formatting corruption.' }
     ],
@@ -279,6 +279,8 @@ function buildNavHeaderHtml(): string {
           <a href="/career-advisor" style="color:#4B4944;text-decoration:none;">Career Roadmap</a>
           <a href="/campus-placement-prep" style="color:#4B4944;text-decoration:none;">Campus Prep</a>
           <a href="/guides" style="color:#4B4944;text-decoration:none;">ATS Guides</a>
+          <a href="/pricing" style="color:#4B4944;text-decoration:none;">Pricing</a>
+          <a href="/about" style="color:#4B4944;text-decoration:none;">About</a>
         </nav>
       </header>`;
 }
@@ -287,8 +289,10 @@ function buildFooterHtml(): string {
   return `
       <footer style="border-top:1.5px solid #141413;background:#FFFDF8;padding:32px 24px;margin-top:48px;font-size:13px;color:#4B4944;">
         <div style="max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;">
-          <span>&copy; ${new Date().getFullYear()} AI HireFlow — Free ATS Resume Checker, Job Finder &amp; Interview Prep.</span>
+          <span>&copy; ${new Date().getFullYear()} AI HireFlow — Built by Rachit Khandelwal for clearer job applications.</span>
           <nav aria-label="Footer Navigation" style="display:flex;gap:18px;flex-wrap:wrap;">
+            <a href="/about" style="color:#4B4944;">About</a>
+            <a href="/pricing" style="color:#4B4944;">Pricing</a>
             <a href="/privacy" style="color:#4B4944;">Privacy Policy</a>
             <a href="/terms" style="color:#4B4944;">Terms &amp; Conditions</a>
             <a href="/refund" style="color:#4B4944;">Refund Policy</a>
@@ -300,12 +304,16 @@ function buildFooterHtml(): string {
 
 function buildHomepageSemanticRoot(): string {
   return `
-    <div style="min-height:100vh;background:#F7F4ED;color:#141413;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">
+    <div style="min-height:100vh;background:#F8F9FA;color:#09090B;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">
       ${buildNavHeaderHtml()}
       <main style="max-width:1040px;margin:0 auto;padding:56px 24px;">
-        <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#B45309;margin-bottom:12px;">Free to Start &middot; 150 Daily Renewing AI Credits</p>
-        <h1 style="font-size:44px;line-height:1.1;font-weight:800;margin:0 0 18px;letter-spacing:-0.03em;">Fix your resume, match live jobs, and prepare for interviews in one calm workspace.</h1>
-        <p style="font-size:17px;line-height:1.65;color:#4B4944;max-width:720px;margin:0 0 36px;">AI HireFlow gives job seekers transparent 4-part ATS compatibility scoring, evidence-grounded XYZ and STAR bullet rewrites, a single-column ATS resume builder, live semantic job matching, a visual Kanban application tracker, and adaptive AI mock interviews.</p>
+        <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#059669;margin-bottom:12px;">Free to Start &middot; 150 Daily Renewing AI Credits</p>
+        <h1 style="font-size:44px;line-height:1.1;font-weight:800;margin:0 0 18px;letter-spacing:-0.03em;">Know why your resume gets skipped—and fix it in minutes.</h1>
+        <p style="font-size:17px;line-height:1.65;color:#4B5563;max-width:720px;margin:0 0 24px;">AI HireFlow ATS Resume Checker gives job seekers transparent 4-part weighted scoring (Core Technical &amp; Skill Match 40%, Measurable Impact &amp; Hard Metrics 25%, Role &amp; Domain Relevance 20%, Structure &amp; ATS Parsability 15%), evidence-grounded XYZ bullet rewrites, a single-column PDF builder, live semantic job matching, and AI mock interviews.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px;">
+          <a href="/dashboard" style="display:inline-block;background:#09090B;color:#FFFFFF;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;">Analyze My Resume Free &rarr;</a>
+          <a href="/pricing" style="display:inline-block;background:#FFFFFF;color:#09090B;border:1px solid #D4D4D8;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;">View Pricing (₹0 / ₹299 / ₹599)</a>
+        </div>
 
         <section aria-label="Core Career Tools" style="margin-bottom:48px;">
           <h2 style="font-size:26px;font-weight:700;margin:0 0 20px;">Six Connected AI Career Tools</h2>
@@ -332,6 +340,25 @@ function buildHomepageSemanticRoot(): string {
           <p style="margin-top:16px;font-size:14px;"><a href="/guides" style="color:#B45309;font-weight:700;">Browse all ATS &amp; career guides &rarr;</a></p>
         </section>
 
+        <section aria-label="Pricing Plans" style="margin-bottom:48px;">
+          <h2 style="font-size:26px;font-weight:700;margin:0 0 18px;">Simple INR Pricing That Starts Free</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+            <article style="background:#FFFFFF;border:1px solid #E4E4E7;padding:20px;border-radius:10px;">
+              <h3 style="margin:0 0 6px;font-size:18px;">Free Plan — ₹0 / forever</h3>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">150 renewing daily free AI credits for ATS resume scans, bullet rewrites, single-column PDF export, job tracking, and mock interviews. No card required.</p>
+            </article>
+            <article style="background:#FFFFFF;border:1.5px solid #09090B;padding:20px;border-radius:10px;">
+              <h3 style="margin:0 0 6px;font-size:18px;">Pro Plan — ₹299 / month</h3>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">Higher daily AI credits, deep resume vs JD audits, unlimited saved resumes, and Razorpay UPI/card billing.</p>
+            </article>
+            <article style="background:#FFFFFF;border:1px solid #E4E4E7;padding:20px;border-radius:10px;">
+              <h3 style="margin:0 0 6px;font-size:18px;">Premium Plan — ₹599 / month</h3>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">All-access volume for intensive placement drives, high-frequency interview practice, and priority AI throughput.</p>
+            </article>
+          </div>
+          <p style="margin-top:14px;font-size:14px;"><a href="/pricing" style="color:#059669;font-weight:700;">Compare full plans on the Pricing page &rarr;</a></p>
+        </section>
+
         <section aria-label="Frequently Asked Questions">
           <h2 style="font-size:26px;font-weight:700;margin:0 0 18px;">Frequently Asked Questions</h2>
           <dl style="display:grid;gap:14px;">
@@ -345,7 +372,7 @@ function buildHomepageSemanticRoot(): string {
             </div>
             <div style="background:#FFFDF8;border:1px solid #DDD6C8;padding:16px;border-radius:4px;">
               <dt style="font-weight:700;margin-bottom:6px;">How does AI HireFlow calculate my resume score?</dt>
-              <dd style="margin:0;color:#4B4944;font-size:14px;line-height:1.6;">Your score is split across four clear areas: Technical skills match (40%), Quantified impact (30%), Role level and seniority (15%), and Formatting and ATS readability (15%).</dd>
+              <dd style="margin:0;color:#4B4944;font-size:14px;line-height:1.6;">Your score is split across four clear categories: Core Technical &amp; Skill Match (40%), Measurable Impact &amp; Hard Metrics (25%), Role &amp; Domain Relevance (20%), and Structure &amp; ATS Parsability (15%).</dd>
             </div>
           </dl>
         </section>
@@ -360,9 +387,9 @@ function applyHeadMeta(
   opts: {
     title: string;
     description: string;
-    keywords?: string[];
     canonicalUrl: string;
     ogImageAlt: string;
+    ogType?: 'website' | 'article';
     robots?: string;
     jsonLd?: Record<string, any>;
     rootHtml?: string;
@@ -375,10 +402,6 @@ function applyHeadMeta(
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
   html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${safeDesc}" />`);
-  if (opts.keywords && opts.keywords.length > 0) {
-    const safeKeywords = escapeHtml(opts.keywords.join(', '));
-    html = html.replace(/<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i, `<meta name="keywords" content="${safeKeywords}" />`);
-  }
   if (opts.robots) {
     html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, `<meta name="robots" content="${opts.robots}" />`);
   }
@@ -387,6 +410,9 @@ function applyHeadMeta(
   html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`);
   html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${safeDesc}" />`);
   html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${opts.canonicalUrl}" />`);
+  if (opts.ogType) {
+    html = html.replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:type" content="${opts.ogType}" />`);
+  }
   html = html.replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image:alt" content="${safeAlt}" />`);
 
   html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${safeTitle}" />`);
@@ -689,11 +715,14 @@ function generateHtmlForGuidePage(templateHtml: string, guide: SEOGuideConfig, t
             description: guide.metaDescription,
             url: canonicalUrl,
             image: OG_IMAGE_URL,
-            author: { '@id': `${SITE_URL}/#organization` },
+            author: {
+              '@type': 'Person',
+              name: guide.author ? guide.author.split(',')[0].trim() : 'Rachit Khandelwal',
+              url: `${SITE_URL}/about`
+            },
             publisher: { '@id': `${SITE_URL}/#organization` },
-            datePublished: '2026-12-01',
-            dateModified: today,
-            ...(guide.keywords && guide.keywords.length > 0 ? { keywords: guide.keywords.join(', ') } : {})
+            datePublished: guide.datePublished || '2026-12-01',
+            dateModified: guide.dateModified || '2026-12-15'
           }
         : {
             '@type': 'SoftwareApplication',
@@ -704,7 +733,6 @@ function generateHtmlForGuidePage(templateHtml: string, guide: SEOGuideConfig, t
             operatingSystem: 'Web',
             screenshot: OG_IMAGE_URL,
             description: guide.metaDescription,
-            ...(guide.keywords && guide.keywords.length > 0 ? { keywords: guide.keywords.join(', ') } : {}),
             offers: {
               '@type': 'Offer',
               price: '0',
@@ -732,7 +760,8 @@ function generateHtmlForGuidePage(templateHtml: string, guide: SEOGuideConfig, t
           <a href="/" style="color:#6B6860;">Home</a> ${isGuideArticle ? '&rsaquo; <a href="/guides" style="color:#6B6860;">Guides</a> ' : ''}&rsaquo; <span style="color:#141413;font-weight:600;">${escapeHtml(guide.shortName)}</span>
         </nav>
         <h1 style="font-size:38px;line-height:1.12;font-weight:800;margin:0 0 14px;">${escapeHtml(guide.h1)}</h1>
-        <p style="font-size:17px;line-height:1.65;color:#4B4944;margin:0 0 32px;">${escapeHtml(guide.lead)}</p>
+        <p style="font-size:17px;line-height:1.65;color:#4B4944;margin:0 0 18px;">${escapeHtml(guide.lead)}</p>
+        <p style="font-size:13px;color:#6B7280;margin:0 0 28px;">By <a href="/about" style="color:#09090B;font-weight:600;">${escapeHtml(guide.author || 'Rachit Khandelwal, Founder of AI HireFlow')}</a>${guide.datePublished ? ` &middot; Published ${escapeHtml(guide.datePublished)}` : ''}${guide.dateModified ? ` &middot; Updated ${escapeHtml(guide.dateModified)}` : ''}</p>
         ${guide.sections.map(sec => `
           <section style="margin-bottom:32px;">
             <h2 style="font-size:24px;font-weight:700;margin:0 0 12px;">${escapeHtml(sec.heading)}</h2>
@@ -741,6 +770,7 @@ function generateHtmlForGuidePage(templateHtml: string, guide: SEOGuideConfig, t
             ${sec.example ? `<div style="background:#FFFDF8;border:1.5px solid #141413;padding:16px;border-radius:4px;margin-top:12px;"><strong>${escapeHtml(sec.example.label)}</strong><p style="margin:8px 0 4px;font-size:13px;color:#B91C1C;">Before: ${escapeHtml(sec.example.before)}</p><p style="margin:0;font-size:13px;color:#15803D;">After: ${escapeHtml(sec.example.after)}</p></div>` : ''}
           </section>
         `).join('')}
+        ${guide.sources && guide.sources.length > 0 ? `<section aria-label="Sources and References" style="margin-top:28px;padding-top:20px;border-top:1px solid #DDD6C8;"><h2 style="font-size:16px;font-weight:700;margin:0 0 10px;">Sources &amp; References</h2><ul style="padding-left:18px;font-size:13px;line-height:1.7;">${guide.sources.map(s => `<li><a href="${escapeHtml(s.url)}" rel="noopener noreferrer">${escapeHtml(s.label)}</a></li>`).join('')}</ul></section>` : ''}
         <section aria-label="Frequently Asked Questions" style="margin-top:36px;">
           <h2 style="font-size:24px;font-weight:700;margin:0 0 14px;">Frequently Asked Questions</h2>
           <dl style="display:grid;gap:12px;">
@@ -760,58 +790,56 @@ function generateHtmlForGuidePage(templateHtml: string, guide: SEOGuideConfig, t
   return applyHeadMeta(templateHtml, {
     title: guide.title,
     description: guide.metaDescription,
-    keywords: guide.keywords,
     canonicalUrl,
+    ogType: isGuideArticle ? 'article' : 'website',
     ogImageAlt: `${guide.shortName} — AI HireFlow`,
     jsonLd,
     rootHtml: semanticRoot
   });
 }
 
-function buildSitemapXml(today: string): string {
+function buildSitemapXml(): string {
   const entries = [
     {
       loc: `${SITE_URL}/`,
-      lastmod: today,
-      changefreq: 'daily',
-      priority: '1.0',
-      imageTitle: 'AI HireFlow — Free ATS Resume Checker, Job Finder & Interview Prep'
+      lastmod: '2026-12-15',
+      imageTitle: 'AI HireFlow ATS Resume Checker — Free Score, Builder & Interview Prep'
+    },
+    {
+      loc: `${SITE_URL}/pricing`,
+      lastmod: '2026-12-15',
+      imageTitle: 'AI HireFlow Pricing (₹0 Free, ₹299 Pro, ₹599 Premium)'
+    },
+    {
+      loc: `${SITE_URL}/about`,
+      lastmod: '2026-12-15',
+      imageTitle: 'About AI HireFlow — Founder Rachit Khandelwal & Scoring Methodology'
     },
     ...featurePages.map(p => ({
       loc: `${SITE_URL}${p.path}`,
-      lastmod: today,
-      changefreq: p.changefreq,
-      priority: p.priority,
+      lastmod: '2026-12-15',
       imageTitle: p.title
     })),
     {
       loc: `${SITE_URL}/guides`,
-      lastmod: today,
-      changefreq: 'weekly',
-      priority: '0.90',
+      lastmod: '2026-12-15',
       imageTitle: 'ATS Resume, Campus Placement & Interview Guides — AI HireFlow'
     },
     ...SEO_GUIDES.map(g => ({
       loc: `${SITE_URL}${g.slug}`,
-      lastmod: today,
-      changefreq: 'weekly',
-      priority: g.slug.startsWith('/guides/') ? '0.85' : '0.92',
+      lastmod: g.dateModified || g.datePublished || '2026-12-01',
       imageTitle: g.title
     })),
     ...legalPages.map(p => ({
       loc: `${SITE_URL}${p.path}`,
-      lastmod: today,
-      changefreq: p.changefreq,
-      priority: p.priority,
+      lastmod: p.path === '/privacy' ? '2026-12-15' : '2026-09-15',
       imageTitle: null as string | null
     }))
   ];
 
   const urlsXml = entries.map(e => `  <url>
     <loc>${e.loc}</loc>
-    <lastmod>${e.lastmod}</lastmod>
-    <changefreq>${e.changefreq}</changefreq>
-    <priority>${e.priority}</priority>${e.imageTitle ? `
+    <lastmod>${e.lastmod}</lastmod>${e.imageTitle ? `
     <image:image>
       <image:loc>${OG_IMAGE_URL}</image:loc>
       <image:title>${escapeHtml(e.imageTitle)}</image:title>
@@ -862,6 +890,27 @@ export function generateAllSeoPages() {
   fs.writeFileSync(indexHtmlPath, homepageHtml, 'utf-8');
   console.log('✓ Pre-rendered crawlable Homepage HTML in dist/index.html');
 
+  // 1b. Pre-render public /pricing and /about pages
+  const pricingHtml = applyHeadMeta(rawTemplateHtml, {
+    title: 'Pricing (₹0 Free, ₹299 Pro, ₹599 Premium) — AI HireFlow ATS Resume Checker',
+    description: 'Simple, transparent INR pricing for AI HireFlow. Start free with 150 daily renewing AI credits, or upgrade to Pro (₹299/mo) or Premium (₹599/mo) via Razorpay.',
+    canonicalUrl: `${SITE_URL}/pricing`,
+    ogImageAlt: 'AI HireFlow INR Pricing Plans',
+    rootHtml: `<div style="min-height:100vh;background:#F8F9FA;color:#09090B;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">${buildNavHeaderHtml()}<main style="max-width:1040px;margin:0 auto;padding:56px 24px;"><h1 style="font-size:40px;font-weight:800;margin:0 0 16px;">AI HireFlow Pricing — Start Free with 150 Daily Credits</h1><p style="font-size:16px;color:#4B5563;margin:0 0 32px;">Transparent INR plans via Razorpay (UPI, cards, net banking): Free Plan (₹0 forever, 150 daily credits), Pro Plan (₹299/month), and Premium Plan (₹599/month).</p><a href="/dashboard" style="display:inline-block;background:#09090B;color:#FFFFFF;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;">Start Free Now &rarr;</a></main>${buildFooterHtml()}</div>`
+  });
+  writeRouteFiles(distDir, 'pricing', pricingHtml);
+  console.log('✓ Generated SEO page /pricing');
+
+  const aboutHtml = applyHeadMeta(rawTemplateHtml, {
+    title: 'About AI HireFlow — Founder, Scoring Rubric & Editorial Standards',
+    description: 'Meet Rachit Khandelwal, founder of AI HireFlow. Learn how our 4-pillar ATS scoring (40/25/20/15) works, our no-hallucination policy, and India DPDP Act privacy commitment.',
+    canonicalUrl: `${SITE_URL}/about`,
+    ogImageAlt: 'About AI HireFlow & Founder Rachit Khandelwal',
+    rootHtml: `<div style="min-height:100vh;background:#F8F9FA;color:#09090B;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">${buildNavHeaderHtml()}<main style="max-width:860px;margin:0 auto;padding:56px 24px;"><h1 style="font-size:40px;font-weight:800;margin:0 0 16px;">About AI HireFlow</h1><p style="font-size:16px;color:#4B5563;line-height:1.7;margin:0 0 20px;">AI HireFlow is an independent, candidate-first career platform founded in India by Rachit Khandelwal (rrachitkhandelwal@gmail.com). Every resume audit uses one transparent 4-category rubric: Core Technical &amp; Skill Match (40%), Measurable Impact &amp; Hard Metrics (25%), Role &amp; Domain Relevance (20%), and Structure &amp; ATS Parsability (15%).</p><p style="font-size:15px;color:#4B5563;line-height:1.7;">We never invent fake resume metrics and protect candidate resume data under India&rsquo;s DPDP Act, 2023.</p></main>${buildFooterHtml()}</div>`
+  });
+  writeRouteFiles(distDir, 'about', aboutHtml);
+  console.log('✓ Generated SEO page /about');
+
   // 2. Generate all 6 Core Public Feature SEO pages (+ backward-compatible alias static files)
   for (const page of featurePages) {
     const slug = page.path.replace(/^\//, '');
@@ -907,13 +956,13 @@ export function generateAllSeoPages() {
   }
   console.log(`✓ Generated noindex SPA fallbacks for ${privateAppRoutes.length} private workspace routes.`);
 
-  // 5. Generate fresh sitemap.xml with today's lastmod and image sitemap entries
-  const sitemapXml = buildSitemapXml(today);
+  // 5. Generate fresh sitemap.xml with real per-page lastmod dates (no changefreq/priority)
+  const sitemapXml = buildSitemapXml();
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   if (fs.existsSync(publicDir)) {
     fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   }
-  console.log(`✓ Updated sitemap.xml (lastmod=${today}, ${1 + featurePages.length + 1 + SEO_GUIDES.length + legalPages.length} canonical URLs).`);
+  console.log(`✓ Updated sitemap.xml (${3 + featurePages.length + 1 + SEO_GUIDES.length + legalPages.length} canonical URLs with per-page lastmod).`);
 }
 
 // Cross-platform direct-execution check (works on Windows, macOS, and Linux/Vercel)

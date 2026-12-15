@@ -69,9 +69,9 @@ export default function Navbar({ user }: NavbarProps) {
     { name: 'Resume Analyzer', path: '/resume-analyzer' },
     { name: 'Resume Editor', path: '/resume-editor' },
     { name: 'Job Finder', path: '/job-finder' },
-    { name: 'Job Tracker', path: '/job-tracker' },
     { name: 'Interview Prep', path: '/interview-lab' },
-    { name: 'Career Path', path: '/career-advisor' },
+    { name: 'Pricing', path: '/pricing' },
+    { name: 'About', path: '/about' },
   ];
 
   const navGroups = [

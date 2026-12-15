@@ -1,57 +1,5 @@
 User-agent: *
 Allow: /
-Allow: /resume-analyzer
-Allow: /resume-editor
-Allow: /job-finder
-Allow: /job-tracker
-Allow: /career-advisor
-Allow: /interview-lab
-Allow: /privacy
-Allow: /terms
-Allow: /refund
-Allow: /contact
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /.well-known/ai-agent.json
-Allow: /og-image.png
-Allow: /favicon.png
-Allow: /favicon.ico
-Allow: /favicon.svg
-Allow: /apple-touch-icon.png
-Disallow: /api/
-
-# Welcome AI Search & Autonomous Browser Agents (workspace pages carry HTML noindex to prevent duplicate SERPs while allowing user-directed AI agents to operate tools)
-User-agent: OAI-SearchBot
-Allow: /
-Disallow: /api/
-
-User-agent: ChatGPT-User
-Allow: /
-Disallow: /api/
-
-User-agent: GPTBot
-Allow: /
-Disallow: /api/
-
-User-agent: PerplexityBot
-Allow: /
-Disallow: /api/
-
-User-agent: Perplexity-User
-Allow: /
-Disallow: /api/
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /api/
-
-User-agent: Claude-Web
-Allow: /
-Disallow: /api/
-
-User-agent: Google-Extended
-Allow: /
 Disallow: /api/
 
 Sitemap: https://www.aihireflow.in/sitemap.xml
-Host: https://www.aihireflow.in

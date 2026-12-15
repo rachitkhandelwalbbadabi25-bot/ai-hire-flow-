@@ -8,6 +8,17 @@
   },
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "aihireflow.in"
+        }
+      ],
+      "destination": "https://www.aihireflow.in/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

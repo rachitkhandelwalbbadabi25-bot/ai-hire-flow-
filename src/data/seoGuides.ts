@@ -19,6 +19,10 @@ export interface SEOGuideConfig {
   h1: string;
   lead: string;
   readTime: string;
+  author?: string;
+  datePublished?: string;
+  dateModified?: string;
+  sources?: { label: string; url: string }[];
   primaryCta: {
     label: string;
     to: string;
@@ -136,12 +140,14 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/ats-resume-checker-freshers',
-    shortName: 'ATS Checker for Freshers',
+    shortName: 'Fresher Resume Audit',
     category: 'Tool Landing',
-    title: 'Free ATS Resume Checker for Freshers & Students (India 2026) | AI HireFlow',
-    metaDescription: 'Free ATS resume checker built for freshers, B.Tech/MCA/MBA students, and 0–2 year graduates in India. Check ATS score, missing skills, and project bullet impact.',
-    h1: 'Free ATS Resume Checker for Freshers & College Students',
-    lead: 'Check if your fresher resume passes Workday, Greenhouse, Lever, and Naukri ATS filters before campus placements or off-campus applications. Get a transparent 4-part score and truthful project bullet rewrites.',
+    title: 'Fresher & Campus Placement Resume Audit (India 2026) — AI HireFlow',
+    metaDescription: 'Audit your fresher or final-year college resume for B.Tech, BCA, MCA, and MBA campus placements in India. Score academic projects, internships, and single-column formatting.',
+    h1: 'Fresher & Campus Placement Resume Audit for Indian Graduates',
+    lead: 'Check whether your fresher resume follows single-column formatting practices that Workday, Greenhouse, Lever, and Naukri parse cleanly before campus placements or off-campus drives.',
+    datePublished: '2026-11-18',
+    dateModified: '2026-12-15',
     readTime: '5 min read + Free Tool',
     primaryCta: { label: 'Check My Fresher Resume Free', to: '/analyzer' },
     secondaryCta: { label: 'Build Single-Column Fresher Resume', to: '/editor' },
@@ -190,12 +196,14 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/software-engineer-resume-checker',
-    shortName: 'SDE ATS Resume Checker',
+    shortName: 'SDE Resume Review',
     category: 'Tool Landing',
-    title: 'Free ATS Resume Checker for Software Engineers & SDEs | AI HireFlow',
-    metaDescription: 'Audit your Software Engineer, Frontend, Backend, Full-Stack, or AI/ML resume against real JD requirements. Get technical skill gap checks and XYZ impact rewrites.',
-    h1: 'ATS Resume Checker Built for Software Engineers & SDEs',
-    lead: 'Evaluate your engineering resume like a Staff Engineer and technical recruiter. Detect missing stack keywords, measure system scale & latency metrics, and eliminate ATS parsing issues across Workday, Greenhouse, and Lever.',
+    title: 'Software Engineer (SDE) Resume Review & Tech Stack Audit — AI HireFlow',
+    metaDescription: 'Review your Software Engineer, Frontend, Backend, Full-Stack, or AI/ML resume against real JD requirements. Audit technical stack evidence and XYZ scale metrics.',
+    h1: 'Software Engineer (SDE) Resume Review & Tech Stack Audit',
+    lead: 'Evaluate your engineering resume like a Staff Engineer and technical recruiter. Detect missing stack keywords, measure system scale & latency metrics, and follow clean formatting practices for modern recruiting portals.',
+    datePublished: '2026-11-20',
+    dateModified: '2026-12-15',
     readTime: '5 min read + Free Tool',
     primaryCta: { label: 'Audit My SDE Resume Free', to: '/analyzer' },
     secondaryCta: { label: 'Practice Technical Mock Interview', to: '/interview' },
@@ -240,54 +248,98 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
     slug: '/guides/how-to-beat-ats-2026',
     shortName: 'How to Beat ATS in 2026',
     category: 'Resume Guide',
-    title: 'How to Beat ATS Resume Filters in 2026 (Workday, Greenhouse, Naukri) | AI HireFlow',
-    metaDescription: 'Complete 2026 guide to passing ATS resume screening on Workday, Greenhouse, Lever, Taleo, and Naukri. Formatting checklist, keyword rules, and free ATS audit tool.',
-    h1: 'How to Beat ATS Resume Filters in 2026: The Practical Checklist',
-    lead: 'Applicant Tracking Systems do not "auto-reject" resumes with a secret AI — they parse text into structured fields and rank candidates by recruiter search filters. Here is exactly how to make your resume parse cleanly and rank at the top.',
-    readTime: '6 min read',
-    primaryCta: { label: 'Test Your Resume Against ATS Free', to: '/analyzer' },
-    secondaryCta: { label: 'Use Single-Column ATS Builder', to: '/editor' },
+    title: 'How ATS Resume Screening Works in 2026: Formatting & Keyword Guide — AI HireFlow',
+    metaDescription: 'In-depth 2026 guide to ATS resume parsing on Workday, Greenhouse, Lever, iCIMS, and Naukri. Single-column formatting rules, Boolean search tips, real before/after rewrites, and sources.',
+    h1: 'How ATS Resume Screening Works in 2026: The Practical Formatting & Keyword Guide',
+    lead: 'Applicant Tracking Systems do not use a secret robot to auto-reject resumes — they extract text into searchable candidate fields so recruiters can filter, sort, and read applications at scale. Here is how modern ATS parsing works and how to structure your resume so neither parsers nor human recruiters miss your best work.',
+    readTime: '9 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-01',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'Greenhouse — Candidate & Resume Parsing Tips', url: 'https://www.greenhouse.com/blog/ats-resume-tips' },
+      { label: 'Workday — Recruiting & Candidate Profile Overview', url: 'https://www.workday.com/en-us/products/human-capital-management/recruiting.html' },
+      { label: 'SHRM — Talent Acquisition & Recruiting Technology', url: 'https://www.shrm.org/topics-tools/news/technology' }
+    ],
+    primaryCta: { label: 'Run a 4-Part Resume Audit Free', to: '/analyzer' },
+    secondaryCta: { label: 'Open Single-Column Resume Builder', to: '/editor' },
     sections: [
       {
-        heading: '1. How Modern ATS Parsers Actually Read Your PDF',
+        heading: '1. Myth vs. Reality: How ATS Parsers Actually Process Your Resume',
         paragraphs: [
-          'Platforms like Workday, Greenhouse, Lever, iCIMS, Taleo, and Naukri Recruiter extract raw text streams from your uploaded PDF or DOCX and map them into fields: Name, Contact Info, Work History, Skills, and Education.',
-          'When you use multi-column sidebars, tables, floating text boxes, or embedded icons, the PDF text extractor often merges lines from Column A and Column B together — corrupting your job titles and hiding your skills from recruiter keyword searches.'
+          'A persistent myth among job seekers is that Applicant Tracking Systems run a hidden AI judge that automatically deletes 75% of resumes before a human ever looks. In practice, enterprise platforms such as Workday, Greenhouse, Lever, iCIMS, Taleo, and Naukri Recruiter primarily act as structured databases and workflow engines.',
+          'When you upload a PDF or DOCX file, the system runs a text-extraction parser to map raw character streams into structured profile fields: Full Name, Contact Details, Employment History (Employer, Title, Dates), Education, and Skills. Recruiters then query that database using keyword filters, role-title filters, knockout questions (such as work authorization or years of experience), and manual review queues.',
+          'Where candidates genuinely lose interviews is not a mythical robot — it is broken text extraction and weak keyword alignment. If a multi-column layout causes your React and PostgreSQL experience to merge with your college dates or drop out of the Skills field entirely, you simply will not appear when a recruiter searches their pipeline.'
         ],
         bullets: [
-          'Use a single-column layout with clear left-aligned margins (0.5–0.75 in).',
-          'Keep contact details in the main document body — not inside Word headers or footers (which some parsers skip).',
-          'Use standard section names: Summary, Experience, Projects, Skills, Education.',
-          'Export a text-selectable PDF (test by pressing Ctrl+A and copying text into Notepad — if it scrambles, ATS will scramble it too).'
+          'Use a clean single-column layout with standard left-aligned margins (0.5 to 0.75 inches) so text flows strictly top-to-bottom.',
+          'Place your name, phone number, email, LinkedIn, and GitHub inside the main document body rather than Word headers or footers, which older parsers frequently skip.',
+          'Stick to conventional section labels: Summary, Experience, Projects, Skills, and Education instead of creative titles like "My Journey" or "Toolbox".',
+          'Run the 5-second copy-paste check: open your exported PDF, press Ctrl+A and Ctrl+C, and paste into Notepad or VS Code. If lines jump across columns or words lose spaces, ATS text extractors will struggle too.'
         ]
       },
       {
-        heading: '2. Exact Keyword Matching vs. Keyword Stuffing',
+        heading: '2. File Format, Typography & Structural Traps to Avoid',
         paragraphs: [
-          'Recruiters search ATS databases using Boolean queries like ("React" OR "Next.js") AND "TypeScript" AND "REST". Include both the full phrase and common acronym where relevant (e.g., "Amazon Web Services (AWS)", "Continuous Integration (CI/CD)").',
-          'Never hide white-text keywords in your resume — modern ATS viewers strip text styling and display hidden keywords in plain black text directly to the recruiter.'
+          'In 2026, a clean, text-selectable PDF generated from a word processor, LaTeX, or a single-column web builder is widely accepted across modern recruiting portals while locking in your exact typography and spacing. However, scanned image PDFs (or design-tool exports where text is rasterized into outlines) return blank text to parsers and should never be used.',
+          'If an older enterprise portal explicitly asks for Microsoft Word (.docx), submit a clean single-column DOCX without nested tables. Avoid skill-rating progress bars (e.g., "Python: 4/5 stars"), icons replacing text labels, and two-column sidebar templates exported from graphic design apps.'
+        ],
+        bullets: [
+          'Use standard, readable fonts such as Inter, Plus Jakarta Sans, Calibri, Arial, Georgia, or Garamond at 10–11pt for body text and 13–15pt for section headings.',
+          'Format employment dates consistently on the right side using standard month-year notation (e.g., "Jun 2024 – Present" or "06/2024 – 12/2025") so duration calculators compute your total experience accurately.',
+          'Avoid embedding tables, floating text boxes, headshots (for tech/corporate roles in India and the US), or decorative charts inside your resume.'
         ]
       },
       {
-        heading: '3. Quantify Every Top Bullet With Verifiable Scope',
+        heading: '3. Boolean Recruiter Search & Natural Keyword Alignment',
         paragraphs: [
-          'Once your resume passes ATS parsing and keyword filters, a human recruiter spends 7–15 seconds scanning your top bullets. Numbers act as visual anchors that immediately signal real ownership.'
+          'Recruiters and sourcing specialists regularly filter high-volume applicant pools using Boolean search strings such as ("React" OR "Next.js") AND "TypeScript" AND ("REST" OR "GraphQL"). If a job description explicitly requires TypeScript and PostgreSQL and you worked with both, writing only "modern web stack" or "relational databases" hides your real qualifications from exact-match filters.',
+          'A reliable practice is to include both the full term and its standard industry acronym at least once in context — for example, "Amazon Web Services (AWS)", "Continuous Integration / Continuous Deployment (CI/CD)", or "Structured Query Language (SQL)". Always weave keywords into concrete experience and project bullets rather than dumping an uncontextualized wall of 60 buzzwords at the bottom of the page.',
+          'Never attempt adversarial tricks like white-colored hidden text or microscopic font keyword stuffing. Modern ATS previewers strip styling and render hidden text visibly in plain black, which immediately flags an application for manual rejection.'
         ],
         example: {
-          label: 'ATS-Friendly + Recruiter-Ready Rewrite',
+          label: 'Keyword-Aligned Engineering Bullet (Before vs. After)',
+          before: 'Worked on backend services and cloud deployment for our web platform.',
+          after: 'Engineered Node.js and TypeScript REST APIs backed by PostgreSQL and Redis caching, deployed via Docker and GitHub Actions CI/CD on AWS ECS to serve 85,000 monthly active users.'
+        }
+      },
+      {
+        heading: '4. Passing the 10-Second Human Recruiter Scan With Quantified Impact',
+        paragraphs: [
+          'Passing ATS text extraction only gets your resume onto a recruiter’s screen. Once there, hiring managers and recruiters typically spend 7 to 15 seconds scanning the top third of page one before deciding whether to read further. Duty-based bullets ("Responsible for managing...", "Assisted with...") blend together because they describe a job description rather than your personal outcome.',
+          'Structure your strongest bullets using the Google XYZ formula: Accomplished [X] as measured by [Y], by doing [Z]. Even if you are a fresher or student without revenue metrics, you can quantify latency reductions, test coverage, dataset size, user count, build time saved, or bug count resolved.'
+        ],
+        example: {
+          label: 'Quantified DevOps / Full-Stack Rewrite',
           before: 'Responsible for managing CI/CD pipelines and helping the team deploy faster to AWS.',
           after: 'Automated Docker and GitHub Actions CI/CD pipelines on AWS ECS, reducing production deployment time from 45 minutes to 8 minutes across 6 microservices.'
         }
+      },
+      {
+        heading: '5. How AI HireFlow Audits Your Resume (Transparent 4-Pillar Rubric)',
+        paragraphs: [
+          'When you run a scan in AI HireFlow, we do not hand you an opaque black-box percentage. Every audit is calculated across four fixed, weighted categories so you can see exactly which dimension needs work:',
+          '1. Core Technical & Skill Match (40%): Measures explicit and contextual overlap between your documented skills and the target job description. 2. Measurable Impact & Hard Metrics (25%): Evaluates whether your bullets show concrete outcomes, scale, or percentages anchored in your real work. 3. Role & Domain Relevance (20%): Checks title alignment, seniority scope, and domain fit. 4. Structure & ATS Parsability (15%): Audits single-column flow, section hierarchy, date consistency, and clean text extractability.'
+        ],
+        bullets: [
+          'Tailor your top 3 experience or project bullets and your Skills section for each high-priority role instead of sending one generic PDF to 100 portals.',
+          'Keep fresher and early-career resumes strictly to 1 page; experienced engineers (5+ years) may use 2 pages only if every bullet carries measurable scope.',
+          'Always verify links (GitHub, live portfolio, LinkedIn) are clickable and lead to active, clean profiles.'
+        ]
       }
     ],
     faqs: [
       {
         q: 'Should I submit a PDF or DOCX for ATS systems in 2026?',
-        a: 'A clean, single-column, text-selectable PDF works smoothly across 99% of modern ATS platforms (Greenhouse, Lever, Workday, Naukri) while preserving your exact typography. Only upload DOCX if a legacy portal explicitly requests it.'
+        a: 'A clean, single-column, text-selectable PDF works reliably across modern ATS platforms like Greenhouse, Lever, Workday, iCIMS, and Naukri while preserving your exact layout. Upload DOCX only when a specific application portal explicitly requests a Word document.'
       },
       {
         q: 'Do ATS systems reject resumes with color or bold text?',
-        a: 'No. Standard bold headings, clean bullet points, and subtle accent colors are completely fine. Only structural traps like tables, text boxes, graphics, and multi-column layouts break parsing.'
+        a: 'No. Standard bold headings, clean bullet points, and restrained accent colors do not break parsing. Structural traps — such as multi-column sidebars, tables, floating text boxes, and text embedded inside images — are what cause parsing errors.'
+      },
+      {
+        q: 'What is a good ATS resume score before applying?',
+        a: 'Aim for 75+ on a transparent weighted rubric with strong overlap on the role’s core technical skills and clean single-column parsability. Chasing 100% by stuffing unrelated keywords hurts human readability.'
       }
     ],
     relatedSlugs: ['/ats-resume-checker-freshers', '/software-engineer-resume-checker', '/guides/xyz-resume-bullet-examples']
@@ -401,18 +453,13 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/data-analyst-resume-checker',
-    shortName: 'Data Analyst Resume Checker',
+    shortName: 'Data Analyst Resume Grader',
     category: 'Tool Landing',
-    title: 'Free Data Analyst & Data Science ATS Resume Checker — AI HireFlow',
-    metaDescription: 'Check your Data Analyst, Business Analyst, or Data Scientist resume against ATS filters free. Audit SQL, Python, Power BI, Tableau & quantified business impact.',
-    keywords: [
-      'data analyst resume checker',
-      'free ats resume checker data analyst',
-      'data science resume ats score',
-      'sql python power bi resume keywords',
-      'business analyst resume checker india'
-    ],
-    h1: 'Free Data Analyst & Data Science ATS Resume Checker',
+    title: 'Data Analyst & SQL/BI Portfolio Resume Grader — AI HireFlow',
+    metaDescription: 'Grade your Data Analyst, Business Analyst, or Data Scientist resume for SQL, Python, Power BI, Tableau, and quantified analytics impact.',
+    h1: 'Data Analyst & BI Portfolio Resume Grader',
+    datePublished: '2026-11-22',
+    dateModified: '2026-12-15',
     lead: 'Data Analyst and Data Science roles receive hundreds of applications within hours. Audit your SQL, Python, Power BI, Tableau, Excel, and experimentation keywords against real job descriptions in seconds.',
     readTime: 'Interactive Tool',
     primaryCta: { label: 'Scan Data Analyst Resume Free', to: '/analyzer?targetRole=Data%20Analyst' },
@@ -422,7 +469,7 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
         heading: 'What Recruiters & ATS Parsers Look For in Data Analyst Resumes',
         paragraphs: [
           'Generic statements like "analyzed data and created dashboards" fail both ATS keyword filters and hiring manager screens. Recruiters scan for specific tooling paired with business decisions unlocked.',
-          'AI HireFlow checks your Data Analyst resume against target job descriptions across four transparent pillars: Technical Stack Match (40%), Business & Analytical Impact (30%), Role Seniority (15%), and Single-Column ATS Readability (15%).'
+          'AI HireFlow checks your Data Analyst resume against target job descriptions across four transparent pillars: Core Technical & Skill Match (40%), Measurable Impact & Hard Metrics (25%), Role & Domain Relevance (20%), and Structure & ATS Parsability (15%).'
         ],
         bullets: [
           'Core Query & BI Stack: SQL (CTEs, window functions, PostgreSQL/BigQuery), Excel (Pivot Tables, VBA), Power BI (DAX, Power Query), Tableau, Looker.',
@@ -456,18 +503,13 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
   },
   {
     slug: '/product-manager-resume-checker',
-    shortName: 'Product Manager Resume Checker',
+    shortName: 'PM & APM Resume Review',
     category: 'Tool Landing',
-    title: 'Free Product Manager (PM & APM) ATS Resume Checker — AI HireFlow',
-    metaDescription: 'Audit your Product Manager, APM, or Growth PM resume free. Check PRD, funnel metrics, A/B testing, roadmap ownership & ATS score with AI HireFlow.',
-    keywords: [
-      'product manager resume checker',
-      'apm resume ats checker india',
-      'pm resume bullet rewriter',
-      'product management ats keywords',
-      'free product manager resume review'
-    ],
-    h1: 'Free Product Manager & APM ATS Resume Checker',
+    title: 'Product Manager (PM & APM) Resume & Metrics Review — AI HireFlow',
+    metaDescription: 'Review your Product Manager, APM, or Growth PM resume for PRD ownership, funnel metrics, A/B testing, and measurable ARR impact.',
+    h1: 'Product Manager & APM Resume Metrics Review',
+    datePublished: '2026-11-24',
+    dateModified: '2026-12-15',
     lead: 'Product hiring managers reject resumes that read like project coordinator checklists. Verify that your PM or APM resume proves customer discovery, prioritization trade-offs, cross-functional shipping, and measurable business lift.',
     readTime: 'Interactive Tool',
     primaryCta: { label: 'Check PM Resume Free', to: '/analyzer?targetRole=Product%20Manager' },
@@ -513,16 +555,11 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
     slug: '/resume-vs-job-description-matcher',
     shortName: 'Resume vs JD Matcher',
     category: 'Tool Landing',
-    title: 'Free Resume to Job Description Matcher & Keyword Scanner — AI HireFlow',
-    metaDescription: 'Compare your resume against any job description free. Find missing ATS keywords, check your match percentage, and get evidence-based bullet rewrites in seconds.',
-    keywords: [
-      'resume vs job description matcher',
-      'check resume against job description free',
-      'resume keyword scanner free',
-      'ats keyword match checker',
-      'tailor resume to job description ai'
-    ],
-    h1: 'Free Resume to Job Description Matcher & ATS Keyword Scanner',
+    title: 'Resume vs Job Description Keyword Gap Matcher — AI HireFlow',
+    metaDescription: 'Compare your resume side-by-side against any job description. Find missing required skills, check keyword overlap, and get evidence-based bullet rewrites.',
+    h1: 'Resume vs Job Description Keyword Gap Matcher',
+    datePublished: '2026-11-25',
+    dateModified: '2026-12-15',
     lead: 'Sending the exact same resume to every role is the fastest way to get filtered out. Compare your resume side-by-side against any job description to uncover missing hard skills, phrasing gaps, and instant tailoring edits.',
     readTime: 'Interactive Tool',
     primaryCta: { label: 'Match Resume to JD Free', to: '/analyzer' },
@@ -741,49 +778,50 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
     slug: '/ai-hireflow-vs-jobscan-resume-worded',
     shortName: 'AI HireFlow vs Jobscan & Resume Worded',
     category: 'Comparison',
-    title: 'AI HireFlow vs Jobscan vs Resume Worded (2026 Free Alternative)',
-    metaDescription: 'Looking for a free Jobscan or Resume Worded alternative in 2026? Compare ATS scoring, daily free credits, single-column PDF builder, job matching & INR pricing.',
-    keywords: [
-      'free jobscan alternative',
-      'free resume worded alternative',
-      'teal alternative india',
-      'best free ats resume checker 2026',
-      'ai hireflow vs jobscan'
+    title: 'AI HireFlow vs Jobscan vs Resume Worded (Dec 2026 Comparison)',
+    metaDescription: 'Side-by-side Dec 2026 comparison of AI HireFlow, Jobscan, and Resume Worded across daily free credits, transparent 4-part scoring, single-column PDF builder, and INR pricing.',
+    h1: 'AI HireFlow vs Jobscan vs Resume Worded (December 2026 Comparison)',
+    lead: 'Comparing resume optimization tools should be transparent. As of December 2026, legacy US-priced tools such as Jobscan and Resume Worded typically gate unlimited scans behind monthly USD subscriptions (see official pricing pages below), while AI HireFlow offers 150 renewing daily free credits plus INR plans starting at ₹299/month.',
+    readTime: '6 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-05',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'Jobscan Official Pricing (as of Dec 2026)', url: 'https://www.jobscan.co/pricing' },
+      { label: 'Resume Worded Official Pricing (as of Dec 2026)', url: 'https://resumeworded.com/pricing' },
+      { label: 'AI HireFlow Pricing & Free Daily Credits', url: 'https://www.aihireflow.in/pricing' }
     ],
-    h1: 'AI HireFlow vs Jobscan vs Resume Worded: Best Free ATS Alternative (2026)',
-    lead: 'Most popular ATS checkers lock detailed keyword reports behind $39–$49/month USD subscriptions after just 2–5 lifetime scans. Here is an honest side-by-side look at how AI HireFlow compares for global and Indian job seekers.',
-    readTime: '5 min read',
     primaryCta: { label: 'Try AI HireFlow Free (150 Credits/Day)', to: '/analyzer' },
-    secondaryCta: { label: 'Explore All Career Tools', to: '/dashboard' },
+    secondaryCta: { label: 'View Transparent INR Pricing', to: '/pricing' },
     sections: [
       {
-        heading: 'Why Job Seekers Switch to AI HireFlow in 2026',
+        heading: 'Why Job Seekers Choose AI HireFlow in 2026',
         paragraphs: [
-          'Instead of paying separately for an ATS scanner, a resume builder, a job tracker spreadsheet, and a mock interview coach, AI HireFlow combines the full job-search workflow in one workspace with 150 renewing daily free AI credits.',
-          'Every ATS score is broken into four transparent categories — Technical Skills (40%), Quantified Impact (30%), Role Seniority (15%), and ATS Readability (15%) — so you always know WHY your score moved.'
+          'Instead of paying separately for a resume scanner, a resume builder, a job tracker spreadsheet, and a mock interview coach, AI HireFlow combines the full job-search workflow in one workspace with 150 renewing daily free AI credits.',
+          'Every ATS score uses one consistent, transparent four-category rubric: Core Technical & Skill Match (40%), Measurable Impact & Hard Metrics (25%), Role & Domain Relevance (20%), and Structure & ATS Parsability (15%) — so you always know exactly why your score changed.'
         ],
         bullets: [
-          'Daily Renewing Free Tier: 150 free AI credits every single day (no credit card required), compared to strict 2–5 total free scan caps on legacy tools.',
-          'Evidence-Grounded XYZ Rewrites: Upgrades weak bullets using your real projects without hallucinating fake revenue numbers.',
-          'All-in-One Career Suite: Includes Single-Column ATS PDF Editor, Live Semantic Job Finder, Kanban Job Tracker, Campus Placement Prep, Recruiter Outreach Hub, and AI Mock Interview Lab.',
-          'Student & India-Friendly Pricing: Optional Pro plan starts at ₹299/month (~$3.50) via Razorpay instead of $49/month USD paywalls.'
+          'Daily Renewing Free Tier: 150 free AI credits every day (no credit card required), compared to limited free-tier scan caps on legacy tools (as of Dec 2026).',
+          'Evidence-Grounded XYZ Rewrites: Upgrades weak bullets using your actual project and work evidence without fabricating metrics.',
+          'Connected Career Suite: Single-Column ATS PDF Editor, Live Semantic Job Finder, Kanban Job Tracker, Campus Placement Prep, Recruiter Outreach Hub, and AI Mock Interview Lab.',
+          'India-Friendly INR Pricing: Free forever tier (₹0), optional Pro plan at ₹299/month, and Premium plan at ₹599/month via Razorpay — published transparently on our Pricing page.'
         ]
       },
       {
         heading: 'When Another Tool Might Still Fit You',
         paragraphs: [
-          'If you specifically want a LinkedIn Chrome extension exclusively for LinkedIn profile headline grading, Resume Worded has a dedicated LinkedIn review module. If you want an end-to-end free-to-start ATS checker, single-column resume builder, live job matcher, campus prep, and AI mock interview platform in one place, AI HireFlow is built for you.'
+          'If you specifically want a standalone LinkedIn profile grading extension, Resume Worded offers a dedicated LinkedIn review tool. If you want an end-to-end free-to-start ATS resume checker, single-column PDF builder, live job matcher, campus prep, and AI mock interview platform with transparent INR pricing, AI HireFlow is built for you.'
         ]
       }
     ],
     faqs: [
       {
-        q: 'Is AI HireFlow completely free to use as a Jobscan alternative?',
-        a: 'Yes. Every account receives 150 free AI credits that refresh daily, allowing you to scan resumes against job descriptions, rewrite bullets, build ATS PDFs, and practice mock interviews without adding a payment card.'
+        q: 'Is AI HireFlow free to start without a credit card?',
+        a: 'Yes. Every account receives 150 free AI credits that refresh daily, allowing you to scan resumes against job descriptions, rewrite bullets, build single-column PDFs, and practice mock interviews without adding a payment card.'
       },
       {
-        q: 'Does AI HireFlow support Workday, Greenhouse, Lever, and Taleo ATS formats?',
-        a: 'Yes. Our Resume Analyzer checks single-column hierarchy and standard headings tested against Workday, Greenhouse, Lever, iCIMS, and Taleo, and our Resume Editor exports clean text-selectable vector PDFs.'
+        q: 'How does AI HireFlow handle formatting for Workday, Greenhouse, Lever, iCIMS, and Taleo?',
+        a: 'Our Resume Analyzer and single-column Resume Editor follow formatting practices that systems like Workday, Greenhouse, Lever, iCIMS, and Taleo parse reliably — single-column text flow, standard section headings, consistent date formatting, and text-selectable vector PDFs.'
       }
     ],
     relatedSlugs: ['/resume-vs-job-description-matcher', '/guides/how-to-beat-ats-2026', '/ats-resume-checker-freshers']

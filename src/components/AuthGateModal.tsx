@@ -133,7 +133,7 @@ export default function AuthGateModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-            className="relative z-10 w-full max-w-md max-h-[90dvh] overflow-y-auto bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xl rounded-2xl"
+            className="relative z-10 w-full max-w-md max-h-[90dvh] overflow-y-auto bg-[var(--hf-surface)] border border-[var(--hf-border)] hf-glow-frame shadow-2xl rounded-2xl"
           >
             {/* Header strip */}
             <div className="px-5 py-4 border-b border-[var(--hf-border)] flex items-center justify-between">
@@ -158,7 +158,7 @@ export default function AuthGateModal({
               <div className="space-y-1.5">
                 <h2
                   id="auth-gate-title"
-                  className="font-serif-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--hf-text)] leading-snug"
+                  className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--hf-text)] leading-snug"
                 >
                   Sign in to {actionLabel}
                 </h2>
@@ -172,7 +172,7 @@ export default function AuthGateModal({
                 type="button"
                 onClick={handleGoogleSignIn}
                 disabled={isSubmitting}
-                className="hf-btn-primary w-full min-h-[44px] text-xs sm:text-sm font-semibold gap-2 disabled:opacity-60 cursor-pointer"
+                className="hf-btn-primary hf-specular-sweep w-full min-h-[44px] text-xs sm:text-sm font-semibold gap-2 disabled:opacity-60 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
@@ -206,13 +206,20 @@ export default function AuthGateModal({
                     setInfoMsg(null);
                   }}
                   aria-pressed={authTab === 'signin'}
-                  className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  className={`relative py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                     authTab === 'signin'
-                      ? 'bg-[var(--hf-surface)] text-[var(--hf-text)] shadow-2xs border border-[var(--hf-border)]'
+                      ? 'text-[var(--hf-text)]'
                       : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]'
                   }`}
                 >
-                  Sign in
+                  {authTab === 'signin' && (
+                    <motion.span
+                      layoutId="auth-tab-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs"
+                    />
+                  )}
+                  <span className="relative z-10">Sign in</span>
                 </button>
                 <button
                   type="button"
@@ -222,13 +229,20 @@ export default function AuthGateModal({
                     setInfoMsg(null);
                   }}
                   aria-pressed={authTab === 'signup'}
-                  className={`py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  className={`relative py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                     authTab === 'signup'
-                      ? 'bg-[var(--hf-surface)] text-[var(--hf-text)] shadow-2xs border border-[var(--hf-border)]'
+                      ? 'text-[var(--hf-text)]'
                       : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]'
                   }`}
                 >
-                  Create account
+                  {authTab === 'signup' && (
+                    <motion.span
+                      layoutId="auth-tab-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs"
+                    />
+                  )}
+                  <span className="relative z-10">Create account</span>
                 </button>
               </div>
 

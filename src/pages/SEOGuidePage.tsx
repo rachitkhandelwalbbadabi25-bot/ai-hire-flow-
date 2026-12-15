@@ -3,7 +3,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ChevronRight, CheckCircle2, BookOpen, Sparkles } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { SEO_GUIDE_BY_SLUG, SEOGuideConfig } from '../data/seoGuides';
-import { SpotlightCard, FadeInSection } from '../components/AnimatedPrimitives';
+import {
+  SpotlightCard,
+  FadeInSection,
+  BlurFade,
+  AnimatedGridBeams,
+} from '../components/AnimatedPrimitives';
 
 interface SEOGuidePageProps {
   slug: string;
@@ -99,27 +104,28 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
       <SEOHead
         title={guide.title}
         description={guide.metaDescription}
-        keywords={guide.keywords}
         canonicalPath={guide.slug}
         ogType={isGuideArticle ? 'article' : 'website'}
         ogImageAlt={`${guide.shortName} — AI HireFlow`}
         jsonLd={jsonLd}
       />
 
-      {/* Editorial Hero */}
-      <section className="relative pt-24 sm:pt-32 pb-14 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)] overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask" aria-hidden="true" />
+      {/* Precision Editorial Hero */}
+      <section className="relative pt-24 sm:pt-32 pb-14 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)] hf-dark-horizon overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask opacity-80" aria-hidden="true" />
+        <AnimatedGridBeams />
+
         <div className="relative z-10 max-w-4xl mx-auto">
           <nav aria-label="Breadcrumb" className="mb-5">
             <ol className="inline-flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[var(--hf-text-muted)]">
               <li>
-                <Link to="/" className="hover:text-[var(--hf-cta)] transition-colors">Home</Link>
+                <Link to="/" className="hover:text-[var(--hf-text)] transition-colors">Home</Link>
               </li>
               <li aria-hidden="true"><ChevronRight className="w-3 h-3" /></li>
               {isGuideArticle && (
                 <>
                   <li>
-                    <Link to="/guides" className="hover:text-[var(--hf-cta)] transition-colors">Guides</Link>
+                    <Link to="/guides" className="hover:text-[var(--hf-text)] transition-colors">Guides</Link>
                   </li>
                   <li aria-hidden="true"><ChevronRight className="w-3 h-3" /></li>
                 </>
@@ -128,64 +134,88 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
             </ol>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--hf-surface-secondary)] border-[1.5px] border-[var(--hf-ink-border)] shadow-[2px_2px_0px_var(--hf-shadow-color)] rounded-sm mb-4">
-            <BookOpen className="w-3.5 h-3.5 text-[var(--hf-cta)]" />
-            <span className="font-sans text-xs font-semibold text-[var(--hf-text)]">
-              {guide.category} · {guide.readTime}
-            </span>
-          </div>
+          <BlurFade delay={0.04}>
+            <div className="hf-badge mb-5">
+              <BookOpen className="w-3.5 h-3.5 text-[var(--hf-cta)]" />
+              <span>{guide.category} · {guide.readTime}</span>
+            </div>
+          </BlurFade>
 
-          <h1 className="font-serif-display text-3xl sm:text-5xl font-normal tracking-tight text-[var(--hf-text)] leading-[1.1] mb-4">
-            {guide.h1}
-          </h1>
+          <BlurFade delay={0.08}>
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[var(--hf-text)] leading-[1.08] mb-4">
+              {guide.h1}
+            </h1>
+          </BlurFade>
 
-          <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] leading-relaxed max-w-2xl mb-5">
-            {guide.lead}
-          </p>
+          <BlurFade delay={0.12}>
+            <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] leading-relaxed max-w-2xl mb-6">
+              {guide.lead}
+            </p>
+          </BlurFade>
 
           {(isGuideArticle || guide.author || guide.dateModified) && (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--hf-text-muted)] mb-7 pb-5 border-b border-[var(--hf-border)]">
-              <span>
-                By{' '}
-                <Link to="/about" className="font-semibold text-[var(--hf-text)] hover:underline">
-                  {guide.author || 'Rachit Khandelwal, Founder of AI HireFlow'}
-                </Link>
-              </span>
-              {guide.datePublished && (
-                <span>
-                  Published <time dateTime={guide.datePublished}>{guide.datePublished}</time>
+            <BlurFade delay={0.14}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[var(--hf-text-muted)] mb-7 pb-5 border-b border-[var(--hf-border)]">
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] font-mono text-[9px] font-bold text-[var(--hf-text)] inline-flex items-center justify-center">
+                    RK
+                  </span>
+                  <span>
+                    By{' '}
+                    <Link to="/about" className="font-semibold text-[var(--hf-text)] hover:underline">
+                      {guide.author || 'Rachit Khandelwal, Founder of AI HireFlow'}
+                    </Link>
+                  </span>
                 </span>
-              )}
-              {guide.dateModified && (
-                <span>
-                  Updated <time dateTime={guide.dateModified}>{guide.dateModified}</time>
-                </span>
-              )}
-            </div>
+                {guide.datePublished && (
+                  <>
+                    <span aria-hidden="true" className="text-[var(--hf-border-hover)]">·</span>
+                    <span>
+                      Published <time dateTime={guide.datePublished}>{guide.datePublished}</time>
+                    </span>
+                  </>
+                )}
+                {guide.dateModified && (
+                  <>
+                    <span aria-hidden="true" className="text-[var(--hf-border-hover)]">·</span>
+                    <span>
+                      Updated <time dateTime={guide.dateModified}>{guide.dateModified}</time>
+                    </span>
+                  </>
+                )}
+              </div>
+            </BlurFade>
           )}
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <Link to={guide.primaryCta.to} className="hf-btn-primary min-h-[46px] px-6 w-full sm:w-auto gap-2">
-              <span>{guide.primaryCta.label}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link to={guide.secondaryCta.to} className="hf-btn-secondary min-h-[46px] px-5 w-full sm:w-auto">
-              {guide.secondaryCta.label}
-            </Link>
-          </div>
+          <BlurFade delay={0.16}>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <Link to={guide.primaryCta.to} className="hf-btn-primary hf-specular-sweep min-h-[46px] px-6 w-full sm:w-auto gap-2">
+                <span>{guide.primaryCta.label}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to={guide.secondaryCta.to} className="hf-btn-secondary min-h-[46px] px-5 w-full sm:w-auto">
+                {guide.secondaryCta.label}
+              </Link>
+            </div>
+          </BlurFade>
         </div>
       </section>
 
       {/* Deep Guide Content */}
-      <article className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)]">
+      <article className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)]">
         <div className="max-w-4xl mx-auto space-y-12">
           {guide.sections.map((section, idx) => (
-            <FadeInSection key={idx} delay={idx * 0.05} className="space-y-4">
-              <h2 className="font-serif-display text-2xl sm:text-3xl font-normal tracking-tight text-[var(--hf-text)]">
-                {section.heading}
-              </h2>
+            <FadeInSection key={idx} delay={Math.min(idx * 0.04, 0.2)} className="space-y-4">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-[11px] font-semibold text-[var(--hf-cta)] shrink-0">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--hf-text)] leading-snug">
+                  {section.heading}
+                </h2>
+              </div>
               {section.paragraphs.map((para, pIdx) => (
-                <p key={pIdx} className="text-sm sm:text-base text-[var(--hf-text-secondary)] leading-relaxed">
+                <p key={pIdx} className="text-sm sm:text-[15px] text-[var(--hf-text-secondary)] leading-relaxed">
                   {para}
                 </p>
               ))}
@@ -193,7 +223,10 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
               {section.bullets && section.bullets.length > 0 && (
                 <ul className="space-y-2.5 pt-1">
                   {section.bullets.map((b, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-2.5 text-sm text-[var(--hf-text)] bg-[var(--hf-surface)] border border-[var(--hf-border)] p-3.5 rounded-sm">
+                    <li
+                      key={bIdx}
+                      className="flex items-start gap-3 text-sm text-[var(--hf-text)] bg-[var(--hf-surface)] border border-[var(--hf-border)] hover:border-[var(--hf-border-hover)] transition-colors p-4 rounded-xl"
+                    >
                       <CheckCircle2 className="w-4 h-4 text-[var(--hf-success)] shrink-0 mt-0.5" />
                       <span className="leading-relaxed">{b}</span>
                     </li>
@@ -202,21 +235,27 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
               )}
 
               {section.example && (
-                <div className="hf-card p-5 sm:p-6 space-y-4 mt-4">
+                <div className="hf-card hf-glow-frame p-5 sm:p-6 space-y-4 mt-4">
                   <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--hf-border)]">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[var(--hf-cta)]">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--hf-cta)]">
                       <Sparkles className="w-3.5 h-3.5" />
                       {section.example.label}
                     </span>
-                    <span className="text-[11px] font-mono text-[var(--hf-text-muted)]">Before → After</span>
+                    <span className="text-[11px] font-mono text-[var(--hf-text-muted)] px-2 py-0.5 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)]">
+                      Before → After
+                    </span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-sm bg-[var(--hf-error-bg)] border border-[var(--hf-error)]/30 space-y-1.5">
-                      <span className="font-mono text-[10px] font-bold uppercase text-[var(--hf-error)] block">Weak / Generic</span>
+                    <div className="p-4 rounded-xl bg-[var(--hf-error-bg)] border border-[var(--hf-error)]/25 space-y-1.5">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--hf-error)] block">
+                        Weak / Generic
+                      </span>
                       <p className="text-xs sm:text-sm text-[var(--hf-text)] leading-relaxed">{section.example.before}</p>
                     </div>
-                    <div className="p-4 rounded-sm bg-[var(--hf-mint)] border border-[var(--hf-success)]/40 space-y-1.5">
-                      <span className="font-mono text-[10px] font-bold uppercase text-[var(--hf-success)] block">High-Impact Upgrade</span>
+                    <div className="p-4 rounded-xl bg-[var(--hf-mint)] border border-[var(--hf-success)]/30 space-y-1.5">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--hf-success)] block">
+                        High-Impact Upgrade
+                      </span>
                       <p className="text-xs sm:text-sm text-[var(--hf-text)] font-medium leading-relaxed">{section.example.after}</p>
                     </div>
                   </div>
@@ -227,7 +266,7 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
 
           {guide.sources && guide.sources.length > 0 && (
             <div className="pt-8 border-t border-[var(--hf-border)] space-y-3">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--hf-text)]">
+              <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--hf-text-muted)]">
                 Sources &amp; References
               </h2>
               <ul className="space-y-2 text-xs sm:text-sm text-[var(--hf-text-secondary)]">
@@ -250,30 +289,41 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
       </article>
 
       {/* FAQs (All answers kept in crawlable DOM) */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)] bg-[var(--hf-surface)]">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 border-b border-[var(--hf-border)] bg-[var(--hf-surface)]/50">
         <div className="max-w-3xl mx-auto space-y-6">
           <div>
-            <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-1.5">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--hf-cta)] block mb-1.5">
               Common questions
             </span>
-            <h2 className="font-serif-display text-2xl sm:text-3xl font-normal text-[var(--hf-text)]">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--hf-text)]">
               Frequently Asked Questions
             </h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {guide.faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={idx} className="hf-card overflow-hidden">
+                <div
+                  key={idx}
+                  className={`hf-card overflow-hidden transition-colors ${
+                    isOpen ? 'border-[var(--hf-border-hover)]' : ''
+                  }`}
+                >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full min-h-[52px] p-4 sm:p-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span className="font-serif-display text-base font-semibold text-[var(--hf-text)]">{faq.q}</span>
-                    <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[var(--hf-cta)]' : ''}`} />
+                    <span className="text-sm sm:text-base font-semibold tracking-tight text-[var(--hf-text)]">
+                      {faq.q}
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 text-[var(--hf-text-muted)] transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[var(--hf-cta)]' : ''
+                      }`}
+                    />
                   </button>
                   <div className={`grid transition-[grid-template-rows,opacity] duration-200 ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
                     <div className="overflow-hidden">
@@ -293,33 +343,38 @@ export default function SEOGuidePage({ slug }: SEOGuidePageProps) {
 
       {/* Related Guides & Internal Links */}
       {related.length > 0 && (
-        <section className="py-14 px-4 sm:px-6 lg:px-8 border-b-[1.5px] border-[var(--hf-ink-border)]">
+        <section className="py-14 px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto space-y-6">
             <div className="flex items-center justify-between gap-4">
-              <h2 className="font-serif-display text-2xl font-normal text-[var(--hf-text)]">
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--hf-text)]">
                 Related Guides &amp; Career Tools
               </h2>
-              <Link to="/guides" className="text-xs font-semibold text-[var(--hf-cta)] hover:underline">
-                View all guides →
+              <Link
+                to="/guides"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--hf-cta)] hover:underline"
+              >
+                <span>View all guides</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
               {related.map((rel) => (
                 <Link key={rel.slug} to={rel.slug} className="block h-full group">
-                  <SpotlightCard className="p-5 h-full flex flex-col justify-between space-y-3">
-                    <div>
-                      <span className="font-mono text-[10px] font-bold uppercase text-[var(--hf-cta)] block mb-1">
+                  <SpotlightCard className="p-5 h-full flex flex-col justify-between gap-4">
+                    <div className="space-y-2">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[var(--hf-surface-secondary)] border border-[var(--hf-border)] font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--hf-cta)]">
                         {rel.category}
                       </span>
-                      <h3 className="font-serif-display text-base font-bold text-[var(--hf-text)] group-hover:text-[var(--hf-cta)] transition-colors mb-1.5">
+                      <h3 className="text-sm sm:text-base font-semibold tracking-tight text-[var(--hf-text)] group-hover:text-[var(--hf-cta)] transition-colors leading-snug">
                         {rel.shortName}
                       </h3>
                       <p className="text-xs text-[var(--hf-text-secondary)] leading-relaxed line-clamp-3">
                         {rel.metaDescription}
                       </p>
                     </div>
-                    <span className="font-mono text-[11px] font-bold text-[var(--hf-text)] group-hover:text-[var(--hf-cta)]">
-                      READ GUIDE →
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--hf-text)] group-hover:text-[var(--hf-cta)] transition-colors">
+                      <span>Read guide</span>
+                      <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1" />
                     </span>
                   </SpotlightCard>
                 </Link>

@@ -555,7 +555,7 @@ export default function CampusPlacement() {
               <div 
                 role="alert" 
                 aria-live="assertive"
-                className="p-4 bg-[var(--hf-surface-secondary)] border border-[var(--hf-error)] rounded-sm flex items-center gap-3 text-xs"
+                className="p-4 bg-[var(--hf-surface-secondary)] border border-[var(--hf-error)] rounded-xl flex items-center gap-3 text-xs"
               >
                 <AlertCircle className="w-4 h-4 text-[var(--hf-error)] shrink-0" />
                 <span className="text-[var(--hf-text)] leading-relaxed font-medium">{searchError}</span>

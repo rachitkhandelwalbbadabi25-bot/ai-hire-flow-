@@ -185,21 +185,29 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
 
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="fixed bottom-0 inset-x-0 z-[100] md:hidden bg-[var(--hf-surface)]/90 backdrop-blur-xl border-t border-[var(--hf-border)] safe-area-pb transition-colors"
+        className="fixed bottom-0 inset-x-0 z-[100] md:hidden bg-[var(--hf-surface)]/92 backdrop-blur-xl border-t border-[var(--hf-border)] safe-area-pb transition-colors"
       >
-        <div className="grid grid-cols-4 items-center h-16 max-w-md mx-auto px-2">
+        <div className="grid grid-cols-4 items-center gap-1 h-16 max-w-md mx-auto px-2">
           <Link
             to="/dashboard"
             onTouchStart={() => prefetchRoute('/dashboard')}
             className={cn(
-              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-sm transition-colors cursor-pointer select-none",
-              isDashboardActive ? "text-[var(--hf-cta)] font-bold" : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
+              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-xl transition-colors cursor-pointer select-none",
+              isDashboardActive
+                ? "text-[var(--hf-text)] font-semibold bg-[var(--hf-surface-secondary)]/75"
+                : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
             )}
             aria-label="Navigate to Dashboard"
             aria-current={isDashboardActive ? 'page' : undefined}
           >
-            {isDashboardActive && <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full" />}
-            <LayoutDashboard className="w-[18px] h-[18px]" />
+            {isDashboardActive && (
+              <motion.span
+                layoutId="mobile-bottom-active-bar"
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full"
+              />
+            )}
+            <LayoutDashboard className={cn("w-[18px] h-[18px]", isDashboardActive && "text-[var(--hf-cta)]")} />
             <span className="text-[11px] font-sans leading-none">Home</span>
           </Link>
 
@@ -207,14 +215,22 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
             to="/finder"
             onTouchStart={() => prefetchRoute('/finder')}
             className={cn(
-              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-sm transition-colors cursor-pointer select-none",
-              isJobsActive ? "text-[var(--hf-cta)] font-bold" : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
+              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-xl transition-colors cursor-pointer select-none",
+              isJobsActive
+                ? "text-[var(--hf-text)] font-semibold bg-[var(--hf-surface-secondary)]/75"
+                : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
             )}
             aria-label="Navigate to Job Finder"
             aria-current={isJobsActive ? 'page' : undefined}
           >
-            {isJobsActive && <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full" />}
-            <Search className="w-[18px] h-[18px]" />
+            {isJobsActive && (
+              <motion.span
+                layoutId="mobile-bottom-active-bar"
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full"
+              />
+            )}
+            <Search className={cn("w-[18px] h-[18px]", isJobsActive && "text-[var(--hf-cta)]")} />
             <span className="text-[11px] font-sans leading-none">Jobs</span>
           </Link>
 
@@ -222,14 +238,22 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
             type="button"
             onClick={() => setIsPrepSheetOpen(true)}
             className={cn(
-              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-sm transition-colors cursor-pointer select-none",
-              isPrepActive || isPrepSheetOpen ? "text-[var(--hf-cta)] font-bold" : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
+              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-xl transition-colors cursor-pointer select-none",
+              isPrepActive || isPrepSheetOpen
+                ? "text-[var(--hf-text)] font-semibold bg-[var(--hf-surface-secondary)]/75"
+                : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
             )}
             aria-label="Open Workspace Tools"
             aria-expanded={isPrepSheetOpen}
           >
-            {(isPrepActive || isPrepSheetOpen) && <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full" />}
-            <Layers className="w-[18px] h-[18px]" />
+            {(isPrepActive || isPrepSheetOpen) && (
+              <motion.span
+                layoutId="mobile-bottom-active-bar"
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full"
+              />
+            )}
+            <Layers className={cn("w-[18px] h-[18px]", (isPrepActive || isPrepSheetOpen) && "text-[var(--hf-cta)]")} />
             <span className="text-[11px] font-sans leading-none">Tools</span>
           </button>
 
@@ -237,14 +261,22 @@ export default function MobileBottomNav({ onOpenOverflowDrawer }: MobileBottomNa
             to="/profile"
             onTouchStart={() => prefetchRoute('/profile')}
             className={cn(
-              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-sm transition-colors cursor-pointer select-none",
-              isProfileActive ? "text-[var(--hf-cta)] font-bold" : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
+              "relative min-h-[48px] flex flex-col items-center justify-center gap-1 rounded-xl transition-colors cursor-pointer select-none",
+              isProfileActive
+                ? "text-[var(--hf-text)] font-semibold bg-[var(--hf-surface-secondary)]/75"
+                : "text-[var(--hf-text-secondary)] active:text-[var(--hf-text)]"
             )}
             aria-label="Navigate to Account"
             aria-current={isProfileActive ? 'page' : undefined}
           >
-            {isProfileActive && <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full" />}
-            <UserIcon className="w-[18px] h-[18px]" />
+            {isProfileActive && (
+              <motion.span
+                layoutId="mobile-bottom-active-bar"
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[var(--hf-cta)] rounded-b-full"
+              />
+            )}
+            <UserIcon className={cn("w-[18px] h-[18px]", isProfileActive && "text-[var(--hf-cta)]")} />
             <span className="text-[11px] font-sans leading-none">Account</span>
           </Link>
         </div>

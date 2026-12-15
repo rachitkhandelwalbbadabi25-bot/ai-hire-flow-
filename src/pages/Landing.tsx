@@ -331,7 +331,7 @@ export default function Landing() {
             {/* Left 6 Columns: Editorial Headline & Open Metric Strip */}
             <div className="lg:col-span-6 space-y-7 text-left">
               <BlurFade delay={0.02}>
-                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[var(--hf-surface)] border border-[var(--hf-border)] rounded-full">
+                <div className="hf-badge py-1.5 px-3.5">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-50" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />

@@ -146,27 +146,41 @@ export default function JobTracker() {
               type="button"
               onClick={() => setViewMode('board')}
               className={cn(
-                "px-3.5 py-1.5 font-sans text-xs font-semibold flex items-center gap-1.5 rounded-full transition-all cursor-pointer",
+                "relative px-3.5 py-1.5 font-sans text-xs font-semibold flex items-center gap-1.5 rounded-full transition-colors cursor-pointer",
                 viewMode === 'board'
-                  ? "bg-[var(--hf-surface)] text-[var(--hf-text)] shadow-2xs border border-[var(--hf-border)]"
+                  ? "text-[var(--hf-text)]"
                   : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]"
               )}
             >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              <span>Board</span>
+              {viewMode === 'board' && (
+                <motion.span
+                  layoutId="tracker-view-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs"
+                />
+              )}
+              <LayoutGrid className="relative z-10 w-3.5 h-3.5" />
+              <span className="relative z-10">Board</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode('table')}
               className={cn(
-                "px-3.5 py-1.5 font-sans text-xs font-semibold flex items-center gap-1.5 rounded-full transition-all cursor-pointer",
+                "relative px-3.5 py-1.5 font-sans text-xs font-semibold flex items-center gap-1.5 rounded-full transition-colors cursor-pointer",
                 viewMode === 'table'
-                  ? "bg-[var(--hf-surface)] text-[var(--hf-text)] shadow-2xs border border-[var(--hf-border)]"
+                  ? "text-[var(--hf-text)]"
                   : "text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]"
               )}
             >
-              <TableProperties className="w-3.5 h-3.5" />
-              <span>Table</span>
+              {viewMode === 'table' && (
+                <motion.span
+                  layoutId="tracker-view-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-[var(--hf-surface)] border border-[var(--hf-border)] shadow-2xs"
+                />
+              )}
+              <TableProperties className="relative z-10 w-3.5 h-3.5" />
+              <span className="relative z-10">Table</span>
             </button>
           </div>
 
@@ -312,7 +326,7 @@ export default function JobTracker() {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.32, delay: colIdx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                        className="bg-[var(--hf-surface-secondary)]/55 border border-[var(--hf-border)] rounded-2xl p-3.5 space-y-3 min-h-[260px]"
+                        className="bg-[var(--hf-surface-secondary)]/65 backdrop-blur-sm border border-[var(--hf-border)] rounded-2xl p-3.5 space-y-3 min-h-[260px]"
                       >
                         <div className="flex items-center justify-between pb-2.5 border-b border-[var(--hf-border)] px-1">
                           <span className={cn("font-sans text-xs font-semibold", col.accent)}>
@@ -330,7 +344,7 @@ export default function JobTracker() {
                               key={job.id}
                               initial={{ opacity: 0, y: 6 }}
                               animate={{ opacity: 1, y: 0 }}
-                              className="bg-[var(--hf-surface)] border border-[var(--hf-border)] hover:border-[var(--hf-border-hover)] shadow-2xs p-4 rounded-xl space-y-3 group transition-colors"
+                              className="hf-card hf-card-interactive p-4 rounded-xl space-y-3 group"
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">

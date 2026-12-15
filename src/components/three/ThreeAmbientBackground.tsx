@@ -1,5 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Magnet, Orbit, Waves, Sparkles, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useTheme } from '../../context/ThemeContext';
+
+type PhysicsMode = 'magnetic' | 'orbit' | 'wave';
 
 interface NodeParticle {
   ox: number;
@@ -36,17 +40,25 @@ interface ClickSpark {
 }
 
 /**
- * Interactive Playable Physics Background Canvas
- * - Move cursor: magnetic wake + swirling constellation filaments
- * - Click / tap anywhere: expanding shockwave ripple + physics sparks
- * - Hold & release: gravity vortex pull -> spring burst explosion
- * Strictly pointer-events-none (listens passively on window) so all UI clicks pass through seamlessly.
+ * Interactive Playable Physics Background Canvas + Floating Mode Dock
+ * Modes:
+ *  - Magnetic: cursor parts & swirls dots + emerald constellation filaments (hold for gravity vortex)
+ *  - Orbit: cursor continuously pulls nearby nodes into a luminous swirling emerald galaxy ring
+ *  - Wave: moving cursor paints concentric liquid shockwave ripples across the matrix
+ * Strictly pointer-events-none on canvas so all website interactions pass through seamlessly.
  */
 export default function ThreeAmbientBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
   const isDarkRef = useRef(theme === 'dark');
   isDarkRef.current = theme === 'dark';
+
+  const [mode, setMode] = useState<PhysicsMode>('magnetic');
+  const [dockCollapsed, setDockCollapsed] = useState(false);
+  const modeRef = useRef<PhysicsMode>('magnetic');
+  modeRef.current = mode;
+
+  const triggerPulseRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -65,6 +77,7 @@ export default function ThreeAmbientBackground() {
     let ripples: ShockwaveRipple[] = [];
     let sparks: ClickSpark[] = [];
     let spacing = width < 768 ? 54 : 44;
+    let lastWaveEmit = 0;
 
     const pointer = {
       x: -9999,
@@ -121,31 +134,37 @@ export default function ThreeAmbientBackground() {
         x,
         y,
         radius: 6,
-        maxRadius: strong ? Math.min(540, Math.max(width, height) * 0.58) : Math.min(380, Math.max(width, height) * 0.44),
-        speed: strong ? 11.5 : 8.5,
-        strength: strong ? 13 : 8.5,
-        opacity: strong ? 0.9 : 0.72,
+        maxRadius: strong
+          ? Math.min(620, Math.max(width, height) * 0.65)
+          : Math.min(380, Math.max(width, height) * 0.44),
+        speed: strong ? 12 : 8.5,
+        strength: strong ? 14.5 : 8.5,
+        opacity: strong ? 0.95 : 0.72,
         emerald: true,
       });
 
-      const sparkCount = strong ? 14 : 8;
+      const sparkCount = strong ? 16 : 8;
       for (let i = 0; i < sparkCount; i++) {
         const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.4;
-        const speed = (strong ? 2.8 : 1.8) + Math.random() * 2.6;
+        const speed = (strong ? 3.2 : 1.8) + Math.random() * 2.8;
         sparks.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 0,
-          maxLife: 34 + Math.random() * 24,
-          radius: 1.4 + Math.random() * 1.4,
+          maxLife: 36 + Math.random() * 26,
+          radius: 1.45 + Math.random() * 1.4,
           emerald: i % 3 !== 0,
         });
       }
 
-      if (ripples.length > 6) ripples.shift();
-      if (sparks.length > 60) sparks.splice(0, sparks.length - 60);
+      if (ripples.length > 7) ripples.shift();
+      if (sparks.length > 72) sparks.splice(0, sparks.length - 72);
+    };
+
+    triggerPulseRef.current = () => {
+      spawnRipple(width * 0.5, height * 0.46, true);
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -161,6 +180,26 @@ export default function ThreeAmbientBackground() {
       pointer.vx = Math.max(-28, Math.min(28, pointer.x - pointer.px));
       pointer.vy = Math.max(-28, Math.min(28, pointer.y - pointer.py));
       pointer.active = true;
+
+      // In Wave mode, moving cursor continuously paints soft concentric liquid ripples
+      if (modeRef.current === 'wave' && !prefersReducedMotion) {
+        const now = performance.now();
+        const speed = Math.hypot(pointer.vx, pointer.vy);
+        if (speed > 4 && now - lastWaveEmit > 160) {
+          lastWaveEmit = now;
+          ripples.push({
+            x: pointer.x,
+            y: pointer.y,
+            radius: 4,
+            maxRadius: 230,
+            speed: 6.2,
+            strength: 5.5,
+            opacity: 0.58,
+            emerald: true,
+          });
+          if (ripples.length > 8) ripples.shift();
+        }
+      }
     };
 
     const handleMouseLeave = () => {
@@ -171,6 +210,10 @@ export default function ThreeAmbientBackground() {
     };
 
     const handlePointerDown = (e: PointerEvent) => {
+      // Ignore clicks on the physics dock itself so mode toggles stay crisp
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.('[data-physics-dock="true"]')) return;
+
       pointer.isDown = true;
       pointer.downAt = performance.now();
       pointer.x = e.clientX;
@@ -181,9 +224,9 @@ export default function ThreeAmbientBackground() {
 
     const handlePointerUp = (e: PointerEvent) => {
       const heldMs = performance.now() - pointer.downAt;
+      const wasDown = pointer.isDown;
       pointer.isDown = false;
-      // If user held down to charge a gravity vortex, release a satisfying burst wave!
-      if (heldMs > 190) {
+      if (wasDown && heldMs > 190) {
         spawnRipple(e.clientX, e.clientY, true);
       }
     };
@@ -228,7 +271,7 @@ export default function ThreeAmbientBackground() {
 
     const spring = 0.062;
     const friction = 0.84;
-    const mouseRadius = 165;
+    const mouseRadius = 170;
     const mouseRadiusSq = mouseRadius * mouseRadius;
 
     const renderFrame = (now: number) => {
@@ -236,8 +279,8 @@ export default function ThreeAmbientBackground() {
       frame += 1;
       const t = now * 0.001;
       const isDark = isDarkRef.current;
+      const currentMode = modeRef.current;
 
-      // Subtle living ambient ripple every ~7.5s when user isn't clicking
       if (!prefersReducedMotion && now - lastAmbientPulse > 7500) {
         lastAmbientPulse = now;
         ripples.push({
@@ -254,31 +297,28 @@ export default function ThreeAmbientBackground() {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Theme-calibrated colors (Emerald + Obsidian in Light, Emerald + Silver in Dark)
       const emeraldRgb = isDark ? '52, 211, 153' : '5, 150, 105';
       const neutralRgb = isDark ? '228, 228, 231' : '24, 24, 27';
       const baseDotAlpha = isDark ? 0.2 : 0.16;
 
-      // 1. Update & Draw Shockwave Ripples
+      // 1. Shockwave Ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
         rp.radius += rp.speed;
         const progress = rp.radius / rp.maxRadius;
-        rp.opacity = Math.max(0, (1 - progress) * 0.7);
+        rp.opacity = Math.max(0, (1 - progress) * 0.72);
 
         if (progress >= 1) {
           ripples.splice(i, 1);
           continue;
         }
 
-        // Outer luminous ring
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${emeraldRgb}, ${(rp.opacity * (isDark ? 0.38 : 0.34)).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(${emeraldRgb}, ${(rp.opacity * (isDark ? 0.4 : 0.35)).toFixed(3)})`;
         ctx.lineWidth = isDark ? 1.4 : 1.5;
         ctx.stroke();
 
-        // Inner harmonic echo ring
         if (rp.radius > 28) {
           ctx.beginPath();
           ctx.arc(rp.x, rp.y, rp.radius - 18, 0, Math.PI * 2);
@@ -288,14 +328,17 @@ export default function ThreeAmbientBackground() {
         }
       }
 
-      // Check if holding down for gravity vortex
-      const isGravityWell = pointer.isDown && pointer.active && now - pointer.downAt > 170;
+      const isGravityWell =
+        pointer.active &&
+        (currentMode === 'orbit' || (pointer.isDown && now - pointer.downAt > 170));
 
-      // Draw subtle cursor magnetic aura ring when active
       if (pointer.active && !prefersReducedMotion) {
-        const auraRadius = isGravityWell ? 68 + Math.sin(t * 9) * 6 : 96;
+        const auraRadius = isGravityWell ? 76 + Math.sin(t * 7) * 6 : 96;
         const grad = ctx.createRadialGradient(pointer.x, pointer.y, 2, pointer.x, pointer.y, auraRadius);
-        grad.addColorStop(0, `rgba(${emeraldRgb}, ${isGravityWell ? (isDark ? 0.18 : 0.14) : (isDark ? 0.08 : 0.07)})`);
+        grad.addColorStop(
+          0,
+          `rgba(${emeraldRgb}, ${isGravityWell ? (isDark ? 0.2 : 0.15) : isDark ? 0.085 : 0.075})`
+        );
         grad.addColorStop(1, `rgba(${emeraldRgb}, 0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -303,22 +346,19 @@ export default function ThreeAmbientBackground() {
         ctx.fill();
       }
 
-      // 2. Update Physics & Collect Energized Nodes for Constellation Lines
+      // 2. Update Physics & Collect Energized Nodes
       const energized: NodeParticle[] = [];
 
       for (let i = 0; i < nodes.length; i++) {
         const p = nodes[i];
 
         if (!prefersReducedMotion) {
-          // Gentle organic breathing wave
           const ambientX = Math.sin(t * 0.75 + p.phase) * 1.4;
           const ambientY = Math.cos(t * 0.65 + p.phase * 1.1) * 1.4;
 
-          // Spring pull toward home
           p.vx += (p.ox + ambientX - p.x) * spring;
           p.vy += (p.oy + ambientY - p.y) * spring;
 
-          // Cursor magnetic physics (repel + velocity swirl, OR gravity-well pull when holding)
           if (pointer.active) {
             const dx = p.x - pointer.x;
             const dy = p.y - pointer.y;
@@ -329,22 +369,20 @@ export default function ThreeAmbientBackground() {
               const falloff = 1 - dist / mouseRadius;
 
               if (isGravityWell) {
-                // Pull inward + tangential orbital swirl!
-                const pull = falloff * 2.1;
-                p.vx -= (dx / dist) * pull + (dy / dist) * falloff * 1.25;
-                p.vy -= (dy / dist) * pull - (dx / dist) * falloff * 1.25;
-                p.energy = Math.min(1, p.energy + falloff * 0.25);
+                const pull = falloff * (currentMode === 'orbit' ? 1.55 : 2.15);
+                const swirl = falloff * (currentMode === 'orbit' ? 1.65 : 1.25);
+                p.vx -= (dx / dist) * pull + (dy / dist) * swirl;
+                p.vy -= (dy / dist) * pull - (dx / dist) * swirl;
+                p.energy = Math.min(1, p.energy + falloff * 0.24);
               } else {
-                // Magnetic push + cursor wake drag
-                const push = falloff * falloff * 3.4;
-                p.vx += (dx / dist) * push + pointer.vx * falloff * 0.12;
-                p.vy += (dy / dist) * push + pointer.vy * falloff * 0.12;
+                const push = falloff * falloff * (currentMode === 'wave' ? 2.2 : 3.5);
+                p.vx += (dx / dist) * push + pointer.vx * falloff * 0.13;
+                p.vy += (dy / dist) * push + pointer.vy * falloff * 0.13;
                 p.energy = Math.min(1, p.energy + falloff * 0.2);
               }
             }
           }
 
-          // Shockwave ripple physical displacement
           for (let r = 0; r < ripples.length; r++) {
             const rp = ripples[r];
             const dx = p.x - rp.x;
@@ -359,7 +397,6 @@ export default function ThreeAmbientBackground() {
             }
           }
 
-          // Damping & integration
           p.vx *= friction;
           p.vy *= friction;
           p.x += p.vx;
@@ -371,13 +408,12 @@ export default function ThreeAmbientBackground() {
           energized.push(p);
         }
 
-        // Draw dot
         const rSize = p.baseRadius + p.energy * 2.1;
         ctx.beginPath();
         ctx.arc(p.x, p.y, rSize, 0, Math.PI * 2);
 
         if (p.energy > 0.08) {
-          const alpha = Math.min(0.92, baseDotAlpha + p.energy * (isDark ? 0.72 : 0.65));
+          const alpha = Math.min(0.92, baseDotAlpha + p.energy * (isDark ? 0.72 : 0.66));
           ctx.fillStyle = `rgba(${emeraldRgb}, ${alpha.toFixed(3)})`;
         } else {
           ctx.fillStyle = `rgba(${neutralRgb}, ${baseDotAlpha})`;
@@ -385,7 +421,7 @@ export default function ThreeAmbientBackground() {
         ctx.fill();
       }
 
-      // 3. Draw Live Constellation Filaments Between Energized Nodes & Cursor
+      // 3. Live Constellation Filaments
       const maxLinkDist = spacing * 1.65;
       const maxLinkDistSq = maxLinkDist * maxLinkDist;
       const limit = Math.min(energized.length, 48);
@@ -393,13 +429,13 @@ export default function ThreeAmbientBackground() {
       for (let i = 0; i < limit; i++) {
         const a = energized[i];
 
-        // Connect energized node to cursor if nearby
         if (pointer.active) {
           const cdx = a.x - pointer.x;
           const cdy = a.y - pointer.y;
           const cDistSq = cdx * cdx + cdy * cdy;
           if (cDistSq < mouseRadiusSq * 0.68) {
-            const cAlpha = (1 - Math.sqrt(cDistSq) / (mouseRadius * 0.82)) * a.energy * (isDark ? 0.34 : 0.28);
+            const cAlpha =
+              (1 - Math.sqrt(cDistSq) / (mouseRadius * 0.82)) * a.energy * (isDark ? 0.34 : 0.28);
             if (cAlpha > 0.02) {
               ctx.beginPath();
               ctx.moveTo(a.x, a.y);
@@ -433,7 +469,7 @@ export default function ThreeAmbientBackground() {
         }
       }
 
-      // 4. Update & Draw Click Sparks
+      // 4. Click Sparks
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.life += 1;
@@ -454,14 +490,12 @@ export default function ThreeAmbientBackground() {
         ctx.fill();
       }
 
-      // Smoothly decay pointer velocity so wake settles cleanly when mouse stops
       pointer.vx *= 0.82;
       pointer.vy *= 0.82;
 
       if (!prefersReducedMotion) {
         rafId = requestAnimationFrame(renderFrame);
       } else if (frame === 1) {
-        // Rendered single crisp static frame for reduced-motion users
         return;
       }
     };
@@ -481,6 +515,7 @@ export default function ThreeAmbientBackground() {
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       window.clearTimeout(resizeTimer);
+      triggerPulseRef.current = null;
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('pointerdown', handlePointerDown);
@@ -492,11 +527,90 @@ export default function ThreeAmbientBackground() {
     };
   }, []);
 
+  const modes: { id: PhysicsMode; label: string; icon: typeof Magnet }[] = [
+    { id: 'magnetic', label: 'Magnetic', icon: Magnet },
+    { id: 'orbit', label: 'Orbit', icon: Orbit },
+    { id: 'wave', label: 'Wave', icon: Waves },
+  ];
+
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="fixed inset-0 w-screen h-screen z-0 pointer-events-none select-none"
-    />
+    <>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="fixed inset-0 w-screen h-screen z-0 pointer-events-none select-none"
+      />
+
+      {/* Sleek Floating Interactive Field Control Dock (Desktop only, non-intrusive) */}
+      <div
+        data-physics-dock="true"
+        className="hidden md:flex fixed bottom-5 right-5 z-40 items-center"
+      >
+        {dockCollapsed ? (
+          <button
+            type="button"
+            onClick={() => setDockCollapsed(false)}
+            aria-label="Open interactive background controls"
+            title="Play with live background field"
+            className="h-9 w-9 rounded-full bg-white/88 dark:bg-[#0C0E13]/88 backdrop-blur-xl border border-[var(--hf-border)] hover:border-[var(--hf-border-hover)] shadow-[var(--hf-shadow-ink)] flex items-center justify-center text-[var(--hf-success)] transition-all hover:scale-105 cursor-pointer"
+          >
+            <Sparkles className="w-4 h-4" />
+          </button>
+        ) : (
+          <div className="flex items-center gap-1 p-1 rounded-full bg-white/88 dark:bg-[#0C0E13]/88 backdrop-blur-2xl border border-[var(--hf-border)] shadow-[var(--hf-shadow-ink-lg)]">
+            {modes.map((m) => {
+              const Icon = m.icon;
+              const isActive = mode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setMode(m.id)}
+                  aria-pressed={isActive}
+                  className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                    isActive
+                      ? 'text-[var(--hf-btn-primary-text)]'
+                      : 'text-[var(--hf-text-secondary)] hover:text-[var(--hf-text)]'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="physics-mode-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[var(--hf-btn-primary-bg)]"
+                    />
+                  )}
+                  <Icon className="relative z-10 w-3 h-3" />
+                  <span className="relative z-10">{m.label}</span>
+                </button>
+              );
+            })}
+
+            <div className="w-px h-4 bg-[var(--hf-border)] mx-0.5" aria-hidden="true" />
+
+            <button
+              type="button"
+              onClick={() => triggerPulseRef.current?.()}
+              title="Trigger shockwave pulse"
+              aria-label="Trigger shockwave pulse"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-semibold text-[var(--hf-success)] hover:bg-[var(--hf-mint)] transition-colors cursor-pointer active:scale-95"
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>Pulse</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDockCollapsed(true)}
+              title="Minimize field controls"
+              aria-label="Minimize field controls"
+              className="p-1.5 rounded-full text-[var(--hf-text-muted)] hover:text-[var(--hf-text)] hover:bg-[var(--hf-surface-secondary)] transition-colors cursor-pointer"
+            >
+              <X className="w-3 h-3" />
+            </button>
+          </div>
+        )}
+      </div>
+    </>
   );
 }

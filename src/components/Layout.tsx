@@ -44,6 +44,10 @@ export const PUBLIC_SEO_ROUTES = [
   '/guides/90-day-notice-period-resume-india',
   '/guides/service-to-product-company-resume-india',
   '/guides/naukri-ats-resume-score-optimization',
+  '/guides/overleaf-latex-resume-ats-friendly-india',
+  '/guides/career-gap-resume-explanation-india-2026',
+  '/guides/final-year-btech-project-resume-examples',
+  '/guides/non-tech-to-tech-resume-switch-india',
   '/ats-resume-checker',
   '/resume-builder',
   '/ai-interview-preparation',
@@ -199,6 +203,10 @@ export default function Layout({ user, children }: LayoutProps) {
               <Link to="/guides/90-day-notice-period-resume-india" className="hover:text-[var(--hf-cta)] transition-colors">90-Day Notice Period Guide</Link>
               <Link to="/guides/service-to-product-company-resume-india" className="hover:text-[var(--hf-cta)] transition-colors">Service to Product Switch</Link>
               <Link to="/guides/naukri-ats-resume-score-optimization" className="hover:text-[var(--hf-cta)] transition-colors">Naukri ATS &amp; Headline Guide</Link>
+              <Link to="/guides/overleaf-latex-resume-ats-friendly-india" className="hover:text-[var(--hf-cta)] transition-colors">Overleaf LaTeX ATS Check</Link>
+              <Link to="/guides/career-gap-resume-explanation-india-2026" className="hover:text-[var(--hf-cta)] transition-colors">Career Gap Resume Guide</Link>
+              <Link to="/guides/final-year-btech-project-resume-examples" className="hover:text-[var(--hf-cta)] transition-colors">B.Tech Project Examples</Link>
+              <Link to="/guides/non-tech-to-tech-resume-switch-india" className="hover:text-[var(--hf-cta)] transition-colors">Non-IT to IT Resume</Link>
               <Link to="/guides/cold-email-recruiter-templates-india" className="hover:text-[var(--hf-cta)] transition-colors">Recruiter Cold Emails</Link>
               <Link to="/ai-hireflow-vs-jobscan-resume-worded" className="hover:text-[var(--hf-cta)] transition-colors">vs Jobscan &amp; Resume Worded</Link>
             </div>

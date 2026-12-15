@@ -7,8 +7,10 @@
 
 ## Core Public Overview Pages (Canonical SEO URLs)
 
-- [Home — AI HireFlow Career Platform](https://www.aihireflow.in/): Overview, interactive ATS rubric demo, pricing, and FAQs.
-- [AI Resume Analyzer & Free ATS Resume Checker](https://www.aihireflow.in/resume-analyzer): Transparent 4-part weighted ATS scoring, keyword gap audit, and evidence-grounded bullet rewrites.
+- [Home — AI HireFlow ATS Resume Checker & Career Suite](https://www.aihireflow.in/): Overview, interactive ATS rubric demo, INR pricing, and FAQs.
+- [Pricing (₹0 Free, ₹299 Pro, ₹599 Premium)](https://www.aihireflow.in/pricing): Transparent INR pricing via Razorpay (UPI, cards, net banking) and 150 renewing daily free credits.
+- [About AI HireFlow & Founder](https://www.aihireflow.in/about): Founded by Rachit Khandelwal; documents our 4-pillar scoring rubric (Core Technical & Skill Match 40%, Measurable Impact & Hard Metrics 25%, Role & Domain Relevance 20%, Structure & ATS Parsability 15%) and DPDP Act 2023 privacy standards.
+- [AI Resume Analyzer & Free ATS Resume Checker](https://www.aihireflow.in/resume-analyzer): Transparent 4-part weighted ATS scoring (40/25/20/15), keyword gap audit, and evidence-grounded bullet rewrites.
 - [AI Resume Editor & Single-Column ATS Builder](https://www.aihireflow.in/resume-editor): Single-column ATS resume builder with AI bullet polish and clean vector PDF export.
 - [AI Job Finder & Semantic Job Match Engine](https://www.aihireflow.in/job-finder): Live job search ranked by real resume skill overlap and location fit.
 - [AI Job Tracker & Application Pipeline](https://www.aihireflow.in/job-tracker): Visual Kanban application board (Applied, Interview, Offer, Rejected).
@@ -23,7 +25,7 @@
 - [Free Resume to Job Description Matcher & Keyword Scanner](https://www.aihireflow.in/resume-vs-job-description-matcher): Side-by-side JD keyword gap analysis without keyword stuffing.
 - [TCS NQT, Infosys, Wipro & Accenture Placement Prep 2026](https://www.aihireflow.in/tcs-infosys-wipro-placement-prep): Indian campus drive syllabus, aptitude drills, and HR/Tech interview prep.
 - [AI HireFlow vs Jobscan vs Resume Worded (2026 Comparison)](https://www.aihireflow.in/ai-hireflow-vs-jobscan-resume-worded): Transparent comparison of free daily credits, ATS scoring, and INR pricing.
-- [ATS Resume & Interview Guides Hub](https://www.aihireflow.in/guides): Practical 2026 playbooks on beating ATS filters, fresher resume format India, recruiter cold email templates, Google XYZ bullets, and STAR interview answers.
+- [ATS Resume & Interview Guides Hub](https://www.aihireflow.in/guides): Practical 2026 India & global playbooks including Canva ATS check, Overleaf LaTeX ATS check, 90-day notice period guide, service-to-product company switch, Naukri ATS optimization, career gap explanation (UPSC/GATE), B.Tech project resume examples, and non-IT to IT switching.
 
 ## Interactive Workspace Routes (Open for Guest Exploration & AI Browser Agents)
 

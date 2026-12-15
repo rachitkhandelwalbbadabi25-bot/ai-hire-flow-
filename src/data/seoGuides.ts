@@ -1070,6 +1070,225 @@ export const SEO_GUIDES: SEOGuideConfig[] = [
       }
     ],
     relatedSlugs: ['/guides/canva-resume-ats-friendly-india', '/guides/90-day-notice-period-resume-india', '/resume-vs-job-description-matcher']
+  },
+  {
+    slug: '/guides/overleaf-latex-resume-ats-friendly-india',
+    shortName: 'Overleaf LaTeX ATS Check',
+    category: 'Resume Guide',
+    title: 'Is Overleaf LaTeX Resume ATS Friendly (2026)? Fix Ligatures & Encoding — AI HireFlow',
+    metaDescription: 'Using Jake’s Resume or Deedy on Overleaf? Learn why some LaTeX PDFs break ATS parsing on Workday & Greenhouse (ligatures, two-column macros) and how to fix them.',
+    h1: 'Is an Overleaf LaTeX Resume ATS Friendly? How to Fix Ligature, Column & Font Encoding Issues',
+    lead: 'Overleaf templates like Jake’s Resume and Deedy CV are hugely popular among B.Tech CSE and software engineering candidates in India. While single-column LaTeX PDFs can parse cleanly, specific LaTeX templates silently break text extraction. Here is what to check before applying.',
+    readTime: '7 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Software Engineer Resume Review', url: 'https://www.aihireflow.in/software-engineer-resume-checker' },
+      { label: 'AI HireFlow How ATS Screening Works (2026)', url: 'https://www.aihireflow.in/guides/how-to-beat-ats-2026' }
+    ],
+    primaryCta: { label: 'Test My Overleaf PDF for ATS Issues Free', to: '/analyzer' },
+    secondaryCta: { label: 'Open Single-Column Web ATS Builder', to: '/editor' },
+    sections: [
+      {
+        heading: '1. Single-Column (Jake’s Resume) vs. Two-Column (Deedy / AltaCV) Templates',
+        paragraphs: [
+          'Not all Overleaf templates behave the same inside ATS text extractors. Clean single-column templates like Jake’s Resume keep text strictly top-to-bottom and generally parse reliably on Workday, Greenhouse, Lever, and Naukri.',
+          'By contrast, two-column LaTeX templates such as Deedy CV or AltaCV use minipage/tabular sidebars. When an ATS extracts raw text line-by-line, your left-column Education and Skills frequently collide with your right-column Work Experience.'
+        ],
+        bullets: [
+          'Add \\input{glyphtounicode} and \\pdfgentounicode=1 in your LaTeX preamble so PDF text extractors map every glyph to clean Unicode characters.',
+          'Watch out for ligatures ("fi", "fl", "ff" in words like "Workflow", "Profile", "Swift"): without Unicode mapping, parsers may read "Pro le" instead of "Profile".',
+          'Avoid FontAwesome icon macros directly glued to email or phone strings — leave a clean space or use plain text labels ("Email:", "GitHub:").',
+          'Run the Ctrl+A copy-paste check into Notepad after compiling in Overleaf to verify zero missing spaces or scrambled lines.'
+        ]
+      },
+      {
+        heading: '2. Fixing a Broken LaTeX Bullet for Both Parsers & Hiring Managers',
+        paragraphs: [
+          'Even if your Overleaf formatting is 100% clean, recruiters still evaluate Core Technical & Skill Match (40%) and Measurable Impact & Hard Metrics (25%) in the first 10 seconds.'
+        ],
+        example: {
+          label: 'LaTeX Project Bullet Upgrade (Before vs. After)',
+          before: 'Built a real-time chat application using MERN stack with authentication and deployed it on cloud.',
+          after: 'Built a WebSocket real-time messaging app in React, TypeScript, Node.js, and Redis Pub/Sub on AWS EC2, supporting 1,200 concurrent connections at <45ms median message delivery.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Is Jake’s Resume template on Overleaf ATS friendly in 2026?',
+        a: 'Yes — Jake’s Resume is single-column and includes \\pdfgentounicode=1 by default, so it follows formatting practices modern ATS systems parse well. Always test the compiled PDF with Ctrl+A copy-paste and a Resume Analyzer scan before submitting.'
+      },
+      {
+        q: 'Why does my Overleaf PDF lose spaces when copied into Notepad?',
+        a: 'Some custom LaTeX fonts and microtype/kerning packages compress inter-word spacing so PDF extractors merge adjacent words. Switch to standard Computer Modern, Latin Modern, or lmodern with \\pdfgentounicode=1 enabled.'
+      }
+    ],
+    relatedSlugs: ['/guides/canva-resume-ats-friendly-india', '/software-engineer-resume-checker', '/guides/how-to-beat-ats-2026']
+  },
+  {
+    slug: '/guides/career-gap-resume-explanation-india-2026',
+    shortName: 'Career Gap Resume Guide (India)',
+    category: 'Resume Guide',
+    title: 'How to Explain a Career Gap (UPSC, GATE, Layoff) on Your Resume in India (2026) — AI HireFlow',
+    metaDescription: 'Honest, recruiter-tested guide to formatting a 6-month to 3-year career gap on your resume in India — covering UPSC/GATE/CAT prep, layoffs, upskilling & return-to-work.',
+    h1: 'How to Explain a Career Gap on Your Resume in India (UPSC, GATE, Layoffs & Career Breaks)',
+    lead: 'Whether you took 1–3 years for UPSC, GATE, or CAT preparation, experienced a tech layoff, or stepped away for family or health reasons, a career gap does not disqualify you — hiding it or apologizing for it does. Here is how to present your gap cleanly and prove current job readiness.',
+    readTime: '7 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Career Advisor & Skill Roadmaps', url: 'https://www.aihireflow.in/career-advisor' },
+      { label: 'STAR Method Behavioral Interview Guide', url: 'https://www.aihireflow.in/guides/star-method-interview-guide' }
+    ],
+    primaryCta: { label: 'Audit My Return-to-Work Resume Free', to: '/analyzer' },
+    secondaryCta: { label: 'Practice Gap-Explanation Interview Drills', to: '/interview' },
+    sections: [
+      {
+        heading: '1. Never Hide Dates or Fabricate Fake Experience',
+        paragraphs: [
+          'Indian employers and MNCs run strict background verification (BGV) through agencies that verify PF/UAN history, Form 16, and relieving letters. Never stretch previous job dates or list fake startup internships to cover a gap — that causes immediate BGV failure.',
+          'Instead, use a clean 1-line factual entry in your Experience or Career Sabbatical section that states the timeframe, what you focused on, and transitions directly into your recent deployed projects or certifications.'
+        ],
+        bullets: [
+          'UPSC / GATE / CAT Preparation Gap: State "Full-Time Competitive Exam Preparation & Technical Upskilling (Month YYYY – Month YYYY)" followed by 2 concrete recent projects built with current industry tools.',
+          'Layoff / Restructuring Gap: Keep it neutral and brief; highlight freelance builds, open-source PRs, or structured upskilling completed during the search.',
+          'Health / Family Caregiving Break: Use a simple 1-line "Planned Career Break (Family / Personal)" entry — recruiters respect concise honesty without oversharing private details.'
+        ]
+      },
+      {
+        heading: '2. Shift Focus to Recent Proof-of-Work',
+        paragraphs: [
+          'Hiring managers care primarily about one question: can you deliver value today using current tools? Placing 2–3 recently built, live-deployed projects (with GitHub links and measurable benchmarks) near the top of your resume immediately proves current technical fluency.'
+        ],
+        example: {
+          label: 'Apologetic Gap Note vs. Confident Proof-of-Work Framing',
+          before: '2023–2025: Unemployed due to UPSC preparation. Now looking for any entry-level software or analyst job.',
+          after: 'Career Sabbatical & Engineering Upskilling (Jul 2023 – Nov 2025): Prepared for national civil services exams while completing full-stack TypeScript/PostgreSQL training; shipped 2 production-deployed analytics web apps (GitHub links below).'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Will ATS automatically reject my resume if there is a 1–2 year career gap?',
+        a: 'No. Standard ATS parsers extract your dates and keywords — they do not have a universal auto-reject rule for career gaps. Strong Core Technical & Skill Match (40%) and recent project evidence are what get your profile shortlisted.'
+      },
+      {
+        q: 'How should I answer "Why do you have a career gap?" in an HR interview?',
+        a: 'Use a 30-second 3-part answer: 1 sentence stating the reason neutrally, 1 sentence on the skills or projects you built to stay sharp, and 1 sentence explaining why you are excited and ready for this specific role.'
+      }
+    ],
+    relatedSlugs: ['/guides/non-tech-to-tech-resume-switch-india', '/guides/star-method-interview-guide', '/career-advisor']
+  },
+  {
+    slug: '/guides/final-year-btech-project-resume-examples',
+    shortName: 'B.Tech Project Resume Examples',
+    category: 'Resume Guide',
+    title: 'How to Write College Projects on a B.Tech CSE Fresher Resume (2026 Examples) — AI HireFlow',
+    metaDescription: 'No internship yet? Learn how to turn final-year B.Tech, BCA, and MCA college projects into high-scoring ATS resume bullets with real tech stack & scale metrics.',
+    h1: 'How to Write Final-Year B.Tech & College Projects on Your Fresher Resume (With Examples)',
+    lead: 'If you are a final-year B.Tech, BCA, or MCA student with zero corporate internships, your Projects section is your Experience section. Here is how to turn generic college mini-projects into interview-winning engineering bullets.',
+    readTime: '6 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Fresher & Campus Placement Resume Audit', url: 'https://www.aihireflow.in/ats-resume-checker-freshers' },
+      { label: 'Fresher Resume Format India 2026', url: 'https://www.aihireflow.in/guides/fresher-resume-format-india-2026' }
+    ],
+    primaryCta: { label: 'Score My Fresher Projects Free', to: '/analyzer' },
+    secondaryCta: { label: 'Build 1-Page Fresher Resume', to: '/editor' },
+    sections: [
+      {
+        heading: '1. The 3-Bullet Engineering Project Formula for Freshers',
+        paragraphs: [
+          'Recruiters at product startups and campus drives skip projects that only describe the UI ("Built a login page and dashboard"). Every project on your 1-page resume should follow a tight 3-bullet structure covering Architecture, Technical Challenge Solved, and Verifiable Metric or Deployment.'
+        ],
+        bullets: [
+          'Bullet 1 (What + Stack): State the core system built and exact tools used (e.g., React, Node.js, PostgreSQL, Spring Boot, Python, FastAPI).',
+          'Bullet 2 (Hard Engineering Detail): Mention authentication (JWT/OAuth), database indexing, caching, API rate limiting, or ML evaluation metrics.',
+          'Bullet 3 (Measurable Proof): Include response latency, test coverage, dataset size, active student users, or a live Vercel/Render URL + clean GitHub link.'
+        ]
+      },
+      {
+        heading: '2. Real Before & After: College Project Bullet Upgrades',
+        paragraphs: [
+          'See how replacing vague academic descriptions with specific engineering scope immediately raises both Core Technical & Skill Match (40%) and Measurable Impact & Hard Metrics (25%):'
+        ],
+        example: {
+          label: 'Final-Year B.Tech Project Rewrite',
+          before: 'Smart Campus Attendance System: Made a web app using Python and React for teachers to take attendance easily.',
+          after: 'Campus Attendance & Analytics Platform (React, FastAPI, PostgreSQL, Docker): Built role-based QR attendance tracking with JWT auth and indexed SQL reports, cutting manual roll-call time by 70% during a 180-student department pilot.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'How many projects should a B.Tech fresher include on a 1-page resume?',
+        a: 'Include 2 to 3 substantial, well-documented projects rather than 6 tiny tutorial clones. Depth, live deployment links, and your ability to explain architecture trade-offs in interviews matter far more than project count.'
+      },
+      {
+        q: 'Should I put college projects above Education if I have no internship?',
+        a: 'For final-year students, keep Education (with CGPA if 7.0+) at the top, followed immediately by Technical Skills and Projects so campus recruiters see your degree, graduation year, and hands-on stack within 5 seconds.'
+      }
+    ],
+    relatedSlugs: ['/ats-resume-checker-freshers', '/guides/fresher-resume-format-india-2026', '/tcs-infosys-wipro-placement-prep']
+  },
+  {
+    slug: '/guides/non-tech-to-tech-resume-switch-india',
+    shortName: 'Non-IT to IT Resume Switch',
+    category: 'Resume Guide',
+    title: 'Non-IT to IT Resume Format in India (Mechanical, Civil, B.Sc to Tech 2026) — AI HireFlow',
+    metaDescription: 'Switching from Mechanical, Civil, Electrical, B.Com, or non-tech operations into Software Development or Data Analytics in India? Use this skills-first single-column ATS resume blueprint.',
+    h1: 'Non-IT to IT Resume Format in India: Switching Into Software & Data Roles in 2026',
+    lead: 'Transitioning from Mechanical, Civil, Electrical, B.Com, or non-tech operations into Software Engineering or Data Analytics is common across India — but sending a degree-heavy traditional resume gets filtered out immediately. Here is how to structure a skills-and-projects-first ATS resume.',
+    readTime: '7 min read',
+    author: 'Rachit Khandelwal, Founder of AI HireFlow',
+    datePublished: '2026-12-15',
+    dateModified: '2026-12-15',
+    sources: [
+      { label: 'AI HireFlow Data Analyst Resume Grader', url: 'https://www.aihireflow.in/data-analyst-resume-checker' },
+      { label: 'AI HireFlow Career Advisor Roadmaps', url: 'https://www.aihireflow.in/career-advisor' }
+    ],
+    primaryCta: { label: 'Check My Career-Switch Resume Free', to: '/analyzer' },
+    secondaryCta: { label: 'Generate My Skill-Gap Roadmap', to: '/learning' },
+    sections: [
+      {
+        heading: '1. Reorder Your Resume Around Target Tech Proof',
+        paragraphs: [
+          'When your degree or prior job title is non-IT, do not bury your technical skills at the bottom of the page. Lead with a crisp 2-line target summary, a categorized Technical Skills block matching your target JD, and 2–3 strong deployed tech or analytics projects right in the top half of page one.'
+        ],
+        bullets: [
+          'Section Order for Career Switchers: Header → 2-Line Target Summary → Technical Skills → Deployed Tech / Data Projects → Prior Experience (transferable impact) → Education & Certifications.',
+          'Translate Non-Tech Work Into Analytical Impact: Highlight Excel/SQL automation, process optimization, KPI reporting, stakeholder coordination, or quality metrics from your previous domain.',
+          'Match the Target JD Vocabulary: Run your resume against 3 target Junior Developer or Data Analyst JDs to verify Core Technical & Skill Match (40%) before applying.'
+        ]
+      },
+      {
+        heading: '2. Turning Non-Tech Operations Experience Into Tech-Relevant Proof',
+        paragraphs: [
+          'Recruiters value domain knowledge when paired with concrete technical execution:'
+        ],
+        example: {
+          label: 'Mechanical / Operations Role → Data & Automation Impact',
+          before: 'Worked as Production Engineer at an auto parts plant, supervised shifts and maintained daily Excel sheets.',
+          after: 'Production Operations Engineer: Automated daily defect and downtime tracking across 3 assembly lines using Python (Pandas) and Power BI dashboards, reducing weekly reporting effort by 8 hours and surfacing a 12% scrap-rate bottleneck.'
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: 'Which tech roles are most accessible for non-IT graduates switching in India?',
+        a: 'Data Analyst (SQL, Excel, Power BI/Tableau, Python), Frontend Developer (React, TypeScript), QA Automation Engineer (Playwright/Selenium), and Business Analyst roles have the highest callback rates when backed by 2–3 real portfolio projects.'
+      },
+      {
+        q: 'Do I need a paid bootcamp certificate on my resume to switch into IT?',
+        a: 'No. Hiring managers weigh deployed GitHub projects, clean SQL/code fluency, and a well-structured single-column resume far higher than generic course completion certificates.'
+      }
+    ],
+    relatedSlugs: ['/data-analyst-resume-checker', '/guides/career-gap-resume-explanation-india-2026', '/career-advisor']
   }
 ];
 

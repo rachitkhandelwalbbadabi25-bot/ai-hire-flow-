@@ -164,6 +164,10 @@ function AppRoutes() {
             <Route path="/guides/90-day-notice-period-resume-india" element={<SEOGuidePage slug="/guides/90-day-notice-period-resume-india" />} />
             <Route path="/guides/service-to-product-company-resume-india" element={<SEOGuidePage slug="/guides/service-to-product-company-resume-india" />} />
             <Route path="/guides/naukri-ats-resume-score-optimization" element={<SEOGuidePage slug="/guides/naukri-ats-resume-score-optimization" />} />
+            <Route path="/guides/overleaf-latex-resume-ats-friendly-india" element={<SEOGuidePage slug="/guides/overleaf-latex-resume-ats-friendly-india" />} />
+            <Route path="/guides/career-gap-resume-explanation-india-2026" element={<SEOGuidePage slug="/guides/career-gap-resume-explanation-india-2026" />} />
+            <Route path="/guides/final-year-btech-project-resume-examples" element={<SEOGuidePage slug="/guides/final-year-btech-project-resume-examples" />} />
+            <Route path="/guides/non-tech-to-tech-resume-switch-india" element={<SEOGuidePage slug="/guides/non-tech-to-tech-resume-switch-india" />} />
 
             {/* Backward-Compatible Public Aliases (Also crawlable & accessible without login) */}
             <Route path="/ats-resume-checker" element={<ResumeAnalyzerSEO />} />

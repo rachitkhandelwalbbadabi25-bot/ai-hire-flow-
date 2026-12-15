@@ -431,12 +431,12 @@ export default function Landing() {
                 </div>
 
                 {/* Integrated Window Chrome + Segmented Pill Tabs */}
-                <div className="px-4 sm:px-6 py-3.5 bg-[var(--hf-surface-secondary)]/60 border-b border-[var(--hf-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="px-4 sm:px-6 py-3.5 bg-white/95 dark:bg-[var(--hf-surface-secondary)]/60 border-b border-[var(--hf-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center justify-between sm:justify-start gap-3">
-                    <div className="flex items-center gap-1.5" aria-hidden="true">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--hf-border-hover)]" />
+                    <div className="flex items-center gap-1.5 group/dots" aria-hidden="true">
+                      <span className="w-2.5 h-2.5 rounded-full bg-rose-400/65 dark:bg-[var(--hf-border-hover)] group-hover/dots:bg-rose-500 transition-colors" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-amber-400/70 dark:bg-[var(--hf-border-hover)] group-hover/dots:bg-amber-400 transition-colors" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/75 dark:bg-[var(--hf-border-hover)] group-hover/dots:bg-emerald-500 transition-colors" />
                     </div>
                     <span className="font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
                       Senior Frontend · Audit
@@ -712,7 +712,7 @@ export default function Landing() {
       {/* ========================================================================= */}
       {/* SUBTLE EDITORIAL FEATURE RIBBON                                           */}
       {/* ========================================================================= */}
-      <div className="border-y border-[var(--hf-border)] bg-[var(--hf-surface)]/70 py-3.5 overflow-hidden select-none hf-marquee-mask">
+      <div className="border-y border-[var(--hf-border)] bg-white/75 dark:bg-[var(--hf-surface)]/70 backdrop-blur-md py-3.5 overflow-hidden select-none hf-marquee-mask">
         <div className="animate-marquee font-sans text-xs font-medium text-[var(--hf-text-secondary)]">
           {[...tickerSpecs, ...tickerSpecs].map((item, idx) => (
             <span key={idx} className="inline-flex items-center gap-5 mx-5">
@@ -1423,44 +1423,65 @@ export default function Landing() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. FINAL CONVERSION CTA                                                   */}
+      {/* 6. FINAL CONVERSION CTA — High-Contrast Obsidian Showcase Block           */}
       {/* ========================================================================= */}
-      <section className="relative py-26 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0 hf-grid-canvas hf-radial-mask"
-          aria-hidden="true"
-        />
-        <AnimatedGridBeams />
-        <HeroCursorSpotlight />
-        <div className="hf-dark-horizon" aria-hidden="true" />
-        <div className="hf-ambient-orb" aria-hidden="true" />
-        <FadeInSection className="relative z-10 max-w-2xl mx-auto space-y-6">
-          <span className="hf-badge">
-            Free to start · 150 credits daily
-          </span>
-          <h2 className="font-sans font-semibold text-3xl sm:text-5xl tracking-[-0.035em] text-[var(--hf-text)] leading-[1.08]">
-            Ready to tighten your{' '}
-            <span className="text-[var(--hf-text-secondary)]">resume?</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--hf-text-secondary)] leading-relaxed max-w-lg mx-auto">
-            Upload your resume to see your 4-part ATS breakdown, rewrite weak bullet points, and match with live roles.
-          </p>
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={handleLaunch}
-              disabled={isLaunching}
-              className="group hf-btn-primary min-h-[48px] px-7 w-full sm:w-auto gap-2 rounded-full disabled:opacity-60"
-            >
-              <span>{isLaunching ? 'Signing in...' : 'Analyze my resume free'}</span>
-              {!isLaunching && <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />}
-            </button>
-            <Link
-              to="/resume-analyzer"
-              className="hf-btn-secondary min-h-[48px] px-6 w-full sm:w-auto rounded-full"
-            >
-              See how it works
-            </Link>
+      <section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <FadeInSection className="max-w-5xl mx-auto">
+          <div className="hf-border-beam hf-specular-sweep relative overflow-hidden rounded-3xl bg-[#111113] dark:bg-[var(--hf-surface)] text-white px-6 py-16 sm:px-14 sm:py-20 text-center border border-white/10 shadow-[0_24px_70px_-20px_rgba(17,17,19,0.45)]">
+            <div
+              className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[680px] h-[280px] rounded-full opacity-90"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 50% 25%, rgba(52, 211, 153, 0.22) 0%, rgba(255, 255, 255, 0.08) 42%, transparent 72%)',
+                filter: 'blur(42px)',
+              }}
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 opacity-25"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)',
+                backgroundSize: '44px 44px',
+                maskImage: 'radial-gradient(ellipse 75% 70% at 50% 40%, #000 35%, transparent 100%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 75% 70% at 50% 40%, #000 35%, transparent 100%)',
+              }}
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-emerald-300">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                Free to start · 150 credits daily
+              </span>
+              <h2 className="font-sans font-semibold text-3xl sm:text-5xl tracking-[-0.035em] text-white leading-[1.08]">
+                Ready to tighten your{' '}
+                <span className="text-zinc-400">resume?</span>
+              </h2>
+              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-lg mx-auto">
+                Upload your resume to see your 4-part ATS breakdown, rewrite weak bullet points, and match with live roles.
+              </p>
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleLaunch}
+                  disabled={isLaunching}
+                  className="group inline-flex items-center justify-center min-h-[48px] px-7 w-full sm:w-auto gap-2 rounded-full bg-white text-[#111113] font-semibold text-sm hover:bg-zinc-100 active:scale-[0.985] shadow-[0_8px_28px_-6px_rgba(255,255,255,0.35)] transition-all cursor-pointer disabled:opacity-60"
+                >
+                  <span>{isLaunching ? 'Signing in...' : 'Analyze my resume free'}</span>
+                  {!isLaunching && <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />}
+                </button>
+                <Link
+                  to="/resume-analyzer"
+                  className="inline-flex items-center justify-center min-h-[48px] px-6 w-full sm:w-auto rounded-full bg-white/8 hover:bg-white/14 text-white border border-white/16 font-semibold text-sm transition-colors"
+                >
+                  See how it works
+                </Link>
+              </div>
+              <p className="pt-2 text-[11px] font-mono text-zinc-400">
+                Tip: Move cursor, click anywhere, or press &amp; hold to play with the live physics field
+              </p>
+            </div>
           </div>
         </FadeInSection>
       </section>

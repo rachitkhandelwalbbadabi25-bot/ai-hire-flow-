@@ -144,8 +144,8 @@ export default function Navbar({ user }: NavbarProps) {
         className={cn(
           "fixed top-0 left-0 right-0 z-[100] transition-all duration-200",
           isScrolled || !isPublicRoute
-            ? "bg-[var(--hf-bg)]/88 backdrop-blur-xl border-b border-[var(--hf-border)] shadow-[0_1px_12px_-4px_rgba(0,0,0,0.06)]"
-            : "bg-[var(--hf-bg)]/55 backdrop-blur-md border-b border-transparent"
+            ? "bg-white/82 dark:bg-[var(--hf-bg)]/86 backdrop-blur-2xl border-b border-[var(--hf-border)] shadow-[0_1px_0_rgba(17,17,19,0.05),0_10px_28px_-14px_rgba(17,17,19,0.12)] dark:shadow-[0_1px_12px_-4px_rgba(0,0,0,0.45)]"
+            : "bg-white/45 dark:bg-[var(--hf-bg)]/55 backdrop-blur-md border-b border-transparent"
         )}
       >
         <div className={cn("mx-auto px-3 sm:px-6 lg:px-8", isPublicRoute ? "max-w-7xl" : "max-w-full")}>
